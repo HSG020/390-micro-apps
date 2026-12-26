@@ -9,7 +9,9 @@
 
 [**Try All 390 Live on demo.kanyebow.com**](https://demo.kanyebow.com/) · [**Browse Full 390-App Catalog**](CATALOG.md) · [**中文说明 (README_CN)**](README_CN.md) · [**Work With Me**](#connect--custom-projects)
 
-![390 Micro-Apps Showcase](preview.png)
+![390 Micro-Apps Animated Demo](assets/demo-preview.gif)
+
+![390 Micro-Apps Showcase Grid](preview.png)
 
 ---
 
@@ -44,7 +46,7 @@ python3 -m http.server 8080
 
 Open `http://localhost:8080` to browse the full showcase, or open any single app directly under `demos/<app-id>/index.html`.
 
-> **Lightweight Repo Note**: To keep cloning fast (~13 MB instead of 336 MB), all 390 apps' full HTML/JS/CSS source code is included right here while static preview JPG thumbnails load directly from the live CDN (`https://demo.kanyebow.com/`). Every app's core interactive logic runs 100% offline.
+> **Lightweight Repo Note**: To keep cloning fast (~11 MB source instead of 336 MB), all 390 apps' full HTML/JS/CSS source code is included right here while static preview JPG thumbnails load directly from the live CDN (`https://demo.kanyebow.com/`). Every app's core interactive logic runs 100% offline.
 
 ---
 

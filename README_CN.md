@@ -7,6 +7,8 @@
 
 [**在线体验全部 390 个应用 (demo.kanyebow.com)**](https://demo.kanyebow.com/) · [**完整 390 项分类目录 (CATALOG.md)**](CATALOG.md) · [**English README**](README.md) · [**联系与定制合作**](#联系我与定制合作)
 
+![390 个微应用动态演示](assets/demo-preview.gif)
+
 ![390 个微应用合集预览](preview.png)
 
 ---
@@ -30,7 +32,7 @@ cd 390-micro-apps
 python3 -m http.server 8080
 ```
 
-浏览器打开 `http://localhost:8080` 即可浏览全部 390 个应用源码与交互（仓库已做轻量化瘦身至约 13 MB，封面预览图直连 `demo.kanyebow.com` 加载，核心应用 100% 本地离线可跑）。
+浏览器打开 `http://localhost:8080` 即可浏览全部 390 个应用源码与交互（仓库已做轻量化瘦身至约 11 MB 源码，封面预览图直连 `demo.kanyebow.com` 加载，核心应用 100% 本地离线可跑）。
 
 ---
 
