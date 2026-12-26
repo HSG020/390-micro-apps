@@ -1,0 +1,26 @@
+/* Mailroom — wall-of-mailboxes skeleton: a lobby wall of numbered brass mailbox doors (red flag up = needs attention, envelope peeking = unread notice); opening a door shows the household's letters as a fanned stack of envelopes and postcards; writing a notice uses a postcard composer with a stamp. Warm brass on deep walnut, cream paper, Special Elite typewriter + Lora */
+body.px.hoa{margin:0;min-height:100vh;background:#3B2A20;color:#F5EBDD;font-family:'HD Lora',var(--zh-serif,serif)}
+.hoa h1,.hoa h2,.hoa h3{color:#F5EBDD}
+.ho-w{max-width:1160px;margin:0 auto;padding:16px 14px 110px;display:grid;grid-template-columns:1fr 400px;gap:18px}
+.ho-wall{background:linear-gradient(#5A4030,#4A3426);border-radius:10px;padding:16px;box-shadow:inset 0 0 0 6px #2A1D16}
+.ho-wall h1{font:400 28px 'HD Special Elite';margin:0 0 4px;letter-spacing:.04em}
+.ho-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:12px;color:#E8D5B9}
+.ho-gr{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ho-mb{all:unset;cursor:pointer;position:relative;aspect-ratio:1/1.15;border-radius:6px;background:linear-gradient(145deg,#D9B26A,#A67C3A);box-shadow:inset 0 0 0 3px #7A5A26,0 3px 0 #2A1D16;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3B2A20}
+@media (hover:hover) and (pointer:fine){.ho-mb:hover{filter:brightness(1.08)}}.ho-mb.on{box-shadow:inset 0 0 0 3px #7A5A26,0 0 0 3px #FDE68A}
+.ho-mb .no{font:400 18px 'HD Special Elite'}.ho-mb .sl{width:60%;height:6px;border-radius:3px;background:#3B2A20;margin:6px 0}.ho-mb .lk{width:10px;height:10px;border-radius:50%;background:#3B2A20}
+.ho-mb .fl{position:absolute;right:-4px;top:10px;width:8px;height:30px;background:#B91C1C;border-radius:2px;transform-origin:bottom;box-shadow:2px 0 0 #7F1D1D}.ho-mb .fl::after{content:'';position:absolute;top:0;left:8px;width:12px;height:10px;background:#DC2626}
+.ho-mb .ev{position:absolute;top:-6px;left:12%;width:44%;height:12px;background:#F5EBDD;border-radius:2px;transform:rotate(-4deg);box-shadow:0 1px 0 #999}
+.ho-mb .bal{font-size:14px;font-family:'HD Special Elite'}
+.ho-desk{background:#F5EBDD;color:#3B2A20;border-radius:10px;padding:16px;min-width:0;max-height:calc(100vh - 60px);overflow:auto;box-sizing:border-box}
+.ho-desk h2{font:400 22px 'HD Special Elite';margin:0;color:#3B2A20}
+.ho-env{background:#fff;border:1px solid #D6C3A5;border-radius:4px;padding:10px 12px;margin:8px 0;box-shadow:0 2px 0 #D6C3A5;position:relative;font-size:15px}
+.ho-env:nth-child(odd){transform:rotate(-.6deg)}.ho-env:nth-child(even){transform:rotate(.5deg)}
+.ho-env .tp{font:400 14px 'HD Special Elite';text-transform:uppercase;letter-spacing:.06em}.ho-env.vi{border-left:6px solid #B91C1C}.ho-env.du{border-left:6px solid #B45309}.ho-env.pa{border-left:6px solid #15803D}.ho-env.ap{border-left:6px solid #1D4ED8}
+.ho-st{position:absolute;right:10px;top:8px;width:44px;height:52px;border:2px dashed #B91C1C;display:grid;place-items:center;font-size:24px;background:#FFF7ED}
+.ho-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:6px;background:#7A5A26;color:#FFF7ED;font-weight:700;font-size:14px}.ho-b.g{background:#fff;color:#7A5A26;border:2px solid #7A5A26}.ho-b.r{background:#B91C1C}
+.ho-pc{background:repeating-linear-gradient(#FFFDF7,#FFFDF7 27px,#E8DCC6 28px);border:1px solid #D6C3A5;padding:12px;border-radius:4px;font:400 16px/28px 'HD Special Elite'}
+.ho-pc select,.ho-pc input,.ho-pc textarea{font:15px 'HD Lora';width:100%;box-sizing:border-box;padding:5px;border:1px solid #B79B70;background:#fff;margin:2px 0 6px}
+small{font-size:14px}
+@media(max-width:960px){.ho-w{grid-template-columns:1fr}.ho-gr{grid-template-columns:repeat(4,1fr)}.ho-desk{max-height:none}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

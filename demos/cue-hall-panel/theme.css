@@ -1,0 +1,26 @@
+/* CueBox — elevator control panel skeleton: a brushed-steel lift panel with a dot-matrix floor indicator at the top, round illuminated call buttons (one per table) in two columns, key switch and alarm bell row, and an inspection plate (service card) beside it. Steel greys, amber LEDs, felt green accents */
+body.px.chp{margin:0;min-height:100vh;background:#2E3236;color:#ECEFF1;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ch-w{max-width:1100px;margin:0 auto;padding:16px 16px 40px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px}
+.ch-pn{background:linear-gradient(90deg,#9AA3AA,#D5DADE 30%,#B4BCC2 60%,#8E979E);border-radius:10px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 0 0 2px #6B747B;color:#1E2326}
+.ch-dm{background:#120C04;border-radius:6px;padding:10px 12px;font:700 22px 'HD JetBrains Mono';color:#FFB020;text-shadow:0 0 8px #FF8A00;letter-spacing:.08em;min-height:64px}
+.ch-dm small{display:block;font-size:14px;letter-spacing:0;color:#E0A030}
+.ch-bt{display:grid;grid-template-columns:1fr 1fr;gap:34px 26px;justify-items:center;margin:20px 0 34px}
+.ch-k{all:unset;cursor:pointer;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F4F6F7,#AEB6BC 70%);box-shadow:0 0 0 5px #7B848B,0 4px 8px rgba(0,0,0,.4);display:grid;place-items:center;font:800 22px 'HD JetBrains Mono';color:#2E3236;position:relative}
+.ch-k:after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid transparent}
+.ch-k.busy:after{border-color:#FFB020;box-shadow:0 0 10px #FFB020}.ch-k.al:after{border-color:#E53935;box-shadow:0 0 12px #E53935}.ch-k.on{background:radial-gradient(circle at 40% 35%,#FFF6D8,#FFC94A 70%)}
+.ch-k span{position:absolute;bottom:-24px;font:600 14px 'HD Inter';color:#1E2326;white-space:nowrap}
+.ch-row{display:flex;justify-content:space-between;align-items:center;margin-top:30px;font-size:14px}
+.ch-bell{all:unset;cursor:pointer;width:50px;height:50px;border-radius:50%;background:#E8C547;box-shadow:0 0 0 4px #7B848B;display:grid;place-items:center;font-size:22px}
+.ch-ins{background:#1F2326;border-radius:10px;padding:16px;border:1px solid #444B50}
+.ch-ins h2{margin:0 0 6px;font:800 20px 'HD Inter'}
+.ch-plate{background:#F2EAD3;color:#2A2416;border-radius:6px;padding:12px;font-size:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0;border:2px solid #B9A77A}
+.ch-plate b{display:block;font:700 18px 'HD JetBrains Mono'}
+.ch-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#2E7D4F;color:#fff;font:600 14px 'HD Inter';margin:4px 4px 0 0;display:inline-block}.ch-b.o{background:transparent;border:1px solid #9AA3AA}.ch-b.r{background:#C62828}
+.ch-al{font-size:14px;padding:6px 8px;border-radius:5px;background:#4A1D1D;color:#FFCDD2;margin:4px 0}
+.ch-log{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.ch-log td{padding:4px;border-bottom:1px solid #3A4045}
+@media(max-width:820px){.ch-w{grid-template-columns:minmax(0,1fr)}.ch-pn{max-width:360px;margin:0 auto;width:100%}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+.ch-w>*{min-width:0}
+
+.ch-code{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}.ch-code label{display:flex;flex-direction:column;gap:4px;font-size:14px}.ch-code input{font:16px 'HD JetBrains Mono',monospace;padding:8px;border:1px solid #9AA3AA;border-radius:6px;width:130px;max-width:100%;box-sizing:border-box}

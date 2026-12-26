@@ -1,0 +1,33 @@
+/* PillWeek — translucent plastic organiser with rainbow lids on a pharmacy-white counter */
+html body.px.yh{--ui-ink:#23303A;--ui-bg:#EEF3F5;margin:0;min-height:100vh;background:#EEF3F5;color:#23303A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.yh-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.yh-h h1{margin:0;font:800 44px/1 'HD Plus Jakarta Sans','HD Inter',sans-serif;color:#2C7A8C}.yh-h p{margin:6px 0 0;font-size:15px;color:#566670}
+.yh-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}.yh-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.yh-box{background:linear-gradient(160deg,#DDEBF0,#C8DCE4);border-radius:20px;padding:16px;box-shadow:inset 0 0 0 3px #fff,0 4px 0 #A9C1CB;min-width:0;display:flex;flex-direction:column;gap:12px}
+.yh-grid{display:grid;grid-template-columns:62px repeat(7,minmax(0,1fr));gap:6px;align-items:center}
+.yh-grid>b{font-size:14px;text-align:center;color:#3A4B55}.yh-grid>b.cur{color:#fff;background:#2C7A8C;border-radius:6px;padding:2px 0}
+.yh-sl{font-size:14px;font-weight:700;display:flex;flex-direction:column}.yh-sl small{font-size:14px;font-weight:400;color:#566670;display:none}
+.yh-c{all:unset;box-sizing:border-box;position:relative;aspect-ratio:1/1;border-radius:10px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 2px rgba(44,122,140,.25);cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.yh-c[disabled]{cursor:default}.yh-c.today{box-shadow:inset 0 0 0 3px #2C7A8C}
+.yh-lid{position:absolute;inset:0;border-radius:10px;background:linear-gradient(#F7C9C2,#EE9C90);transition:transform .35s;transform-origin:top}
+.yh-later .yh-lid{background:linear-gradient(#E7EEF1,#CFDBE0)}.yh-due .yh-lid{background:linear-gradient(#FFE08A,#F2BE3A);animation:yhp 1.4s infinite}.yh-miss .yh-lid{background:linear-gradient(#E46A5A,#C23B2B)}
+.yh-taken .yh-lid{transform:scaleY(.14);background:#6FBF8A}.yh-none{background:rgba(255,255,255,.3);box-shadow:none}.yh-none .yh-lid{display:none}
+@keyframes yhp{50%{filter:brightness(1.12)}}
+.yh-pills{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:80%}.yh-pills i{width:10px;height:10px;border-radius:50%}
+.yh-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.yh-legend span{display:flex;gap:6px;align-items:center}.yh-legend i{width:14px;height:14px;border-radius:4px}.yh-legend .taken{background:#6FBF8A}.yh-legend .due{background:#F2BE3A}.yh-legend .miss{background:#C23B2B}.yh-legend .later{background:#CFDBE0}
+.yh-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.yh-now{font-size:14px;color:#3A4B55}
+.yh-b{all:unset;cursor:pointer;box-sizing:border-box;background:#2C7A8C;color:#fff;font-size:14px;font-weight:700;padding:9px 14px;border-radius:9px;text-align:center}.yh-b.o{background:#fff;color:#2C7A8C;box-shadow:inset 0 0 0 2px #2C7A8C}
+.yh-lk{all:unset;cursor:pointer;font-size:14px;color:#2C7A8C;text-decoration:underline}
+.yh-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 0 #CCD9DE;min-width:0;display:flex;flex-direction:column;gap:10px}.yh-card h2{margin:0;font:700 18px 'HD Plus Jakarta Sans',sans-serif}
+.yh-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.yh-kpi div{background:#F0F6F8;border-radius:10px;padding:10px;display:flex;flex-direction:column;min-width:0}.yh-kpi b{font:800 24px 'HD Plus Jakarta Sans',sans-serif;color:#2C7A8C}.yh-kpi span{font-size:14px;color:#566670}
+.yh-warn{margin:0;font-size:14px;background:#FDECE9;color:#9A2E22;border-radius:8px;padding:10px}.yh-note{margin:0;font-size:14px;color:#566670}
+.yh-meds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.yh-meds li{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid #E1EAEE;border-radius:10px;flex-wrap:wrap}.yh-meds li>i{width:14px;height:14px;border-radius:50%;flex:none}.yh-meds div{display:flex;flex-direction:column;flex:1 1 140px;min-width:0}.yh-meds b{font-size:15px}.yh-meds span{font-size:14px;color:#566670}.yh-meds em{font-style:normal;font-size:14px}.yh-meds em.low{color:#C23B2B;font-weight:700}
+.yh-mini{all:unset;cursor:pointer;font-size:14px;padding:4px 8px;border-radius:6px;background:#F0F6F8;color:#2C7A8C}.yh-x{all:unset;cursor:pointer;font-size:18px;color:#8A9AA3;padding:0 4px}
+.yh-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end}.yh-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}
+.yh-form input:not([type=checkbox]){font:inherit;font-size:14px;padding:8px 10px;border:1px solid #C3D2D8;border-radius:8px;background:#fff;color:#23303A;min-width:0}
+.yh-form fieldset{grid-column:1/-1;border:1px solid #D7E2E6;border-radius:8px;display:flex;gap:14px;flex-wrap:wrap;margin:0;padding:8px 10px}.yh-form legend{font-size:14px}.yh-form fieldset label{flex-direction:row;align-items:center;gap:6px}
+.yh-form .yh-b{grid-column:1/-1}
+.yh-err{color:#B3261E;font-size:14px;margin:0}.yh-empty{font-size:14px;color:#566670;background:#F0F6F8;border-radius:8px;padding:10px;margin:0}
+.yh-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.yh-main{grid-template-columns:1fr}}
+@media(max-width:600px){.yh-h h1{font-size:34px}.yh-grid{grid-template-columns:40px repeat(7,minmax(0,1fr));gap:4px}.yh-pills i{width:7px;height:7px}.yh-form{grid-template-columns:1fr}.yh-kpi b{font-size:20px}}

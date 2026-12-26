@@ -1,0 +1,23 @@
+/* PiggyGoal — pastel ceramic pigs on a pine shelf, brass coins */
+html body.px.qg{--ui-ink:#3B2A30;--ui-bg:#FBF3EE;margin:0;min-height:100vh;background:#FBF3EE;color:#3B2A30;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.qg-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.qg-h h1{margin:0;font:800 44px/1 'HD Fraunces',serif;color:#C2456A}.qg-h p{margin:6px 0 0;font-size:15px;color:#6E5A60}
+.qg-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:10px}.qg-kpis>div{background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;box-shadow:0 2px 0 #EBD9D0;min-width:0}.qg-kpis b{font:800 24px 'HD Fraunces',serif;color:#C2456A}.qg-kpis span{font-size:14px;color:#6E5A60}
+.qg-inc{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:flex-end;box-shadow:0 2px 0 #EBD9D0;min-width:0}.qg-inc label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1;min-width:0}
+.qg-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;padding:14px 14px 22px;background:linear-gradient(transparent calc(100% - 16px),#C89A6A calc(100% - 16px),#A87A4C);border-radius:14px}
+.qg-slot{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:12px;text-align:center;min-width:0}.qg-slot:hover{background:rgba(255,255,255,.6)}.qg-slot.on{background:#fff;box-shadow:0 0 0 3px #C2456A}
+.qg-pig{width:100%;max-width:200px;height:auto}.qg-pig rect{transition:y .6s}.qg-slot b{font-size:15px}.qg-slot span,.qg-slot small{font-size:14px;color:#6E5A60}
+.qg-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.qg-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.qg-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 0 #EBD9D0;min-width:0;display:flex;flex-direction:column;gap:10px}.qg-card h2{margin:0;font:700 18px 'HD Fraunces',serif}.qg-card h2 small{font:400 14px 'HD Inter';color:#6E5A60}
+.qg-card input,.qg-card select,.qg-inc input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #DCC6BC;border-radius:8px;background:#fff;color:#3B2A30;min-width:0;box-sizing:border-box}
+.qg-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.qg-row input{flex:1 1 120px}
+.qg-b{all:unset;cursor:pointer;box-sizing:border-box;background:#C2456A;color:#fff;font-size:14px;font-weight:700;padding:9px 14px;border-radius:9px;text-align:center}.qg-b.o{background:#fff;color:#C2456A;box-shadow:inset 0 0 0 2px #C2456A}
+.qg-lk{all:unset;cursor:pointer;font-size:14px;color:#C2456A;text-decoration:underline;align-self:flex-start}
+.qg-chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:99px;background:#FBE7DA;color:#7A4A1E;font-weight:700}.qg-quick{display:flex;gap:8px;flex-wrap:wrap}
+.qg-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.qg-log li{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px dashed #EBD9D0;padding:4px 0}.qg-log em{font-style:normal;font-weight:700}.qg-log em.in{color:#2E7D4F}.qg-log em.out{color:#B3261E}
+.qg-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}.qg-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}.qg-form label:first-child,.qg-form .qg-b{grid-column:1/-1}
+.qg-52{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}.qg-w{all:unset;cursor:pointer;box-sizing:border-box;aspect-ratio:1/1;border-radius:50%;font-size:14px;display:flex;align-items:center;justify-content:center;background:#F6ECE6;color:#6E5A60}.qg-w.on{background:#E6B422;color:#3B2A30;font-weight:700;box-shadow:inset 0 0 0 2px #B88A10}
+.qg-note{margin:0;font-size:14px;color:#6E5A60}.qg-err{color:#B3261E;font-size:14px;margin:0}.qg-empty{font-size:14px;color:#6E5A60;background:#FBF3EE;border-radius:8px;padding:10px;margin:0}
+.qg-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.qg-main{grid-template-columns:1fr}.qg-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.qg-h h1{font-size:34px}.qg-52{grid-template-columns:repeat(8,minmax(0,1fr))}.qg-kpis b{font-size:20px}}

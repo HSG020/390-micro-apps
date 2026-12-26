@@ -1,0 +1,19 @@
+/* LookForward — observatory night, brass eyepiece */
+html body.px.wy{--ui-ink:#F0F4FF;--ui-bg:#0B132B;margin:0;min-height:100vh;background:linear-gradient(#0B132B,#1C2541);color:#F0F4FF;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.wy-wrap{max-width:1140px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.wy-h h1{margin:0;font:600 48px/1 'HD Cormorant Garamond',serif;color:#FFE8A3}.wy-h p{margin:6px 0 0;font-size:15px;color:#C5CEE0;max-width:820px}
+.wy-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.wy-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.wy-scope{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}.wy-svg{width:100%;max-width:440px;height:auto}
+.wy-star{cursor:pointer}.wy-star:focus{outline:none}.wy-star.sel path,.wy-star:focus path{fill:#fff;stroke:#C9A227;stroke-width:2}.wy-star circle{animation:wyt 3s ease-in-out infinite}@keyframes wyt{50%{opacity:.05}}@media(prefers-reduced-motion:reduce){.wy-star circle{animation:none}}
+.wy-zoom{display:flex;border:2px solid #C9A227;border-radius:99px;overflow:hidden}.wy-zoom button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:#F0F4FF;padding:7px 12px;cursor:pointer}.wy-zoom button.on{background:#C9A227;color:#0B132B}
+.wy-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:15px}
+.wy-card{background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.3);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.wy-card h2{margin:0;font:600 24px 'HD Cormorant Garamond',serif;color:#FFE8A3;overflow-wrap:anywhere}.wy-due{border-color:#FFE8A3;background:rgba(255,232,163,.1)}
+.wy-rate{display:flex;flex-direction:column;gap:6px;font-size:14px}.wy-rate b{font-size:16px}.wy-row{display:flex;gap:6px;flex-wrap:wrap}
+.wy-big{margin:0;font:600 34px 'HD Cormorant Garamond',serif;color:#FFE8A3}
+.wy-form{display:flex;flex-direction:column;gap:8px}.wy-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}.wy-form input,.wy-form select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #3A506B;border-radius:8px;background:#0B132B;color:#fff;min-width:0;width:100%;box-sizing:border-box}.wy-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wy-b{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:0;border-radius:99px;padding:9px 16px;background:#C9A227;color:#0B132B}.wy-b.o{background:transparent;color:#F0F4FF;border:2px solid #C9A227;font-size:14px}
+.wy-lk{font:inherit;font-size:14px;background:none;border:0;color:#C5CEE0;text-decoration:underline;cursor:pointer;padding:0;align-self:flex-start}
+.wy-err{margin:0;color:#FFB4C0;font-size:14px}.wy-note,.wy-empty{margin:0;font-size:14px;color:#C5CEE0}
+.wy-list{list-style:none;margin:0;padding:0}.wy-list li{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}.wy-list b{color:#FFE8A3;min-width:44px}.wy-list small{margin-left:auto;font-size:14px;color:#C9A227}.wy-list small.up{color:#80ED99}.wy-list small.dn{color:#FF8FA3}
+.wy-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:820px){.wy-main{grid-template-columns:1fr}}

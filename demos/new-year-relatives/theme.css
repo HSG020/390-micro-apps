@@ -1,0 +1,31 @@
+/* TileTalk — festive red room, green mahjong felt table with four wind seats, ivory tiles with green backs, discard pond */
+html body.px.mj{--ui-ink:#2B1A12;--ui-bg:#F7EDE0;margin:0;min-height:100vh;background:#F7EDE0;color:#2B1A12;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.mj-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.mj-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.mj-h>div{flex:1 1 260px}.mj-h h1{margin:0;font:700 46px/1 'HD Playfair Display',var(--zh-serif,serif);color:#B3261E}.mj-h p{margin:6px 0 0;font-size:15px;color:#6B5444}
+.mj-tabs{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px}.mj-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:15px;font-weight:700;color:#6B5444}.mj-tabs button[aria-pressed=true]{background:#B3261E;color:#FFE9B0}
+.mj-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}.mj-main>*{min-width:0}
+.mj-felt{background:radial-gradient(circle,#2E7D5B,#1C5A40);border:12px solid #7A3B1E;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#F4F1E6}
+.mj-seats{position:relative;display:grid;grid-template-columns:90px 1fr 90px;grid-template-rows:auto 150px auto;gap:6px;align-items:center;justify-items:center}
+.mj-seat{background:#0F3B2A;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;font-size:14px;border:2px solid transparent}.mj-seat b{font:700 20px 'HD Playfair Display',var(--zh-serif,serif);color:#FFE9B0}
+.mj-seat.n{grid-column:2;grid-row:1}.mj-seat.w{grid-column:1;grid-row:2}.mj-seat.e{grid-column:3;grid-row:2}.mj-seat.s{grid-column:2;grid-row:3}.mj-seat.ask{border-color:#FFE9B0;box-shadow:0 0 12px #FFE9B0}
+.mj-pond{grid-column:2;grid-row:2;width:100%;height:100%;border:2px dashed #6FAF92;border-radius:12px;display:flex;flex-wrap:wrap;gap:4px;align-content:center;justify-content:center;padding:6px;box-sizing:border-box}.mj-pond small{font-size:14px;color:#BFE0CF}
+.mj-bub{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#FFF9EA;color:#2B1A12;padding:8px 14px;border-radius:12px;font-size:15px;box-shadow:0 4px 10px #0005;max-width:80%;text-align:center}.mj-bub b{color:#B3261E}
+.mj-gauge{display:flex;gap:10px;align-items:center;font-size:14px}.mj-gauge i{flex:1;height:10px;border-radius:5px;background:#0F3B2A;overflow:hidden}.mj-gauge em{display:block;height:100%;background:linear-gradient(90deg,#F2C14E,#E0533D)}
+.mj-hand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mj-tile{all:unset;cursor:pointer;box-sizing:border-box;width:84px;min-height:110px;padding:10px 6px;background:linear-gradient(#FFFDF4 82%,#2E7D5B 82%);color:#2B1A12;border-radius:8px;box-shadow:0 3px 0 #C9BFA6,0 6px 8px #0004;font:700 15px var(--zh-serif,serif);text-align:center;display:flex;align-items:flex-start;justify-content:center;line-height:1.35;overflow-wrap:anywhere;transition:transform .2s}
+.mj-tile.up{transform:translateY(-12px);outline:3px solid #FFE9B0}.mj-tile.sm{width:34px;min-height:44px;padding:4px 2px;font-size:14px;cursor:default}
+.mj-side{display:flex;flex-direction:column;gap:14px}
+.mj-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid #EAD9C4}.mj-card h2{margin:0;font-size:18px}
+.mj-sty{display:flex;gap:6px;flex-wrap:wrap}.mj-sty button{all:unset;cursor:pointer;font-size:14px;padding:5px 12px;border-radius:14px;border:1px solid #D9C3A8}.mj-sty button[aria-pressed=true]{background:#B3261E;color:#FFE9B0;border-color:#B3261E}.mj-sty button[disabled]{opacity:.4;cursor:default}
+.mj-line{margin:0;font-size:16px;line-height:1.6;background:#FFF4E0;padding:10px 12px;border-radius:8px;border-left:4px solid #B3261E}
+.mj-row{display:flex;gap:10px;flex-wrap:wrap}
+.mj-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#6B5444}.mj-f input{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #D9C3A8;border-radius:8px;background:#FFFCF6;color:#2B1A12;min-width:0}
+.mj-list{list-style:none;margin:0;padding:0}.mj-list li{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px dashed #EAD9C4;font-size:15px}.mj-list span{font-size:14px;line-height:1.6;color:#6B5444}.mj-list em{font-style:normal;font-size:14px;color:#2E7D5B}
+.mj-b{all:unset;cursor:pointer;background:#B3261E;color:#FFE9B0;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:800;align-self:flex-start}.mj-b.o{background:transparent;color:#FFE9B0;border:2px solid #FFE9B0;padding:7px 14px;align-self:center}.mj-foot .mj-b.o{color:#B3261E;border-color:#B3261E}.mj-b[disabled]{opacity:.45;cursor:default}
+.mj-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#B3261E}
+.mj-b:focus-visible,.mj-lk:focus-visible,.mj-tile:focus-visible,.mj-sty button:focus-visible,.mj-tabs button:focus-visible{outline:3px solid #F2C14E;outline-offset:2px}
+.mj-err{color:#FFD6CC;font-size:14px;margin:0;text-align:center}.mj-card .mj-err{color:#B42318;text-align:left}.mj-mut{font-size:14px;color:#6B5444;margin:0}.mj-felt .mj-mut{color:#FFE9B0}.mj-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.mj-main{grid-template-columns:1fr}}
+@media (max-width:520px){.mj-seats{grid-template-columns:70px 1fr 70px}.mj-tile{width:70px;min-height:96px;font-size:14px}}
+
+button.mj-seat{font-family:inherit;color:inherit;cursor:pointer}button.mj-seat[aria-pressed=true]{border-color:#FFE9B0}button.mj-seat:focus-visible{outline:3px solid #FFE9B0}

@@ -1,0 +1,17 @@
+/* StarVote — observatory star-chart skeleton: a deep-sky chart with RA/Dec grid lines, two constellations (team A/B) whose stars light up as viewers comment, a scrolling comment ticker like an observatory log tape on the right, and a brass telescope-style control rail at the bottom. Midnight blue, starlight white, team gold/cyan */
+body.px.dms{margin:0;min-height:100vh;background:#070B1F;color:#E7ECFF;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.dm-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.dm-hd h1{margin:0;font:800 24px 'HD Inter';letter-spacing:.12em;color:#FFE08A}
+.dm-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:12px}.dm-main>*{min-width:0}
+.dm-sky{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#1B2560,#070B1F 70%);box-shadow:inset 0 0 0 2px #2A3570}
+.dm-sky svg{display:block;width:100%;height:auto}
+.dm-sc{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font:800 22px 'HD JetBrains Mono'}
+.dm-tape{background:#0E1438;border:1px solid #2A3570;border-radius:10px;padding:10px;height:430px;overflow:auto;font-size:14px}
+.dm-tape div{padding:4px 0;border-bottom:1px dashed #222B5A;word-break:break-word}.dm-tape .a{color:#FFD24D}.dm-tape .b{color:#5CE1FF}.dm-tape .x{color:#7A82AA;text-decoration:line-through}
+.dm-rail{margin-top:14px;background:linear-gradient(#B48A3C,#7A5A20);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#1A1204;font-size:14px}
+.dm-rail input{padding:7px;border:1px solid #5A3E10;border-radius:5px;font:14px 'HD Inter';min-width:0}
+.dm-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#1A1204;color:#FFE08A;font:700 14px 'HD Inter'}.dm-b.o{background:transparent;color:#1A1204;border:1px solid #1A1204}
+.dm-win{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,11,31,.7);font:800 30px 'HD Inter';color:#FFE08A;text-align:center}
+@media(max-width:860px){.dm-main{grid-template-columns:minmax(0,1fr)}.dm-tape{height:200px}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

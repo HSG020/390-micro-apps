@@ -1,0 +1,23 @@
+/* DM Mixer — hardware mixing-desk skeleton: each game master is a vertical channel strip with rotary knobs (commission %, rating bonus), a long fader (sessions led), mute/solo-style buttons and an LED level meter for pay; the master bus on the right sums payroll against store revenue. Brushed charcoal panel, cream silkscreen labels, LED greens/ambers/reds, Oswald + JetBrains Mono */
+body.px.dmx{margin:0;min-height:100vh;background:#1C1C1E;color:#EDE6D6;font-family:'HD Oswald','HD Inter',var(--zh-sans,sans-serif)}
+.dmx h1,.dmx h2,.dmx h3{color:#EDE6D6}
+.dx-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px}.dx-top h1{margin:0;font:600 26px 'HD Oswald';letter-spacing:.08em}
+.dx-desk{display:flex;gap:6px;overflow-x:auto;padding:14px 18px 110px;align-items:stretch}
+.dx-ch{flex:none;width:150px;background:linear-gradient(90deg,#2C2C2F,#38383C 50%,#2C2C2F);border-radius:8px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #444;box-shadow:inset 0 1px 0 #555}
+.dx-ch.mu{opacity:.45}.dx-ch.ma{width:220px;background:linear-gradient(90deg,#3A2E22,#4A3B2B 50%,#3A2E22);border-color:#6B5638}
+.dx-nm{font:600 16px 'HD Oswald';letter-spacing:.06em;background:#EDE6D6;color:#1C1C1E;border-radius:3px;padding:1px 6px;width:100%;text-align:center;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-lb{font-size:14px;letter-spacing:.1em;color:#BFB6A3;text-transform:uppercase;text-align:center}
+.dx-kn{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6B6B70,#1F1F22 70%);border:3px solid #111;position:relative;cursor:ns-resize;touch-action:none;outline:none}.dx-kn:focus-visible{box-shadow:0 0 0 3px #F59E0B}
+.dx-kn i{position:absolute;left:50%;top:6px;width:4px;height:20px;margin-left:-2px;background:#F59E0B;border-radius:2px;transform-origin:2px 26px}
+.dx-v{font:600 15px 'HD JetBrains Mono';color:#FDE68A}
+.dx-fd{position:relative;width:44px;height:170px;background:#111;border-radius:6px;cursor:ns-resize;touch-action:none;outline:none}.dx-fd:focus-visible{box-shadow:0 0 0 3px #F59E0B}.dx-fd::before{content:'';position:absolute;left:20px;top:8px;bottom:8px;width:4px;background:#333}
+.dx-fd b{position:absolute;left:4px;width:36px;height:22px;border-radius:3px;background:linear-gradient(#DDD,#999);box-shadow:0 2px 0 #000}
+.dx-mt{display:flex;flex-direction:column-reverse;gap:2px;width:14px}.dx-mt i{height:6px;border-radius:1px;background:#2A2A2A}.dx-mt i.g{background:#22C55E}.dx-mt i.y{background:#F59E0B}.dx-mt i.r{background:#EF4444}
+.dx-row{display:flex;gap:8px;align-items:flex-end}
+.dx-btn{all:unset;cursor:pointer;font:600 14px 'HD Oswald';letter-spacing:.06em;padding:3px 8px;border-radius:3px;background:#444;color:#EDE6D6}.dx-btn.on{background:#F59E0B;color:#1C1C1E}
+.dx-sel{font:14px 'HD Oswald';background:#111;color:#FDE68A;border:1px solid #555;border-radius:3px;padding:2px;width:100%}
+.dx-big{font:600 28px 'HD JetBrains Mono';color:#86EFAC;background:#0A0F0A;padding:6px 10px;border-radius:4px;width:100%;box-sizing:border-box;text-align:right}
+.dx-b{all:unset;cursor:pointer;padding:6px 10px;border-radius:4px;background:#F59E0B;color:#1C1C1E;font:600 14px 'HD Oswald';letter-spacing:.06em;text-align:center}.dx-b.g{background:#444;color:#EDE6D6}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+.dx-ch input{color:#111;background:#F5F5F4}

@@ -1,0 +1,25 @@
+/* PracticeYard — aerial view of a driving range: asphalt grey, white lane paint, safety-yellow labels, coach-car colours */
+html body.px.py{--ui-ink:#1E2328;--ui-bg:#E9ECE6;margin:0;min-height:100vh;background:#E9ECE6;color:#1E2328;font-family:'HD Barlow',var(--zh-sans,sans-serif)}
+.py-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.py-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.py-h>div{flex:1 1 260px}.py-h h1{margin:0;font:800 42px/1 'HD Barlow',sans-serif;text-transform:uppercase;letter-spacing:1px}.py-h h1::after{content:'';display:block;height:6px;width:120px;margin-top:6px;background:repeating-linear-gradient(90deg,#F2C230 0 16px,#1E2328 16px 24px)}.py-h p{margin:8px 0 0;font-size:15px;color:#5A6168}
+.py-tabs,.py-subs{display:flex;gap:4px}.py-tabs button,.py-subs button{all:unset;cursor:pointer;padding:8px 16px;font-size:15px;font-weight:700;background:#fff;border:2px solid #1E2328}.py-tabs button[aria-pressed=true],.py-subs button[aria-pressed=true]{background:#1E2328;color:#F2C230}
+.py-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}.py-main>*{min-width:0}.py-side{display:flex;flex-direction:column;gap:14px}
+.py-card{background:#fff;border:2px solid #1E2328;padding:16px;display:flex;flex-direction:column;gap:10px}.py-card h2{margin:0;font-size:19px}.py-card h3{margin:4px 0 0;font-size:15px}
+.py-yard{position:relative}.py-svg{width:100%;display:block}
+.py-svg .grass{fill:#9BC27A}.py-svg .tar{fill:#4A5058}.py-svg .ln{stroke:#fff;stroke-width:.6;stroke-dasharray:3 2;fill:none}
+.py-svg .road{fill:none;stroke:#4A5058;stroke-width:12;stroke-linecap:round}.py-svg .mid{fill:none;stroke:#F2C230;stroke-width:.6;stroke-dasharray:3 2}
+.py-svg .stn circle{fill:rgba(242,194,48,var(--g));stroke:#fff;stroke-width:.6}.py-svg .stn.on circle{stroke:#E35D3A;stroke-width:1.4}
+.py-svg .car{stroke:#fff;stroke-width:.4}.py-svg .car.on{stroke:#F2C230;stroke-width:1.2}
+.py-lab{all:unset;cursor:pointer;position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:700;background:#1E2328;color:#F2C230;padding:2px 6px;white-space:nowrap}.py-lab.on{background:#E35D3A;color:#fff}.py-lab:focus-visible{outline:2px solid #2F7DD1}
+.py-cars{display:flex;gap:6px;flex-wrap:wrap}.py-cars button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid #C9CDD1;font-size:15px}.py-cars i{width:14px;height:20px;border-radius:3px}.py-cars button[aria-pressed=true]{border-color:#1E2328;background:#FFF6D6}
+.py-grid{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));gap:3px}.py-grid .hd{font-size:14px;color:#5A6168;align-self:center;text-align:center}
+.py-s{all:unset;cursor:pointer;text-align:center;font-size:14px;padding:6px 2px;background:#E7F3DD;border:1px solid #9BC27A;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.py-s.full{background:#EEE;color:#777;border-color:#ccc}.py-s.mine{background:#1E2328;color:#F2C230;border-color:#1E2328;font-weight:700}.py-s.wt{background:#FFF1C9;color:#7A5A00;border-color:#F2C230}
+.py-s:focus-visible,.py-b:focus-visible,.py-lk:focus-visible,.py-cars button:focus-visible,.py-tabs button:focus-visible,.py-subs button:focus-visible{outline:2px solid #2F7DD1;outline-offset:2px}
+.py-list{list-style:none;margin:0;padding:0}.py-list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #C9CDD1;font-size:15px;flex-wrap:wrap}.py-list i{width:10px;height:22px;border-radius:2px;flex:none}.py-list span{flex:1;min-width:0;display:flex;flex-direction:column}.py-list small{font-size:14px;color:#5A6168}
+.py-bar{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:14px}.py-bar i{height:10px;background:#F2C230;min-width:2px}.py-bar b{text-align:right}
+.py-b{all:unset;cursor:pointer;background:#1E2328;color:#F2C230;padding:8px 14px;font-size:15px;font-weight:700}.py-b.o{background:#fff;color:#1E2328;border:2px solid #1E2328;padding:6px 12px}
+.py-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#2F5DA8}
+.py-err{color:#B3261E;font-size:14px;margin:0;font-weight:600}.py-mut{font-size:14px;color:#5A6168;margin:0}
+.py-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.py-main{grid-template-columns:1fr}}
+@media (max-width:520px){.py-h h1{font-size:32px}.py-grid{grid-template-columns:44px repeat(4,minmax(0,1fr))}}

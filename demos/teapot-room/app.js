@@ -1,0 +1,43 @@
+/* TeaRoom — a teahouse's private rooms as teapots. Opening a room starts the clock; the tea in the pot drains
+   over the 2 included hours, then the pot turns red and overtime is billed per started half hour at the rate shown
+   to guests up front. Refills and snacks add to the tab; checkout prints the bill. Fictional teahouse; no payment. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$,FREE=120,OT=25;
+var TEA={lj:{n:LL('龙井','Longjing'),p:88},pe:{n:LL('普洱','Pu-erh'),p:98},tg:{n:LL('铁观音','Tieguanyin'),p:78},hc:{n:LL('红茶','Black tea'),p:68}};
+var SN={nut:{n:LL('瓜子','Seeds'),p:12},fr:{n:LL('果盘','Fruit plate'),p:38},ck:{n:LL('茶点','Tea cakes'),p:26}};
+function seed(){ return {now:870,err:null,draft:null,sel:'r2',
+ rm:[{id:'r1',n:LL('听雨','Rain'),cap:4},{id:'r2',n:LL('松风','Pine'),cap:6},{id:'r3',n:LL('竹影','Bamboo'),cap:4},{id:'r4',n:LL('揽月','Moon'),cap:8},{id:'r5',n:LL('观山','Hill'),cap:2},{id:'r6',n:LL('听泉','Spring'),cap:6}],
+ tab:{r2:{g:5,tea:'pe',t0:700,ref:2,sn:{nut:1,fr:1}},r4:{g:6,tea:'lj',t0:820,ref:0,sn:{}},r5:{g:2,tea:'hc',t0:600,ref:3,sn:{ck:1}}},
+ bills:[{rm:'r1',g:3,mins:105,tot:126,ot:0,t:'13:40'},{rm:'r3',g:4,mins:170,tot:228,ot:50,t:'14:05'}]}; }
+var st=PX.store('tearoom',seed,1),S=st.s; function save(){ st.save(); }
+function tx(v){ return typeof v==='string'?v:T(v); }
+function hm(m){ return ('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2); }
+function rm(id){ return S.rm.filter(function(r){ return r.id===id; })[0]; }
+function bill(id){ var b=S.tab[id],m=S.now-b.t0,ot=m>FREE?Math.ceil((m-FREE)/30)*OT:0,sn=0; Object.keys(b.sn).forEach(function(k){ sn+=SN[k].p*b.sn[k]; }); return {m:m,tea:TEA[b.tea].p,ot:ot,sn:sn,tot:TEA[b.tea].p+ot+sn}; }
+function pot(r){ var b=S.tab[r.id],lv=b?Math.max(0,1-(S.now-b.t0)/FREE):0,over=b&&S.now-b.t0>=FREE; if(over) lv=.3;
+ return '<button class="ty-room'+(S.sel===r.id?' sel':'')+(b?(over?' over':' busy'):'')+'" data-rm="'+r.id+'" aria-label="'+T(r.n)+(b?L(' 使用中',' in use'):L(' 空闲',' free'))+'"><svg viewBox="0 0 160 120" aria-hidden="true"><defs><clipPath id="ty'+r.id+'"><ellipse cx="74" cy="72" rx="46" ry="36"/></clipPath></defs><path d="M118 62 q28 -4 30 -22" stroke="#5D4037" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 60 q-22 0 -22 18 q0 14 22 12" stroke="#5D4037" stroke-width="6" fill="none"/><ellipse cx="74" cy="72" rx="46" ry="36" fill="#F5F0E6" stroke="#5D4037" stroke-width="4"/><rect class="ty-tea" clip-path="url(#ty'+r.id+')" x="20" y="'+(108-72*lv)+'" width="110" height="80" fill="'+(over?'#C62828':'#9C7A2E')+'"/><ellipse cx="74" cy="36" rx="22" ry="6" fill="#5D4037"/><circle cx="74" cy="28" r="5" fill="#5D4037"/></svg><b>'+T(r.n)+'</b><small>'+(b?L(b.g+' 人 · '+(S.now-b.t0)+' 分钟',b.g+' guests · '+(S.now-b.t0)+' min'):L('空闲 · 可坐 '+r.cap,'Free · seats '+r.cap))+'</small></button>'; }
+function paint(){ var dr=S.draft||{},r=rm(S.sel),b=S.tab[S.sel],bl=b&&bill(S.sel),busy=Object.keys(S.tab),over=busy.filter(function(id){ return S.now-S.tab[id].t0>FREE; }).length;
+ $('#app').innerHTML=PX.ribbon(L('茶馆与价格为虚构示例；没有连接收银或支付','Teahouse and prices are fictional; no POS or payment is connected'))+'<div class="ty-wrap"><header class="ty-h"><h1>TeaRoom</h1><p>'+L('包间“两小时内免费、超时另收”，最怕结账时说不清。每间包间是一把壶，茶慢慢喝干就是两小时到了，超时按半小时计费，入座时就把规则告诉客人','“Two hours included, extra after that” causes arguments at checkout. Each room is a teapot that drains over the two hours; overtime is billed per half hour, and guests are told the rule when they sit down')+'</p></header>'
+ +'<div class="ty-kpi"><div><b>'+hm(S.now)+'</b><span>'+L('现在','Now')+'</span></div><div><b>'+busy.length+' / '+S.rm.length+'</b><span>'+L('包间在用','Rooms in use')+'</span></div><div class="'+(over?'bad':'')+'"><b>'+over+'</b><span>'+L('已超时','Over time')+'</span></div><div><b>¥'+S.bills.reduce(function(a,x){ return a+x.tot; },0)+'</b><span>'+L('今日已结','Settled today')+'</span></div></div>'
+ +'<div class="ty-main"><section class="ty-floor"><div class="ty-grid">'+S.rm.map(pot).join('')+'</div><div class="ty-ctl"><button class="ty-b o" data-act="t15">'+L('时间 +15 分钟','Clock +15 min')+'</button><span>'+L('含 '+FREE/60+' 小时，超时每半小时 ¥'+OT,FREE/60+' h included, then ¥'+OT+' per half hour')+'</span></div></section>'
+ +'<section class="ty-card"><h2>'+T(r.n)+L(' 包间',' room')+'</h2>'+(b?'<table class="ty-tb"><tr><td>'+T(TEA[b.tea].n)+L(' 一壶',' pot')+'</td><td>¥'+bl.tea+'</td></tr><tr><td>'+L('已坐 '+bl.m+' 分钟',bl.m+' min seated')+(bl.m>FREE?L('（超 '+(bl.m-FREE)+' 分钟）',' ('+(bl.m-FREE)+' min over)'):'')+'</td><td>¥'+bl.ot+'</td></tr>'+Object.keys(b.sn).map(function(k){ return '<tr><td>'+T(SN[k].n)+' × '+b.sn[k]+'</td><td>¥'+SN[k].p*b.sn[k]+'</td></tr>'; }).join('')+'<tr><td>'+L('续水 '+b.ref+' 次（免费）','Refills ×'+b.ref+' (free)')+'</td><td>¥0</td></tr><tr class="tot"><td>'+L('合计','Total')+'</td><td>¥'+bl.tot+'</td></tr></table>'+(bl.m<=FREE?'<p class="ty-note">'+L('还有 '+(FREE-bl.m)+' 分钟到两小时。',(FREE-bl.m)+' min until two hours.')+'</p>':'<p class="ty-warn">'+L('已超时，按规则每半小时 ¥'+OT+'。','Over time: ¥'+OT+' per started half hour.')+'</p>')+'<div class="ty-row"><button class="ty-b o" data-act="ref">'+L('续水','Refill')+'</button>'+Object.keys(SN).map(function(k){ return '<button class="ty-b o" data-sn="'+k+'">+'+T(SN[k].n)+'</button>'; }).join('')+'</div><button class="ty-b" data-act="out">'+L('结账','Check out')+'</button>'
+  :'<form id="of" class="ty-form" novalidate><div class="ty-2"><label>'+L('人数','Guests')+'<input id="o-g" inputmode="numeric" maxlength="2" value="'+esc(dr.g||'')+'"></label><label>'+L('茶','Tea')+'<select id="o-t">'+Object.keys(TEA).map(function(k){ return '<option value="'+k+'"'+((dr.t||'lj')===k?' selected':'')+'>'+T(TEA[k].n)+' ¥'+TEA[k].p+'</option>'; }).join('')+'</select></label></div><label class="ty-ck"><input type="checkbox" id="o-r"'+(dr.r?' checked':'')+'> '+L('已告知客人：含 2 小时，超时每半小时 ¥'+OT,'Guests told: 2 h included, ¥'+OT+' per half hour after')+'</label><button class="ty-b">'+L('开包间','Open the room')+'</button></form>'+(S.err?'<p class="ty-err" role="alert">'+T(S.err)+'</p>':''))+'</section></div>'
+ +'<section class="ty-card"><h2>'+L('今日账单','Today\'s bills')+'</h2>'+(S.bills.length?'<ul class="ty-list">'+S.bills.slice().reverse().map(function(x){ return '<li><b>'+T(rm(x.rm).n)+'</b><span>'+L(x.g+' 人 · '+x.mins+' 分钟',x.g+' guests · '+x.mins+' min')+(x.ot?L(' · 超时 ¥'+x.ot,' · overtime ¥'+x.ot):'')+'</span><b>¥'+x.tot+'</b><small>'+x.t+'</small></li>'; }).join('')+'</ul>':'<p class="ty-empty">'+L('今天还没有结账。','No bills yet today.')+'</p>')+'</section>'
+ +'<div class="ty-foot"><button class="ty-b o" data-act="csv">'+L('导出账单 CSV','Export bills CSV')+'</button><button class="ty-lk" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div>'; }
+document.addEventListener('submit',function(e){ if(e.target.id!=='of') return; e.preventDefault(); var g=$('#o-g').value.trim(),t=$('#o-t').value,r=$('#o-r').checked,R=rm(S.sel); S.draft={g:g,t:t,r:r};
+ if(!/^\d+$/.test(g)||+g<1) S.err=LL('填一下人数','Enter the number of guests');
+ else if(+g>R.cap) S.err=LL('这间最多坐 '+R.cap+' 人','This room seats up to '+R.cap);
+ else if(!r) S.err=LL('先把超时规则告诉客人再开','Tell the guests the overtime rule first');
+ else { S.tab[S.sel]={g:+g,tea:t,t0:S.now,ref:0,sn:{}}; S.err=null; S.draft=null; }
+ save(); paint(); });
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=ev.target.closest('[data-rm],[data-sn],[data-act]'); if(!b) return; var d=b.dataset;
+ if(d.rm){ S.sel=d.rm; S.err=null; S.draft=null; save(); paint(); return; }
+ if(d.sn){ var tb=S.tab[S.sel]; tb.sn[d.sn]=(tb.sn[d.sn]||0)+1; save(); paint(); return; }
+ if(d.act==='ref'){ S.tab[S.sel].ref++; save(); paint(); PX.toast(L('已续水','Refilled')); return; }
+ if(d.act==='t15'){ S.now+=15; save(); paint(); return; }
+ if(d.act==='out'){ var bl=bill(S.sel),R=rm(S.sel); PX.confirm(L(T(R.n)+' 结账 ¥'+bl.tot+'？','Check out '+T(R.n)+' for ¥'+bl.tot+'?'),L('结账后包间变为空闲。','The room becomes free after checkout.'),L('结账','Check out'),function(){ S.bills.push({rm:S.sel,g:S.tab[S.sel].g,mins:bl.m,tot:bl.tot,ot:bl.ot,t:hm(S.now)}); delete S.tab[S.sel]; save(); paint(); }); return; }
+ if(d.act==='csv'){ var rows=[[L('包间','Room'),L('人数','Guests'),L('分钟','Minutes'),L('超时费','Overtime'),L('合计','Total'),L('结账时间','Time')]]; S.bills.forEach(function(x){ rows.push([T(rm(x.rm).n),x.g,x.mins,x.ot,x.tot,x.t]); }); PX.csv('tearoom-bills.csv',rows); return; }
+ if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('包间和账单回到示例。','Rooms and bills return to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); } });
+HD.onLang(function(){ S=st.s; S.err=null; paint(); }); paint();
+})();

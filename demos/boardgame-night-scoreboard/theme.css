@@ -1,0 +1,37 @@
+/* ScorePad — a yellow legal pad on a wooden game table: ruled lines, red margin, pencilled numbers, circled leader */
+html body.px.sp{--ui-ink:#2B2620;--ui-bg:#6B4A33;margin:0;min-height:100vh;background:#6B4A33 radial-gradient(ellipse at 30% 0,#8A6246,#5A3D2A 70%);color:#2B2620;font-family:'HD Plus Jakarta Sans',var(--zh-sans,sans-serif)}
+.sp-wrap{max-width:1200px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.sp-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;color:#FBEFD9}.sp-h>div{flex:1 1 280px}.sp-h h1{margin:0;font:800 44px/1 'HD Plus Jakarta Sans',sans-serif;color:#FFD866;letter-spacing:-1px}.sp-h p{margin:6px 0 0;font-size:15px;color:#EAD7BC}
+.sp-tabs{display:flex;gap:4px;background:rgba(0,0,0,.25);padding:4px;border-radius:12px}.sp-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:9px;font-size:15px;font-weight:700;color:#EAD7BC}.sp-tabs button[aria-pressed=true]{background:#FFD866;color:#2B2620}.sp-tabs button:focus-visible{outline:2px solid #fff}
+.sp-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.sp-pl{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:rgba(0,0,0,.25);color:#FBEFD9;border-bottom:4px solid var(--c);min-width:80px}.sp-pl b{font-size:15px}.sp-clk{font:700 16px/1 ui-monospace,monospace}.sp-pl.on{background:#FBEFD9;color:#2B2620}.sp-pl:focus-visible{outline:2px solid #FFD866}
+.sp-sacts{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.sp-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}.sp-main>*{min-width:0}.sp-side{display:flex;flex-direction:column;gap:14px}
+.sp-paper{position:relative;background:#FFF6B8;background-image:repeating-linear-gradient(180deg,transparent 0 35px,#A9C6E8 35px 36px);border-radius:4px 4px 10px 10px;padding:0 16px 16px 56px;box-shadow:0 18px 30px rgba(0,0,0,.35);border-top:22px solid #8B2C2C}
+.sp-paper::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#E07A7A}
+.sp-ph{display:flex;justify-content:space-between;align-items:center;min-height:72px}.sp-ph small{font-size:14px;color:#6E6250;letter-spacing:1px}.sp-ph h2{margin:2px 0 0;font-size:22px}
+.sp-done{border:3px solid #B91C1C;color:#B91C1C;font-weight:800;font-size:16px;padding:4px 10px;border-radius:6px;transform:rotate(-6deg)}
+.sp-tw{overflow-x:auto}
+.sp-tab{border-collapse:collapse;width:100%;font-size:16px}.sp-tab th,.sp-tab td{height:36px;padding:0 6px;text-align:center}.sp-tab thead th{font-size:16px;border-bottom:3px solid var(--c,#2B2620);color:var(--c,#2B2620)}
+.sp-rl{text-align:left!important;font-weight:600;font-size:15px;color:#4A4033;white-space:nowrap}
+.sp-cell{width:100%;max-width:70px;box-sizing:border-box;border:none;border-bottom:1.5px dashed #9C8E70;background:transparent;font:600 18px 'Segoe Print','Comic Sans MS',cursive;color:#1F3A8A;text-align:center;padding:2px}.sp-cell:focus{outline:2px solid #1F3A8A;background:#FFFBDA}
+.sp-pen{font:600 18px 'Segoe Print','Comic Sans MS',cursive;color:#1F3A8A}
+.sp-new th{color:#1F3A8A}
+.sp-tab tfoot tr:first-child td,.sp-tab tfoot tr:first-child th{border-top:3px double #2B2620}
+.sp-tot{display:inline-block;min-width:44px;font:800 20px 'Segoe Print','Comic Sans MS',cursive;color:#1F3A8A}.sp-tot.lead{border:2.5px solid #B91C1C;border-radius:50%;padding:2px 8px;color:#B91C1C}
+.sp-paper.big .sp-tab{font-size:22px}.sp-paper.big .sp-tot{font-size:36px}.sp-paper.big .sp-tab th,.sp-paper.big .sp-tab td{height:52px}
+.sp-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sp-b{all:unset;cursor:pointer;background:#8B2C2C;color:#fff;padding:9px 16px;border-radius:10px;font-size:15px;font-weight:700}.sp-b.sm{font-size:14px;padding:7px 12px}.sp-b.o{background:#FFFDF0;color:#8B2C2C;border:2px solid #8B2C2C;padding:7px 14px}.sp-b.sm.o{padding:5px 10px}.sp-strip .sp-b.o{background:transparent;color:#FFD866;border-color:#FFD866}.sp-b:focus-visible,.sp-lk:focus-visible{outline:2px solid #1F3A8A}
+.sp-lk{all:unset;cursor:pointer;color:#EAD7BC;font-size:14px;text-decoration:underline}
+.sp-err{color:#B91C1C;font-size:14px;font-weight:600;margin:8px 0 0}
+.sp-card{background:#FBF4E6;border-radius:12px;padding:14px;box-shadow:0 8px 18px rgba(0,0,0,.25)}.sp-card h3{margin:0 0 10px;font-size:17px;color:#8B2C2C}
+.sp-seg{display:flex;gap:4px;margin-bottom:10px}.sp-seg button{all:unset;cursor:pointer;padding:5px 12px;border-radius:7px;background:#EADFC8;font-size:14px;font-weight:700}.sp-seg button.on{background:#2B2620;color:#FFD866}
+.sp-dice{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:18px}.sp-die{width:46px;height:46px;border-radius:10px;background:#fff;box-shadow:inset 0 -3px 0 #D6CBB4,0 2px 4px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font:800 22px ui-monospace,monospace}
+.sp-first{font-size:18px;font-weight:700;margin:0 0 10px}
+.sp-form{display:flex;flex-direction:column;gap:10px}.sp-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#5E5444}.sp-form input,.sp-form select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #D6CBB4;border-radius:8px;background:#fff;color:#2B2620;min-width:0}.sp-form .sp-b{align-self:flex-start}
+.sp-h1{padding:6px 0;min-height:60px}.sp-h1 b{font-size:16px}.sp-h1 span{font-size:14px;color:#6E6250;margin-left:8px}.sp-h1 p{margin:2px 0 0;font:600 16px 'Segoe Print','Comic Sans MS',cursive;color:#1F3A8A}
+.sp-bar{display:grid;grid-template-columns:60px minmax(0,1fr) 24px;gap:8px;align-items:center;font-size:15px;margin-bottom:8px}.sp-bar i{height:14px;background:#8B2C2C;border-radius:7px}
+.sp-empty{font-size:15px;color:#6E6250}
+.sp-foot{display:flex}
+@media (max-width:860px){.sp-main{grid-template-columns:1fr}}
+@media (max-width:520px){.sp-paper{padding:0 8px 14px 26px}.sp-tab th,.sp-tab td{padding:0 2px}.sp-rl{white-space:normal;font-size:14px}.sp-cell,.sp-pen{font-size:16px}.sp-cell{max-width:52px}.sp-tot{min-width:0;font-size:17px}.sp-tot.lead{padding:1px 4px}.sp-paper::before{left:16px}.sp-h h1{font-size:36px}.sp-sacts{margin-left:0}}

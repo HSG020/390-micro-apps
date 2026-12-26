@@ -1,0 +1,21 @@
+/* BuyBox — cash-register (POS) skeleton: a beige register body with a green LCD, chunky keypad and condition keys on the left, the buy ticket as a till roll in the middle, a catalogue lookup drawer on the right. Rajdhani keys + JetBrains Mono LCD */
+body.px.pos{margin:0;min-height:100vh;background:#3F4A52 linear-gradient(#4B5860,#2F383E);color:#2B2620;font-family:'HD Rajdhani','HD Inter',var(--zh-sans)}
+.ps-reg{max-width:1260px;margin:16px auto 100px;display:grid;grid-template-columns:360px 1fr 330px;gap:16px;padding:0 14px}
+.ps-body{background:linear-gradient(#EFE6D2,#D9CCB0);border-radius:18px;padding:16px;box-shadow:0 12px 0 #A99A7C,0 24px 40px rgba(0,0,0,.4)}
+.ps-brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ps-brand h1{margin:0;font:700 28px 'HD Rajdhani';letter-spacing:.08em;color:#7C2D12}.ps-brand span{font-size:14px;color:#6B5E48}
+.ps-lcd{background:#9DB38A;border:6px solid #4A4436;border-radius:8px;padding:10px 12px;font-family:'HD JetBrains Mono',monospace;color:#1F2A14;box-shadow:inset 0 3px 8px rgba(0,0,0,.35);min-height:96px}
+.ps-lcd .a{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ps-lcd .b{font-size:34px;text-align:right;font-weight:700;letter-spacing:.04em}
+.ps-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.ps-k{all:unset;cursor:pointer;text-align:center;background:linear-gradient(#FBF7EE,#E2D8C2);border-radius:8px;padding:12px 0;font:700 20px 'HD Rajdhani';box-shadow:0 4px 0 #A99A7C;color:#2B2620}.ps-k:active,.ps-k.on{transform:translateY(3px);box-shadow:0 1px 0 #A99A7C}
+.ps-k.c{background:linear-gradient(#FDE68A,#F59E0B)}.ps-k.r{background:linear-gradient(#FCA5A5,#DC2626);color:#fff}.ps-k.g{background:linear-gradient(#86EFAC,#16A34A);color:#fff}.ps-k.on{outline:3px solid #7C2D12}.ps-k.w2{grid-column:span 2}
+.ps-roll{background:#FFFEF9;border-radius:6px;padding:16px 18px 30px;font:14px/1.6 'HD JetBrains Mono',monospace;box-shadow:0 10px 24px rgba(0,0,0,.35);align-self:start;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x;min-width:0}
+.ps-roll .h{text-align:center;font-weight:700}.ps-roll hr{border:0;border-top:1px dashed #999;margin:8px 0}.ps-li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:3px 0}.ps-li.on{background:#FEF3C7}
+.ps-li button{all:unset;cursor:pointer;color:#B91C1C;padding:0 4px}.ps-tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.ps-cat{background:#EFE6D2;border-radius:12px;padding:14px;font-size:14px;align-self:start;box-shadow:0 8px 0 #A99A7C}.ps-cat h3{margin:0 0 8px;font:700 20px 'HD Rajdhani';letter-spacing:.04em;color:#7C2D12}
+.ps-in{font:15px 'HD Inter';padding:8px;border:2px solid #A99A7C;border-radius:6px;width:100%;box-sizing:border-box;background:#FFFEF9;color:#2B2620}
+.ps-res{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px;border-bottom:1px dashed #C9BB9C;width:100%;box-sizing:border-box}@media (hover:hover) and (pointer:fine){.ps-res:hover{background:#E2D8C2}}.ps-res b{font-size:16px}.ps-res .hot{color:#B91C1C;font-weight:700}
+.ps-warn{color:#B91C1C;font-weight:700}
+small{font-size:14px}
+@media(max-width:1100px){.ps-reg{grid-template-columns:340px 1fr}.ps-cat{grid-column:1/-1}}
+@media(max-width:720px){.ps-reg{grid-template-columns:1fr}.ps-lcd .b{font-size:28px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

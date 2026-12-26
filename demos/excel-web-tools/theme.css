@@ -1,0 +1,18 @@
+/* WashLine — industrial laundry line: steel rail, blue water stations, white tickets */
+body.px.wl{margin:0;min-height:100vh;background:#E6EDF2;color:#1E2830;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.wl-w{max-width:1260px;margin:0 auto;padding:16px 14px 40px}.wl-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.wl-w h1{margin:0;font:700 32px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#1D5F8A}.wl-w header>span{font-size:15px;color:#5A6872}
+.wl-line{display:flex;gap:8px;overflow-x:auto;padding:16px 10px 14px;background:#fff;border-radius:12px;margin-bottom:14px;border-top:6px solid #9AA8B3;position:relative}
+.wl-st{flex:1 0 118px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#F1F5F8;border:2px solid #C9D5DE;border-radius:12px;padding:10px 6px;font:14px 'HD Inter',var(--zh-sans,sans-serif);color:#5A6872;cursor:pointer;position:relative;text-align:center}
+.wl-st b{font-size:15px;color:#1E2830}.wl-st span{font-family:'HD JetBrains Mono',monospace}.wl-st.on{background:#DDEEFA;border-color:#2F86C2}.wl-st.on i{position:absolute;top:-10px;width:36px;height:10px;border-radius:5px 5px 0 0;background:#2F86C2}
+.wl-st.in,.wl-st.out{cursor:default;background:#1E2830;border-color:#1E2830;color:#B9C6D0}.wl-st.in b,.wl-st.out b{color:#fff}.wl-st.in span,.wl-st.out span{font-size:22px;color:#7FD0FF}
+.wl-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}.wl-g>*{min-width:0}
+.wl-main,.wl-side{background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}.wl-main h2,.wl-side h2{margin:0;font-size:17px}
+.wl-tw{overflow-x:auto}.wl-t{width:100%;border-collapse:collapse;font-size:15px}.wl-t th,.wl-t td{padding:6px 8px;border-bottom:1px solid #E3EAF0;text-align:left;white-space:nowrap}.wl-t th{font:600 14px 'HD JetBrains Mono',monospace;color:#5A6872;background:#F4F7F9}.wl-t td:nth-child(5){font-family:'HD JetBrains Mono',monospace}
+.wl-t tr.fl td{background:#FFF6DC}.wl-t em{color:#B26B00;font-style:normal;font-weight:600}.wl-t.pv td:not(:first-child),.wl-t.pv th:not(:first-child){text-align:right;font-family:'HD JetBrains Mono',monospace}
+.wl-rej{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:15px}.wl-rej li{background:#FBE7E2;border-radius:6px;padding:6px 9px}.wl-rej code{font-size:14px}
+.wl-empty{margin:0;font-size:15px;color:#5A6872}
+.wl-paste{font-size:15px}.wl-paste summary{cursor:pointer;font-weight:600}.wl-paste textarea{width:100%;box-sizing:border-box;margin-top:8px;font:14px 'HD JetBrains Mono',monospace;padding:8px;border:1px solid #C9D5DE;border-radius:8px}
+.wl-err{margin:6px 0 0;background:#FBE1DC;color:#8E2A1D;border-radius:8px;padding:7px 10px;font-size:14px}
+.wl-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.wl-b{background:#1D5F8A;color:#fff;border:0;border-radius:8px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.wl-b.o{background:#fff;color:#1E2830;border:1px solid #C9D5DE}
+@media (max-width:900px){.wl-g{grid-template-columns:1fr}}

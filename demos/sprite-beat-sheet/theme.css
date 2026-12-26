@@ -1,0 +1,26 @@
+/* FrameBeat — sheet-music skeleton: a cream score page with a title/composer header, one five-line stave per animation (idle/run/jump/attack), each frame a note-head on a beat with its duration, bar lines every 4 frames, a red playhead; a brass metronome with swinging pendulum sets the fps; a small pixel-art "stage" previews the sprite. Ink black on parchment, Cormorant-like headings via Cormorant Garamond + JetBrains Mono */
+body.px.sbs{margin:0;min-height:100vh;background:#3A2F28;color:#211A14;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.sb-w{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 260px;gap:18px}
+.sb-pg{background:#F7F0DE;border-radius:2px;padding:24px 28px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.sb-tt{text-align:center;border-bottom:1px solid #C9BB98;padding-bottom:8px}.sb-tt h1{margin:0;font:600 34px 'HD Cormorant Garamond';color:#211A14}.sb-tt div{font-size:14px;color:#6B5D48;display:flex;justify-content:space-between}
+.sb-sv{margin-top:14px;cursor:pointer;border-radius:6px;padding:4px}.sb-sv.on{background:rgba(201,187,152,.35)}
+.sb-sv .h{display:flex;gap:10px;align-items:baseline;font-size:15px}.sb-sv .h b{font:600 20px 'HD Cormorant Garamond'}.sb-sv .h .w{color:#B42318;font-size:14px}
+.sb-sv svg{display:block;width:100%;height:auto;overflow:visible}
+.sb-sd{display:flex;flex-direction:column;gap:14px}
+.sb-mt{background:#F7F0DE;border-radius:10px;padding:14px;text-align:center}
+.sb-mt .bd{position:relative;width:150px;height:170px;margin:0 auto;background:linear-gradient(#7A4B2A,#5A3720);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.sb-mt .pd{position:absolute;left:50%;bottom:20px;width:4px;height:130px;background:#E8D9B0;transform-origin:bottom center;margin-left:-2px}.sb-mt .pd::after{content:'';position:absolute;top:30px;left:-9px;width:22px;height:14px;background:#C9A23C;border-radius:3px}
+.sb-mt .pd.go{animation:sw var(--bt) ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.sb-mt b{font:700 30px 'HD JetBrains Mono';display:block;margin-top:6px}
+.sb-st{background:#2B2420;border-radius:10px;padding:14px;text-align:center;color:#F7F0DE}.sb-st canvas{image-rendering:pixelated;width:160px;height:160px;background:#5C8D6E;border-radius:6px}
+.sb-p{background:#F7F0DE;border-radius:10px;padding:12px}.sb-p h2{margin:0 0 6px;font:600 20px 'HD Cormorant Garamond';color:#211A14}
+.sb-p input,.sb-p select{font:15px 'HD JetBrains Mono';padding:5px;border:1px solid #A8997A;border-radius:4px;background:#fff;color:#211A14;width:70px}
+.sb-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:6px;background:#211A14;color:#F7F0DE;font-weight:700;font-size:14px}.sb-b.o{background:transparent;color:#211A14;border:1px solid #211A14}
+.sb-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sb-ck div{font-size:14px;margin:2px 0}.sb-ck .n{color:#B42318}.sb-ck .y{color:#2E6B3A}
+small{font-size:14px}
+@media(max-width:860px){.sb-w{grid-template-columns:1fr}.sb-pg{padding:14px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard focus for existing interactive cards. */
+.sb-sv[data-an]:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}

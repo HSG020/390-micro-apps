@@ -1,0 +1,30 @@
+/* MeepleShelf — walnut game cabinet with coloured box spines, cork-board floor plan, chunky meeple-yellow buttons */
+html body.px.ms{--ui-ink:#2E2219;--ui-bg:#F2E8D8;margin:0;min-height:100vh;background:#F2E8D8;color:#2E2219;font-family:'HD Rubik',var(--zh-sans,sans-serif)}
+.ms-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.ms-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.ms-h>div{flex:1 1 260px}.ms-h h1{margin:0;font:800 42px/1 'HD Rubik',sans-serif;color:#7A3E1D}.ms-h p{margin:6px 0 0;font-size:15px;color:#6E5A48}
+.ms-tabs{display:flex;gap:4px}.ms-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:10px;font-size:15px;font-weight:700;background:#fff;border:2px solid #2E2219}.ms-tabs button[aria-pressed=true]{background:#F5B82E}
+.ms-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}.ms-main>*{min-width:0}.ms-side{display:flex;flex-direction:column;gap:14px}
+.ms-card{background:#FFFBF4;border:2px solid #2E2219;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #2E2219}.ms-card h2{margin:0;font-size:18px}.ms-card p{margin:0;font-size:15px}
+.ms-cab{background:#5A3A22;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.ms-shelf{display:flex;gap:4px;align-items:flex-end;height:120px;border-bottom:8px solid #3E2714;padding:0 6px}
+.ms-box{all:unset;cursor:pointer;box-sizing:border-box;flex:1;min-width:0;height:100%;background:var(--c);border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset -4px 0 0 rgba(0,0,0,.2)}
+.ms-box span{writing-mode:vertical-rl;font-size:14px;font-weight:700;color:#fff;max-height:110px;overflow:hidden}.ms-box i{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#F5B82E;color:#2E2219;font-style:normal;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ms-box:hover{transform:translateY(-6px)}.ms-box:focus-visible{outline:3px solid #F5B82E}
+.ms-gap{flex:1;min-width:0;height:100%;border:2px dashed rgba(255,255,255,.35);border-bottom:0;display:flex;align-items:center;justify-content:center}.ms-gap span{font-size:14px;color:#F5B82E;font-weight:700}
+.ms-floor{position:relative;height:260px;background:#D7B88A;background-image:radial-gradient(rgba(90,58,34,.25) 1px,transparent 1.5px);background-size:10px 10px;border-radius:10px}
+.ms-tb{all:unset;cursor:pointer;position:absolute;transform:translate(-50%,0);background:#fff;border:3px solid #2E2219;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;box-sizing:border-box}
+.ms-tb.s2{width:80px;height:70px}.ms-tb.s4{width:110px;height:76px}.ms-tb.s6{width:140px;height:84px}.ms-tb.s8{width:110px;height:110px;border-radius:50%}
+.ms-tb b{font-size:16px}.ms-tb small{font-size:14px;color:#6E5A48;white-space:nowrap}.ms-tb i{position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:4px;border:2px solid #fff}
+.ms-tb.busy{background:#F5B82E}.ms-tb.bk{background:#DCE9F5}.ms-tb.on{box-shadow:0 0 0 4px #7A3E1D}.ms-tb:focus-visible{outline:3px solid #1F5F8A}
+.ms-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.ms-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#6E5A48;flex:1;min-width:0}.ms-f input,.ms-f select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid #C9B497;border-radius:9px;background:#fff;color:#2E2219;min-width:0}
+.ms-ck{display:block;font-size:15px}.ms-ck input{width:17px;height:17px;vertical-align:-3px;accent-color:#7A3E1D}
+.ms-bill{display:flex;justify-content:space-between;align-items:center;background:#FFF2CC;border-radius:10px;padding:10px;font-size:15px}.ms-bill b{font-size:24px}
+.ms-list{list-style:none;margin:0;padding:0}.ms-list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #C9B497;font-size:15px}.ms-list span{flex:1;min-width:0}
+.ms-b{all:unset;cursor:pointer;background:#F5B82E;color:#2E2219;border:2px solid #2E2219;padding:7px 14px;border-radius:10px;font-size:15px;font-weight:800;align-self:flex-start}.ms-b.o{background:#fff}.ms-b[disabled]{opacity:.55;cursor:not-allowed}
+.ms-b:focus-visible,.ms-lk:focus-visible,.ms-tabs button:focus-visible{outline:3px solid #1F5F8A;outline-offset:2px}
+.ms-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#1F5F8A}
+.ms-err{color:#A3271E;font-size:14px;margin:0;font-weight:600}.ms-mut{font-size:14px;color:#6E5A48;margin:0}.ms-card .ms-mut{font-size:14px}
+.ms-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.ms-main{grid-template-columns:1fr}}
+@media (max-width:560px){.ms-h h1{font-size:34px}.ms-shelf{height:100px}.ms-floor{height:300px}.ms-tb.s2{width:64px}.ms-tb.s4{width:84px}.ms-tb.s6{width:96px}.ms-tb.s8{width:84px;height:84px}.ms-tb small{white-space:normal;text-align:center}}

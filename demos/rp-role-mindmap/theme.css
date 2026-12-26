@@ -1,0 +1,20 @@
+/* RoleTree — mind-map skeleton: an infinite-canvas feel with a dotted grid, the server as the centre bubble, coloured organic branches (curved SVG paths) out to faction nodes and leaf job nodes, a floating inspector card for the selected node, and a balance meter pinned to the corner. Dark slate canvas, marker colours, Nunito-like via Fredoka + JetBrains Mono */
+body.px.rrm{margin:0;min-height:100vh;background:#1E2230 radial-gradient(#353B52 1px,transparent 1px) 0 0/22px 22px;color:#EEF0F7;font-family:'HD Fredoka',var(--zh-sans,sans-serif)}
+.rm-w{max-width:1240px;margin:0 auto;padding:14px 16px 40px}
+.rm-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rm-h h1{margin:0;font:700 26px 'HD Fredoka';color:#FFD166}
+.rm-cv{overflow-x:auto;margin-top:8px}.rm-cv svg{display:block;width:1100px;height:600px;margin:0 auto}
+.nd{cursor:pointer}.nd rect{stroke-width:2.5}.nd text{font-family:'HD Fredoka';fill:#1E2230;font-size:15px;font-weight:600}.nd.on rect{stroke:#fff;stroke-width:4}.nd.bad rect{stroke:#FF5A5F;stroke-dasharray:5 3}
+.rm-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.rm-p{background:#2A2F42;border:1px solid #444B66;border-radius:14px;padding:14px}.rm-p h2{margin:0 0 8px;font:700 18px 'HD Fredoka';color:#FFD166}
+.rm-p label{display:inline-flex;flex-direction:column;font-size:14px;color:#B9BED3;margin:4px 8px 4px 0}.rm-p input,.rm-p select{font:15px 'HD JetBrains Mono';padding:6px;border:1px solid #545C7D;border-radius:6px;background:#1E2230;color:#EEF0F7}
+.rm-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;background:#FFD166;color:#1E2230;font-weight:700;font-size:14px}.rm-b.o{background:transparent;color:#EEF0F7;border:1px solid #8C93B0}.rm-b.r{background:#FF5A5F;color:#fff}
+.rm-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.rm-ck div{font-size:15px;margin:3px 0}.rm-ck .n{color:#FF8A8E}.rm-ck .y{color:#7BE0A8}
+.rm-mt{height:12px;border-radius:6px;background:#1E2230;overflow:hidden;display:flex;margin:6px 0}.rm-mt i{display:block;height:12px}
+small{font-size:14px}
+@media(max-width:820px){.rm-g{grid-template-columns:1fr}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard focus for existing interactive cards. */
+g.nd[data-n]:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}
+g.nd[data-n]:focus-visible rect{stroke:#FFD24A;stroke-width:4}

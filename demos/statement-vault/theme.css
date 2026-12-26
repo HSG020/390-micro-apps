@@ -1,0 +1,25 @@
+/* VaultRead — bank vault skeleton: a round steel vault door with a combination dial (turn it to pick a month), a wall of safe-deposit boxes (one per statement month, opening to show the month's ledger), a brass nameplate for the applicant, and a teller's verification slip. Gunmetal, brushed steel, brass, ledger green */
+body.px.stv{margin:0;min-height:100vh;background:#1C2126;color:#E8ECEF;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.sv-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.sv-hd{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sv-hd h1{margin:0;font:800 24px 'HD Inter';color:#D9B45A;letter-spacing:.08em}
+.sv-main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;margin-top:12px}.sv-main>*{min-width:0}
+.sv-door{width:270px;height:270px;border-radius:50%;margin:0 auto;background:radial-gradient(circle,#9AA4AC 0,#6E7880 45%,#4A5258 70%,#2E3438 72%,#7E888F 74%,#3A4248 100%);box-shadow:0 14px 34px rgba(0,0,0,.6);position:relative;display:grid;place-items:center}
+.sv-dial{width:150px;height:150px;border-radius:50%;background:conic-gradient(from 0deg,#C9CFD4,#8E979E,#C9CFD4,#8E979E,#C9CFD4);box-shadow:inset 0 0 0 8px #5A6268;position:relative;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.sv-dial:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:22px;margin-left:-2px;background:#B3261E;border-radius:2px}
+.sv-dk{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.sv-k{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;background:#3A4248;border:2px solid #D9B45A;display:grid;place-items:center;font:800 20px 'HD Inter';color:#D9B45A}
+.sv-plate{background:linear-gradient(#E3C677,#B8923A);color:#2A2008;border-radius:6px;padding:10px 12px;margin-top:14px;font-size:14px}
+.sv-plate select{width:100%;padding:6px;margin-top:4px;font:14px 'HD Inter';border-radius:4px;border:1px solid #6A5418}
+.sv-boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sv-bx{all:unset;cursor:pointer;background:linear-gradient(#8E979E,#5E676E);border-radius:4px;padding:10px 6px;text-align:center;font:700 14px 'HD JetBrains Mono';color:#1C2126;box-shadow:inset 0 0 0 2px #3A4248}
+.sv-bx i{display:block;width:16px;height:16px;border-radius:50%;margin:6px auto 0;background:#3A4248}.sv-bx.on{background:linear-gradient(#E3C677,#B8923A)}.sv-bx.fl i{background:#E5533D}
+.sv-led{background:#F3F1E7;color:#1D2A1D;border-radius:6px;padding:12px;margin-top:12px;font-size:14px;overflow-x:auto}
+.sv-led table{width:100%;border-collapse:collapse;min-width:420px}.sv-led td,.sv-led th{padding:4px 6px;border-bottom:1px solid #D6D2C0;text-align:left}.sv-led .in{color:#1E6B3A}.sv-led .out{color:#8A2A1E}.sv-led tr.fl{background:#FDE7DF}
+.sv-slip{background:#fff;color:#1C2126;border-radius:6px;padding:12px;margin-top:12px;font-size:14px;border-top:6px solid #2E7D4F}
+.sv-slip .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sv-slip b{display:block;font:800 18px 'HD JetBrains Mono'}
+.sv-fl{color:#8A2A1E;margin:3px 0}
+.sv-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#D9B45A;color:#1C2126;font:700 14px 'HD Inter';margin:4px 4px 0 0;display:inline-block}.sv-b.o{background:transparent;color:#D9B45A;border:1px solid #D9B45A}
+.sv-slip input{width:90px;padding:5px;border:1px solid #999;border-radius:4px;font:14px 'HD JetBrains Mono'}
+@media(max-width:860px){.sv-main{grid-template-columns:minmax(0,1fr)}.sv-boxes{grid-template-columns:repeat(3,minmax(0,1fr))}.sv-slip .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

@@ -1,0 +1,38 @@
+/* DreamWeave — midnight indigo, a willow hoop with amber thread, beads by mood, feathers for recurring symbols; Cinzel display */
+html body.px.dw{--ui-ink:#ECE6F5;--ui-bg:#12152A;--px-rib-bg:#0B0D1C;margin:0;min-height:100vh;background:radial-gradient(90% 60% at 30% 0%,#232848,#12152A 70%);color:#ECE6F5;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.dw-wrap{max-width:1200px;margin:0 auto;padding:22px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.dw-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.dw-h>div{flex:1 1 280px}.dw-h h1{margin:0;font:600 42px/1 'HD Cinzel',var(--zh-serif,serif);color:#E3B877;letter-spacing:.06em}.dw-h p{margin:8px 0 0;font-size:16px;color:#A9A6C4}
+.dw-tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:4px;border-radius:24px}.dw-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:20px;font-size:15px;font-weight:600;color:#A9A6C4}.dw-tabs button[aria-pressed=true]{background:#E3B877;color:#1A1630}.dw-tabs button:focus-visible{outline:2px solid #8FC9C2}
+.dw-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}.dw-main>*{min-width:0}.dw-side{display:flex;flex-direction:column;gap:14px}
+.dw-stage{display:flex;flex-direction:column;align-items:center}
+.dw-svg{width:100%;max-width:440px;height:auto;overflow:visible}
+.dw-hoop{fill:none;stroke:#8A6A45;stroke-width:9;filter:drop-shadow(0 0 18px rgba(227,184,119,.25))}
+.dw-thread polygon,.dw-thread line{fill:none;stroke:rgba(227,184,119,.42);stroke-width:1}
+.dw-bead{cursor:pointer;animation:dwIn .6s calc(var(--i)*80ms) both;transform-box:fill-box;transform-origin:center}.dw-bead circle:first-child{stroke:#1A1630;stroke-width:2;transition:r .3s}.dw-bead:hover circle:first-child,.dw-bead.sel circle:first-child{stroke:#fff;stroke-width:3}.dw-bead.sel{filter:drop-shadow(0 0 8px rgba(255,255,255,.7))}.dw-bead:focus-visible{outline:none}.dw-bead:focus-visible circle:first-child{stroke:#8FC9C2;stroke-width:4}
+.dw-fe line{stroke:#8A6A45;stroke-width:1.5}.dw-fe path{fill:#D8CBB4;opacity:.85}.dw-fe{animation:dwSway 5s ease-in-out infinite;transform-origin:center top;transform-box:fill-box}.dw-fe text{fill:#ECE6F5;font-size:17px;text-anchor:middle}
+.dw-leg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:14px;color:#A9A6C4}.dw-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.dw-cap{background:rgba(255,255,255,.05);border:1px solid rgba(227,184,119,.3);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}.dw-cap label{font-size:15px;color:#E3B877}
+.dw-cap textarea{font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0F1226;color:#ECE6F5;resize:vertical}.dw-cap textarea::placeholder{color:#7D8197}
+.dw-cr{display:flex;gap:8px;flex-wrap:wrap}
+.dw-b{all:unset;cursor:pointer;padding:9px 18px;border-radius:22px;background:#E3B877;color:#1A1630;font-size:15px;font-weight:700}.dw-b.o{background:transparent;color:#E3B877;border:1px solid #E3B877;padding:8px 16px}.dw-b.rec{position:relative;padding-left:34px}.dw-b.rec::before{content:'';position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#E07A6A;animation:dwPulse 1s infinite}
+.dw-b:focus-visible,.dw-lk:focus-visible,.dw-mo:focus-visible{outline:2px solid #8FC9C2}
+.dw-lk{all:unset;cursor:pointer;font-size:14px;color:#A9A6C4;text-decoration:underline}
+.dw-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}.dw-card h2{margin:0 0 10px;font:600 20px 'HD Cinzel',var(--zh-serif,serif);color:#E3B877}
+.dw-time{margin:0;font-size:14px;color:#A9A6C4}.dw-un{color:#E3B877}
+.dw-card blockquote{margin:8px 0 12px;font:500 19px/1.5 'HD Cormorant Garamond',var(--zh-serif,serif);color:#F4EEFA;border-left:2px solid #E3B877;padding-left:12px}
+.dw-moods{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.dw-mo{all:unset;cursor:pointer;padding:6px 12px;border-radius:16px;font-size:14px;border:1px solid var(--c);color:var(--c)}.dw-mo.on{background:var(--c);color:#1A1630}
+.dw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}.dw-row label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#A9A6C4;flex:1 1 120px}.dw-row input:not([type=range]):not([type=checkbox]){font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:#0F1226;color:#ECE6F5;min-width:0}.dw-row input[type=range]{accent-color:#E3B877}
+.dw-row label.dw-ck{flex-direction:row;align-items:center;flex:0 0 auto;gap:6px}.dw-ck input{accent-color:#E3B877;width:18px;height:18px}
+.dw-err{color:#F2A093;font-size:14px;margin:4px 0 0}.dw-mut{font-size:14px;color:#A9A6C4}
+.dw-pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.dw-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.dw-bars li{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;font-size:15px}.dw-bars i{height:10px;border-radius:5px;background:linear-gradient(90deg,#8A6A45,#E3B877)}.dw-bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dw-mood-row{display:flex;flex-wrap:wrap;gap:14px;font-size:15px}.dw-mood-row span{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.dw-bed{min-height:calc(100vh - 40px);background:#05060D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px 18px;box-sizing:border-box}.dw-cap.big{width:min(640px,100%);background:transparent;border-color:rgba(227,184,119,.18)}.dw-cap.big textarea{font-size:20px;background:#0A0B16;color:#CFC8DE}.dw-bed .dw-b{background:#8A6A45;color:#05060D}
+.dw-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@keyframes dwIn{from{opacity:0;transform:scale(.2)}}
+@keyframes dwSway{50%{transform:rotate(3deg)}}
+@keyframes dwPulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dw-bead,.dw-fe{animation:none}}
+@media (max-width:900px){.dw-main{grid-template-columns:1fr}}
+@media (max-width:520px){.dw-h h1{font-size:32px}.dw-bars li{grid-template-columns:90px 1fr 26px}}
+@media (max-width:520px){.dw-fe text{font-size:19px}}

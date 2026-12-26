@@ -1,0 +1,25 @@
+/* TruckBed — matte navy pickup seen from above, ribbed steel bed, yard timber colours */
+body.px.tb{margin:0;min-height:100vh;background:#ECEAE4;color:#1E2428;font-family:'HD Barlow',var(--zh-sans,sans-serif)}
+.tb-w{max-width:1240px;margin:0 auto;padding:16px 14px 40px}.tb-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.tb-w h1{margin:0;font:700 38px 'HD Barlow Condensed',var(--zh-sans,sans-serif);color:#2C4A63}.tb-w header span{font-size:16px;color:#585E62}
+.tb-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.tb-g>*{min-width:0}
+.tb-truck{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:0}
+.tb-cab{height:70px;background:#2C4A63;border-radius:40px 40px 8px 8px;margin:0 30px;display:flex;align-items:center;justify-content:center;color:#C9D6E0;font-size:15px;box-shadow:inset 0 -14px 0 #233C51}
+.tb-bed{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:78px;gap:5px;background:repeating-linear-gradient(90deg,#4B5257 0 10px,#555C61 10px 20px);border:8px solid #2C4A63;border-top-width:4px;padding:8px;margin:0 30px}
+.tb-it{grid-column:span var(--w);background:var(--c);border:2px solid #0003;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;font:600 15px 'HD Barlow',var(--zh-sans,sans-serif);color:#1E2428;padding:2px 4px;min-width:0;overflow:hidden}
+.tb-it span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.tb-it small{font-size:14px;font-weight:400}
+.tb-free{border:2px dashed #FFFFFF30;border-radius:6px}
+.tb-gate{height:12px;background:#233C51;margin:0 30px 14px;border-radius:0 0 6px 6px}
+.tb-meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tb-meters div{background:#F4F3EF;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}.tb-meters small{font-size:14px;color:#5F656A}.tb-meters b{font-size:18px}
+.tb-meters i{height:8px;border-radius:4px;background:linear-gradient(90deg,#2C4A63 var(--p),#D9D7D0 0)}.tb-meters .hot i{background:linear-gradient(90deg,#C0452B var(--p),#D9D7D0 0)}.tb-meters .hot b{color:#C0452B}
+.tb-shelf h3{margin:14px 0 8px;font-size:17px}.tb-mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tb-mats button{background:#fff;border:1.5px solid #D9D6CE;border-left:8px solid var(--c);border-radius:8px;padding:7px 9px;text-align:left;cursor:pointer;font:15px 'HD Barlow',var(--zh-sans,sans-serif);color:#1E2428;display:flex;flex-direction:column}.tb-mats small{font-size:14px;color:#5F656A}
+.tb-extra{margin:10px 0 0;background:#FFF2CC;border-radius:8px;padding:8px 10px;font-size:15px}
+.tb-jobs{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}.tb-jobs h2{margin:0;font:700 24px 'HD Barlow Condensed',var(--zh-sans,sans-serif)}
+.tb-job{border-radius:12px;padding:10px 12px;border:1.5px solid #D9D6CE;border-left:8px solid #9AA0A6;display:flex;flex-direction:column;gap:4px}
+.tb-job>div{display:flex;gap:10px;align-items:baseline}.tb-job b{font-size:18px}.tb-job span{font-size:16px}.tb-job p{margin:0;font-size:15px}
+.tb-job.ok{border-left-color:#3C7A4A}.tb-job.miss{border-left-color:#C0452B}.tb-job.miss>p:first-of-type{color:#A13A22}.tb-job.cx{opacity:.6;border-style:dashed}
+.tb-eta{color:#4C565C}.tb-eta.late{color:#A13A22;font-weight:600}.tb-job .tb-b{align-self:flex-start}
+.tb-btns{display:flex;gap:6px;flex-wrap:wrap}.tb-b{background:#2C4A63;color:#fff;border:0;border-radius:9px;padding:8px 13px;font:600 15px 'HD Barlow',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.tb-b.o{background:#fff;color:#1E2428;border:1px solid #CFCBC1}.tb-b:disabled{opacity:.45;cursor:not-allowed}
+.tb-mute{margin:0;font-size:14px;color:#5F656A}
+@media (max-width:900px){.tb-g{grid-template-columns:1fr}.tb-bed,.tb-cab,.tb-gate{margin-left:0;margin-right:0}.tb-bed{grid-auto-rows:64px}.tb-it{font-size:14px}}

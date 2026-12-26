@@ -1,0 +1,28 @@
+/* firefly-catch */
+html body.px.ff{--ui-ink:#1A1A12;--ui-bg:#F7F6EF;margin:0;min-height:100vh;background:#F7F6EF;color:#1A1A12;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ff-wrap{max-width:1140px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.ff-h h1{margin:0;font:800 46px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#CA8A04}.ff-h p{margin:6px 0 0;font-size:15px;color:#4B5D6E;max-width:820px}
+.ff-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ff-kpi div{background:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.ff-kpi b{font-size:24px}.ff-kpi span{font-size:14px;color:#4B5D6E}.ff-kpi .bad b{color:#C62828}
+.ff-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.ff-card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.ff-card h2{margin:0;font:700 20px 'HD Space Grotesk','HD Inter',sans-serif;overflow-wrap:anywhere}
+.ff-svg{width:100%;height:auto}
+.ff-tabs{display:flex;gap:6px;flex-wrap:wrap}.ff-tab{font:inherit;font-size:14px;cursor:pointer;padding:6px 10px;border-radius:10px;border:2px solid #CFDCE7;background:#fff;color:#1A1A12;max-width:100%;overflow-wrap:anywhere;text-align:left}.ff-tab.on{border-color:#1A1A12;font-weight:700}.ff-tab.bad{background:#FDECEC}.ff-tab.done{opacity:.7}
+.ff-flags{margin:0;padding:8px 12px 8px 28px;border-radius:10px;background:#FDECEC;color:#9B1C1C;font-size:14px;font-weight:600}.ff-ok{margin:0;padding:8px 12px;border-radius:10px;background:#E7F6EC;color:#1E6B3A;font-size:14px;font-weight:600}
+.ff-log{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.ff-log li{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:#F0F5F9;font-size:14px}.ff-log li.bad{background:#FFD9D9}.ff-log span{font-weight:700}
+.ff-form{display:flex;flex-direction:column;gap:8px}.ff-two{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.ff-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}.ff-form input,.ff-form select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid #CFDCE7;border-radius:10px;min-width:0;background:#fff}
+.ff-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-end}.ff-row label{flex:1 1 160px}
+.ff-b{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:#CA8A04;color:#fff}.ff-b.o{background:#fff;color:#1A1A12;border:2px solid #1A1A12;font-size:14px;padding:7px 12px}
+.ff-lk{font:inherit;font-size:14px;background:none;border:0;color:#9B1C1C;text-decoration:underline;cursor:pointer}
+.ff-err{margin:0;color:#B00020;font-size:14px}.ff-note{margin:0;font-size:14px;color:#4B5D6E}
+.ff-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:820px){.ff-main{grid-template-columns:1fr}}@media(max-width:420px){.ff-two{grid-template-columns:1fr}}
+.ff-field{position:relative;height:300px;border-radius:14px;background:radial-gradient(circle at 50% 120%,#24402A,#0D1B14 70%);overflow:hidden}
+.ff-fly{position:absolute;width:56px;height:56px;margin:-28px;border:0;border-radius:50%;background:radial-gradient(circle,#FDE68A 0 20%,rgba(253,230,138,.35) 40%,transparent 70%);cursor:pointer;touch-action:none;animation:ffglow 2.4s ease-in-out infinite}
+.ff-fly::after{content:"";position:absolute;inset:4px;border-radius:50%;border:3px solid transparent}
+.ff-fly.hold::after{border-color:#FDE68A;animation:ffring 2s linear forwards;clip-path:inset(0 0 0 0)}
+@keyframes ffglow{50%{opacity:.55;transform:translateY(-6px)}}
+@keyframes ffring{from{transform:scale(1.6);opacity:.2}to{transform:scale(1);opacity:1}}
+.ff-ping{position:absolute;right:12px;top:12px;max-width:62%;padding:10px 12px;border-radius:12px;background:#fff;color:#1A1A12;font:600 14px/1.4 inherit;border:0;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:ffin .3s ease-out}
+@keyframes ffin{from{transform:translateY(-14px);opacity:0}}
+.ff-log{flex-direction:column;flex-wrap:nowrap}.ff-log li{flex-direction:column;align-items:flex-start}
+.ff-jar{margin:0;font-size:14px;font-weight:600}

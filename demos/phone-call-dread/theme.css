@@ -1,0 +1,36 @@
+/* CallCue — 1970s rotary telephone: cherry-red bakelite body, cream finger wheel, brass finger stop, index-card scripts */
+html body.px.cq{--ui-ink:#2A1D1A;--ui-bg:#F4ECE1;margin:0;min-height:100vh;background:#F4ECE1;color:#2A1D1A;font-family:'HD DM Sans',var(--zh-sans,sans-serif)}
+.cq-wrap{max-width:1200px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.cq-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.cq-h>div{flex:1 1 260px}.cq-h h1{margin:0;font:400 46px/1 'HD DM Serif Display',var(--zh-serif,serif);color:#B3261E}.cq-h p{margin:6px 0 0;font-size:15px;color:#6E5E55}
+.cq-tabs{display:flex;gap:4px;background:#fff;border-radius:24px;padding:4px}.cq-tabs button{all:unset;cursor:pointer;padding:8px 18px;border-radius:20px;font-size:15px;font-weight:700}.cq-tabs button[aria-pressed=true]{background:#B3261E;color:#fff}
+.cq-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.cq-main>*{min-width:0}
+.cq-card{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 14px rgba(80,30,20,.08)}.cq-card h2{margin:0;font-size:19px}
+.cq-dc{background:#B3261E;color:#fff}.cq-dc .cq-mut{color:#FBE3DF}.cq-dc b{color:#fff}
+.cq-phone{display:flex;justify-content:center}.cq-dial{position:relative;width:min(100%,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#F7EFE2 0 33%,#EADFCB 34% 100%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 6px 0 #7A1712}
+.cq-hole{all:unset;box-sizing:border-box;position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#F9F5EC;box-shadow:inset 0 3px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;text-align:center;color:#9A8B7C}
+.cq-hole small{font-size:16px;font-weight:700}.cq-hole.on{cursor:pointer;color:#2A1D1A;background:#fff}.cq-hole b{font-size:14px;line-height:1.1;max-width:90%;overflow:hidden}
+.cq-hole.d1{box-shadow:inset 0 0 0 4px #7CB87A}.cq-hole.d2{box-shadow:inset 0 0 0 4px #E8C14A}.cq-hole.d3{box-shadow:inset 0 0 0 4px #E8904A}.cq-hole.d4{box-shadow:inset 0 0 0 4px #B3261E}
+.cq-hole.sel{outline:4px solid #2A1D1A;outline-offset:2px}.cq-hole.on:focus-visible{outline:4px solid #1F5F8A}
+.cq-cent{position:absolute;inset:34%;border-radius:50%;background:#B3261E;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;border:4px solid #F7EFE2}.cq-cent span{font-size:14px}.cq-cent b{font-size:34px}
+.cq-stop{position:absolute;right:4%;bottom:20%;width:14%;height:5%;background:linear-gradient(#E3C27A,#A57E2C);border-radius:6px;transform:rotate(-35deg)}
+.cq-script{background:#FFFDF6;background-image:repeating-linear-gradient(#FFFDF6 0 31px,#D7E6F2 31px 32px);border-top:6px solid #E35D5D}
+.cq-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.cq-dr{font-size:14px;font-weight:700;padding:3px 10px;border-radius:12px}.cq-dr.d1{background:#DFF0DD}.cq-dr.d2{background:#FBF0C8}.cq-dr.d3{background:#FBE0C8}.cq-dr.d4{background:#F9D2CE;color:#8E1A12}
+.cq-why{margin:0;font-size:15px;color:#6E5E55}
+.cq-lines{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}.cq-lines small{display:inline-block;min-width:44px;font-size:14px;color:#B3261E;font-weight:700;margin-right:6px}
+.cq-rh{display:flex;gap:10px;align-items:center}.cq-bar{flex:1;height:10px;background:#F1E6D8;border-radius:5px;overflow:hidden}.cq-bar i{display:block;height:100%;background:#7CB87A}
+.cq-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cq-after{background:#FFF4E0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}.cq-after b{font-size:15px}.cq-after div{display:flex;gap:6px;flex-wrap:wrap}.cq-after small{font-size:14px;color:#6E5E55}
+.cq-chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:14px;background:#fff;border:2px solid #E5D6C4}.cq-chip:focus-visible{outline:2px solid #1F5F8A}
+.cq-big{font:400 44px 'HD DM Serif Display',serif;margin:0;color:#B3261E}
+.cq-log{list-style:none;margin:0;padding:0}.cq-log li{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px dashed #E5D6C4;font-size:15px}.cq-log span{font-size:14px;color:#6E5E55}
+.cq-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#6E5E55}.cq-f input,.cq-f select{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #E5D6C4;border-radius:9px;background:#fff;color:#2A1D1A;min-width:0}
+.cq-b{all:unset;cursor:pointer;background:#B3261E;color:#fff;padding:9px 16px;border-radius:22px;font-size:15px;font-weight:700;align-self:flex-start}.cq-b.o{background:#fff;color:#B3261E;border:2px solid #B3261E;padding:7px 14px}
+.cq-b:focus-visible,.cq-lk:focus-visible,.cq-tabs button:focus-visible{outline:2px solid #1F5F8A;outline-offset:2px}
+.cq-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#1F5F8A}
+.cq-err{color:#B3261E;font-size:14px;margin:0}.cq-mut{font-size:14px;color:#6E5E55;margin:0}
+.cq-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:860px){.cq-main,.cq-main.two{grid-template-columns:1fr}}
+@media (max-width:520px){.cq-h h1{font-size:38px}.cq-hole b{font-size:14px}}
+.cq-dc .cq-hole b{color:#2A1D1A}
+
+#cqScript{display:flex;flex-direction:column;gap:8px}#sPoints{font:inherit;padding:8px;border:1px solid #E5D6C4;border-radius:9px;box-sizing:border-box;width:100%}.cq-overflow{display:flex;flex-wrap:wrap;gap:8px}

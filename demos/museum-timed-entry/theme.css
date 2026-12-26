@@ -1,0 +1,30 @@
+/* TimeSlot — full-screen kiosk skeleton: one big step at a time (wizard with giant touch tiles), mode switch between ticket kiosk, entry gate scanner and live floor gauge. Gallery white, black type, signal red; Archivo Black */
+body.px.mu{margin:0;min-height:100vh;background:#FAFAF7;color:#111;font-family:'HD Inter',var(--zh-sans)}
+.mu-k{min-height:calc(100vh - 34px);min-height:calc(100dvh - 34px);display:flex;flex-direction:column}
+.mu-top{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:4px solid #111;flex-wrap:wrap}
+.mu-top h1{font:400 28px 'HD Archivo Black';margin:0;letter-spacing:-.01em}.mu-top h1 span{color:#DC2626}.mu-top .sp{flex:1}
+.mu-modes{display:flex;border:3px solid #111}.mu-modes button{all:unset;cursor:pointer;padding:8px 16px;font:400 15px 'HD Archivo Black'}.mu-modes button.on{background:#111;color:#fff}
+.mu-clk{font:400 18px 'HD Archivo Black';display:flex;align-items:center;gap:6px}.mu-clk button{all:unset;cursor:pointer;border:2px solid #111;width:30px;height:30px;display:grid;place-items:center}
+.mu-st{flex:1;padding:28px 6vw 110px;display:flex;flex-direction:column}
+.mu-steps{display:flex;gap:10px;margin-bottom:20px;font:400 14px 'HD Archivo Black';color:#9CA3AF}.mu-steps span.on{color:#DC2626}
+.mu-st h2{font:400 clamp(30px,4.6vw,58px)/1.02 'HD Archivo Black';margin:0 0 22px;letter-spacing:-.02em}
+.mu-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mu-tile{all:unset;cursor:pointer;border:3px solid #111;padding:16px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:transform .12s;box-sizing:border-box}
+@media (hover:hover) and (pointer:fine){.mu-tile:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #111}}.mu-tile b{font:400 26px 'HD Archivo Black'}.mu-tile span{font-size:14px}
+.mu-tile.on{background:#111;color:#fff}.mu-tile.off{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}.mu-tile .bar{height:6px;background:#E5E7EB}.mu-tile .bar i{display:block;height:100%;background:#DC2626}
+.mu-q{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #111;padding:16px 0;gap:12px;flex-wrap:wrap}.mu-q b{font:400 22px 'HD Archivo Black'}
+.mu-stp{display:flex;align-items:center;gap:14px}.mu-stp button{all:unset;cursor:pointer;width:56px;height:56px;border:3px solid #111;display:grid;place-items:center;font:400 28px 'HD Archivo Black'}.mu-stp span{font:400 32px 'HD Archivo Black';min-width:40px;text-align:center}
+.mu-nav{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.mu-go{all:unset;cursor:pointer;background:#DC2626;color:#fff;font:400 22px 'HD Archivo Black';padding:18px 34px}.mu-go.g{background:#fff;color:#111;border:3px solid #111;padding:15px 30px}.mu-go[disabled]{opacity:.35;pointer-events:none}
+.mu-tk{display:flex;gap:24px;flex-wrap:wrap;align-items:center;border:3px dashed #111;padding:22px;background:#fff;max-width:720px}
+.mu-tk canvas{width:180px;height:180px;image-rendering:pixelated}.mu-tk .c{font:400 34px 'HD Archivo Black';letter-spacing:.06em}
+.mu-in{font:400 32px 'HD Archivo Black';padding:14px;border:3px solid #111;width:100%;max-width:420px;box-sizing:border-box;text-transform:uppercase;letter-spacing:.08em}
+.mu-res{margin-top:20px;padding:26px;font:400 clamp(24px,3vw,40px)/1.1 'HD Archivo Black';color:#fff;animation:mupop .25s}.mu-res.ok{background:#15803D}.mu-res.no{background:#DC2626}.mu-res small{display:block;font:500 16px 'HD Inter';margin-top:8px}
+@keyframes mupop{from{transform:scale(.96);opacity:0}}
+.mu-gauge{display:flex;gap:40px;flex-wrap:wrap;align-items:center}
+.mu-big{font:400 clamp(60px,10vw,140px)/1 'HD Archivo Black';letter-spacing:-.04em}.mu-big small{font-size:.3em;color:#6B7280}
+.mu-sl{display:grid;grid-template-columns:70px 1fr 120px;gap:12px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid #E5E7EB}.mu-sl .tr{height:14px;background:#F3F4F6;position:relative}.mu-sl .tr i{position:absolute;top:0;bottom:0;left:0}
+.mu-rec{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mu-rec button{all:unset;cursor:pointer;border:2px solid #111;padding:6px 10px;font:600 14px 'HD Inter'}
+small{font-size:14px}
+@media(max-width:700px){.mu-top{padding:12px 14px}.mu-st{padding:20px 14px 110px}.mu-tiles{grid-template-columns:repeat(2,1fr)}.mu-stp button{width:48px;height:48px}.mu-go{font-size:18px;padding:14px 22px}.mu-sl{grid-template-columns:56px 1fr 92px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

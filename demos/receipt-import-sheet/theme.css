@@ -1,0 +1,19 @@
+/* LedgerGrid — native spreadsheet skeleton: menu + toolbar strip, name box and formula bar, a lettered/numbered cell grid with selection ring and inline editing, coloured validation cells, sheet tabs at the bottom. Office white/grey with spreadsheet green, Inter + Plex Mono for numbers */
+body.px.rx{margin:0;min-height:100vh;background:#F3F4F6;color:#1F2937;font-family:'HD Inter',var(--zh-sans,sans-serif);font-size:14px}
+.rx-mn{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff;border-bottom:1px solid #E5E7EB;flex-wrap:wrap}.rx-mn b{font-size:17px;color:#107C41}
+.rx-tb{display:flex;gap:4px;flex-wrap:wrap;padding:6px 14px;background:#F9FAFB;border-bottom:1px solid #E5E7EB}
+.rx-b{all:unset;cursor:pointer;padding:5px 10px;border-radius:4px;font-size:14px;border:1px solid transparent}@media (hover:hover) and (pointer:fine){.rx-b:hover{background:#E5E7EB}}.rx-b.p{background:#107C41;color:#fff}
+.rx-fx{display:flex;border-bottom:1px solid #D1D5DB;background:#fff}.rx-nb{width:80px;padding:6px 8px;border-right:1px solid #D1D5DB;font:600 14px 'HD JetBrains Mono',monospace}.rx-fx .f{padding:6px 8px;color:#6B7280;font-style:italic;border-right:1px solid #D1D5DB}.rx-fx input{flex:1;border:0;font:14px 'HD JetBrains Mono',monospace;padding:6px 8px;min-width:0;outline:0}
+.rx-gw{overflow:auto;background:#fff;height:calc(100vh - 300px);min-height:340px}
+.rx-g{border-collapse:collapse;font-size:14px}.rx-g th,.rx-g td{border:1px solid #E5E7EB;height:26px;padding:0 6px;white-space:nowrap}
+.rx-g thead th{position:sticky;top:0;background:#F3F4F6;font-weight:600;color:#4B5563;z-index:1;min-width:90px}.rx-g th.rn{position:sticky;left:0;background:#F3F4F6;min-width:36px;text-align:center;color:#6B7280;font-weight:500;z-index:2}
+.rx-g td{cursor:cell;max-width:240px;overflow:hidden;text-overflow:ellipsis}.rx-g td.n{text-align:right;font-family:'HD JetBrains Mono',monospace}.rx-g td.sel{outline:2px solid #107C41;outline-offset:-2px}.rx-g td.bad{background:#FEE2E2}.rx-g td.dup{background:#FEF3C7}.rx-g td.h{font-weight:700;background:#ECFDF3}
+.rx-g td input{all:unset;width:100%;font:inherit}
+.rx-tabs{display:flex;gap:2px;padding:0 14px;background:#F3F4F6;border-top:1px solid #D1D5DB}.rx-tab{all:unset;cursor:pointer;padding:7px 14px;font-size:14px;border-bottom:3px solid transparent}.rx-tab.on{background:#fff;border-color:#107C41;color:#107C41;font-weight:700}
+.rx-st{padding:6px 14px 80px;font-size:14px;color:#4B5563;display:flex;gap:18px;flex-wrap:wrap}
+.rx-fm textarea{width:100%;box-sizing:border-box;font:14px 'HD JetBrains Mono',monospace;padding:8px}
+small{font-size:14px}
+@media(max-width:640px){.rx-gw{height:auto;max-height:60vh}.rx-nb{width:56px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+/* Keyboard business controls */
+td[data-c]:focus-visible{outline:2px solid #2563EB;outline-offset:-2px}

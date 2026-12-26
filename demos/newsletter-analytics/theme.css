@@ -1,0 +1,47 @@
+/* The Cold Chain Ledger — newspaper skeleton: a masthead, edition switcher like a date line, an auto-written lead headline, multi-column body with rules, ink charts, a classifieds-style link list and a boxed sponsor report. Newsprint grey, black ink, one red. Cinzel masthead + Lora body */
+body.px.nw{margin:0;min-height:100vh;background:#D9D6CE;color:#141414;font-family:'HD Lora',var(--zh-serif,serif)}
+.nw-pg{max-width:1180px;margin:16px auto 100px;background:#F4F1E8;padding:22px 30px 34px;box-shadow:0 10px 30px rgba(0,0,0,.25);background-image:radial-gradient(rgba(0,0,0,.03) 1px,transparent 1px);background-size:4px 4px}
+.nw-mh{text-align:center;border-bottom:4px double #141414;padding-bottom:8px}.nw-mh h1{font:700 clamp(30px,6vw,64px)/1 'HD Cinzel';margin:0;letter-spacing:.02em}
+.nw-dl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #141414;padding:6px 0;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.nw-ed{display:flex;gap:4px;flex-wrap:wrap}.nw-ed button{all:unset;cursor:pointer;padding:2px 8px;border:1px solid transparent;font-size:14px}.nw-ed button.on{border-color:#141414;background:#141414;color:#F4F1E8}
+.nw-lead{display:grid;grid-template-columns:2fr 1fr;gap:26px;padding:18px 0;border-bottom:1px solid #141414}
+.nw-lead h2{font:700 clamp(28px,4vw,46px)/1.05 'HD Lora';margin:0 0 10px;letter-spacing:-.01em}.nw-lead .dk{font-style:italic;font-size:18px;margin-bottom:10px}
+.nw-cols{column-count:2;column-gap:24px;column-rule:1px solid #9C9688;font-size:15px;line-height:1.6;text-align:justify}.nw-cols p{margin:0 0 10px}.nw-cols p:first-child::first-letter{float:left;font:700 54px/.9 'HD Cinzel';margin:4px 6px 0 0}
+.nw-fig{border:1px solid #141414;padding:10px;font-size:14px}.nw-fig .n{font:700 46px/1 'HD Lora'}.nw-fig .d{font-weight:700}.nw-up{color:#141414}.nw-dn{color:#B91C1C}
+.nw-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0;padding-top:16px}.nw-grid>section{padding:0 18px;border-right:1px solid #9C9688;min-width:0}.nw-grid>section:first-child{padding-left:0}.nw-grid>section:last-child{border:0;padding-right:0}
+.nw-grid h3{font:700 20px 'HD Cinzel';margin:0 0 6px;border-bottom:2px solid #141414;padding-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.nw-t{width:100%;border-collapse:collapse;font-size:14px}.nw-t td,.nw-t th{border-bottom:1px dotted #9C9688;padding:4px 2px;text-align:left}.nw-t td:last-child,.nw-t th:last-child{text-align:right}
+.nw-cl{font-size:14px;line-height:1.45}.nw-cl div{border-bottom:1px dotted #9C9688;padding:5px 0}.nw-cl b{text-transform:uppercase}
+.nw-box{border:3px double #141414;padding:10px;margin-top:12px;font-size:14px}
+.nw-flt{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.nw-flt button{all:unset;cursor:pointer;font-size:14px;border:1px solid #141414;padding:2px 8px}.nw-flt button.on{background:#B91C1C;color:#fff;border-color:#B91C1C}
+.nw-b{all:unset;cursor:pointer;border:1px solid #141414;padding:5px 10px;font:600 14px 'HD Lora';text-transform:uppercase;letter-spacing:.05em}@media (hover:hover) and (pointer:fine){.nw-b:hover{background:#141414;color:#F4F1E8}}
+.nw-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nw-f label{font-size:14px}.nw-f input{display:block;width:100%;box-sizing:border-box;font:15px 'HD Lora';padding:5px;border:1px solid #141414;background:#fff}
+small{font-size:14px}
+@media screen and (max-width:900px){.nw-lead,.nw-grid{grid-template-columns:1fr}.nw-grid>section{border-right:0;padding:0 0 16px;border-bottom:1px solid #9C9688;margin-bottom:12px}.nw-cols{column-count:1}.nw-pg{padding:16px 14px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+/* Print the report, leaving data-entry and filtering controls on screen. */
+@media print{
+  @page{size:auto;margin:14mm 12mm}
+  .hd-bar,.px-demo,.nw-entry,.nw-ed,.nw-flt{display:none!important}
+  body.px.nw{min-height:0;background:#fff;font-size:10.5pt;line-height:1.45}
+  .nw-pg{width:auto;max-width:none;margin:0;padding:0;background:#fff;box-shadow:none}
+  .nw-mh h1{font-size:28pt}
+  .nw-dl{font-size:10.5pt;padding:2mm 0}
+  .nw-lead{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:6mm;padding:4mm 0;align-items:start}
+  .nw-lead>div{min-width:0}
+  .nw-lead h2{font-size:21pt;line-height:1.15;overflow-wrap:anywhere}
+  .nw-lead .dk{font-size:11pt;line-height:1.4}
+  .nw-cols{column-count:1;font-size:10.5pt;line-height:1.45;text-align:left}
+  .nw-cols p{orphans:3;widows:3}
+  .nw-cols p:first-child::first-letter{font-size:30pt}
+  .nw-fig{padding:2.5mm;font-size:10.5pt}
+  .nw-fig .n{font-size:30pt}
+  .nw-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6mm;padding-top:4mm;align-items:start}
+  .nw-grid>section{margin:0;padding:0;border:0}
+  .nw-grid h3{font-size:13pt}
+  .nw-t,.nw-cl,.nw-box{font-size:10.5pt;line-height:1.45}
+  .nw-cl span,.nw-box{overflow-wrap:anywhere}
+  .nw-grid svg{display:block;max-width:100%;height:auto}
+  .nw-mh,.nw-dl,.nw-fig,.nw-grid>section,.nw-box,.nw-cl>div,.nw-t tr,.nw-grid svg{break-inside:avoid;page-break-inside:avoid}
+  .nw-lead h2,.nw-grid h3{break-after:avoid;page-break-after:avoid}
+}

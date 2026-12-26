@@ -1,0 +1,25 @@
+/* CraneView — safety yellow crane, dusty site plan, concrete floors */
+body.px.cv{margin:0;min-height:100vh;background:#EDEAE3;color:#22252A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.cv-w{max-width:1260px;margin:0 auto;padding:16px 14px 40px}.cv-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.cv-w h1{margin:0;font:700 34px 'HD Barlow Condensed','HD Oswald',var(--zh-sans,sans-serif);text-transform:uppercase;letter-spacing:.03em;background:#F5B700;padding:0 10px;border-radius:4px}.cv-w header>span{font-size:15px;color:#5A5E66}.cv-day{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:15px}
+.cv-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.cv-tot>div{background:#fff;border-radius:10px;padding:10px 12px;border-top:4px solid #F5B700;min-width:0}.cv-tot span{display:block;font-size:14px;color:#5A5E66}.cv-tot b{font:700 22px 'HD JetBrains Mono',monospace;overflow-wrap:anywhere}.cv-tot .bad{border-top-color:#D2412F}.cv-tot .bad b{color:#B5321F}
+.cv-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}.cv-g>*{min-width:0}
+.cv-site{background:#fff;border-radius:12px;padding:10px}.cv-map{width:100%;height:auto;display:block;border-radius:8px}
+.cv-ground{fill:#D9CDB5}.cv-road{stroke:#B8AC93;stroke-width:22;fill:none}
+.cv-lot{fill:#C8BB9F;stroke:#8E826A;stroke-width:1.5;stroke-dasharray:5 4}.cv-plot{cursor:pointer;outline:none}.cv-plot.sel .cv-lot{stroke:#22252A;stroke-width:3;stroke-dasharray:none}.cv-plot:focus-visible .cv-lot{stroke:#1565C0;stroke-width:3}
+.cv-floor{fill:#AEB4BB;stroke:#7D848C;stroke-width:1}.cv-plot.warn .cv-floor:last-of-type{fill:#E8A598}
+.cv-lbl{font:600 14px 'HD JetBrains Mono',monospace;fill:#22252A;text-anchor:middle}
+.cv-mast{fill:#22252A;stroke:#F5B700;stroke-width:4}.cv-jib{fill:#F5B700;stroke:#22252A;stroke-width:1}.cv-cw{fill:#5A5E66}.cv-jibg{transition:transform .8s cubic-bezier(.5,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.cv-jibg{transition:none}}
+.cv-hint{margin:6px 2px 0;font-size:14px;color:#5A5E66}
+.cv-card{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px}.cv-card h2{margin:0;font-size:19px}.cv-card h3{margin:4px 0 0;font-size:16px}
+.cv-card label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#5A5E66}.cv-card label b{color:#22252A;font-size:16px}.cv-card input[type=range]{accent-color:#F5B700}
+.cv-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}.cv-card dt{color:#5A5E66}.cv-card dd{margin:0;text-align:right;font-family:'HD JetBrains Mono',monospace}
+.cv-flag{margin:0;background:#FFF4CC;border-radius:8px;padding:7px 10px;font-size:14px}.cv-flag.bad{background:#FBE1DC;color:#8E2A1D}.cv-flag.ok{background:#E3F2E7;color:#1F5A37}
+.cv-inv{display:flex;gap:6px;flex-wrap:wrap}.cv-inv input{flex:1 1 120px;min-width:0;font:15px 'HD JetBrains Mono',monospace;padding:7px 9px;border:1px solid #CFC8BA;border-radius:8px}
+.cv-err{margin:0;background:#FBE1DC;color:#8E2A1D;border-radius:8px;padding:7px 10px;font-size:14px}
+.cv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}.cv-list li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#F4F2EC;border-radius:8px;padding:7px 9px;border-left:4px solid #F5B700}.cv-list li.paid{border-left-color:#2E7D4F}.cv-list li.late{border-left-color:#D2412F;background:#FDF0EC}
+.cv-list span{font:600 15px 'HD JetBrains Mono',monospace}.cv-list small{font-size:14px;color:#5A5E66}.cv-list .cv-b{margin-left:auto;padding:4px 10px;min-height:32px;font-size:14px}
+.cv-empty{margin:0;font-size:15px;color:#5A5E66}
+.cv-btns{display:flex;gap:6px;flex-wrap:wrap}.cv-b{background:#22252A;color:#F5B700;border:0;border-radius:8px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.cv-b.o{background:#fff;color:#22252A;border:1px solid #CFC8BA}.cv-b:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:900px){.cv-g{grid-template-columns:1fr}.cv-tot{grid-template-columns:1fr 1fr}.cv-day{margin-left:0}}

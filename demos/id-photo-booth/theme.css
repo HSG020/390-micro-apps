@@ -1,0 +1,25 @@
+/* PhotoBooth — coin-op photo-booth skeleton: a booth cabinet with a red velvet curtain on the left (the camera/crop window inside, with a face-guide oval), a control panel with big round arcade buttons for size and background, and the output slot on the right that "ejects" a vertical photo strip / a 6-inch print sheet. Cherry red + chrome + cream, Bricolage Grotesque + Inter */
+body.px.ipb{margin:0;min-height:100vh;background:#F4EBDD;color:#2A1A16;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.pb-w{max-width:1160px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:1fr 300px;gap:20px}
+.pb-h{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pb-h h1{margin:0;font:800 30px 'HD Bricolage Grotesque';color:#B3122E;letter-spacing:.03em}
+.pb-bo{background:linear-gradient(#C8102E,#9E0D25);border-radius:18px 18px 8px 8px;padding:16px;display:grid;grid-template-columns:1fr 220px;gap:16px;box-shadow:0 14px 30px rgba(100,10,20,.35)}
+.pb-sg{font:800 18px 'HD Bricolage Grotesque';color:#FFE9A8;text-align:center;letter-spacing:.3em;grid-column:1/-1;background:#5C0815;border-radius:8px;padding:6px;text-shadow:0 0 8px #FFC94A}
+.pb-cam{position:relative;background:#1B0E0B;border-radius:10px;padding:14px;overflow:hidden}
+.pb-cam::before,.pb-cam::after{content:'';position:absolute;top:0;bottom:0;width:38px;background:repeating-linear-gradient(90deg,#7A0B1F 0 8px,#A3122C 8px 16px);z-index:2}.pb-cam::before{left:0}.pb-cam::after{right:0}
+.pb-fr{position:relative;margin:0 auto;background:#fff;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 0 0 3px #E8D9B0}
+.pb-fr canvas{display:block;width:100%;height:100%}
+.pb-ov{position:absolute;inset:0;pointer-events:none}.pb-ov .el{position:absolute;left:50%;transform:translateX(-50%);border:2px dashed rgba(255,215,0,.95);border-radius:50%}.pb-ov .ln{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,215,0,.8)}
+.pb-cp{background:#E9E4DA;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pb-cp h3{margin:0;font:800 14px 'HD Bricolage Grotesque';color:#5C0815;letter-spacing:.06em}
+.pb-bt{display:flex;flex-wrap:wrap;gap:8px}.ab{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 14px 'HD Inter';box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.2);color:#2A1A16;background:#F5F5F5;text-align:center;line-height:1.1}.ab.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 0 0 3px #FFC94A}
+.pb-cp input[type=range]{width:100%}
+.pb-sl{background:#2B2B2B;border-radius:14px;padding:14px;color:#EEE;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pb-sl .slot{width:80%;height:10px;border-radius:5px;background:#000;box-shadow:inset 0 2px 4px #000}
+.pb-st{background:#fff;padding:8px;box-shadow:0 6px 14px rgba(0,0,0,.4);animation:ej .8s ease}@keyframes ej{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.pb-st canvas{display:block;width:200px;height:auto}
+.pb-ck div{font-size:14px;margin:2px 0}.pb-ck .n{color:#FF8A80}.pb-ck .y{color:#9BE7A0}
+.pb-b{all:unset;cursor:pointer;padding:9px 14px;border-radius:999px;background:#FFC94A;color:#2A1A16;font-weight:800;font-size:14px;box-shadow:0 3px 0 #B88A16}.pb-b.o{background:#fff}.pb-b.big{padding:12px 20px;font-size:16px;background:#2E7D32;color:#fff;box-shadow:0 4px 0 #1B4D1E}
+.pb-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+small{font-size:14px}
+@media(max-width:900px){.pb-w{grid-template-columns:1fr}.pb-bo{grid-template-columns:1fr}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

@@ -1,0 +1,25 @@
+/* SocialCharge — battery-pack / charging-station skeleton: seven AA-style battery cells (Mon–Sun) stand in a charging dock, each filled to the forecast social energy; events snap on as labelled terminals (drain = red, recharge = green); a cell below 20% blinks low-battery; the dock's side panel offers polite "decline" slips and a low-power ("淡人") mode that auto-reserves a recharge block. Charcoal dock, battery copper caps, LED green/amber/red */
+body.px.scb{margin:0;min-height:100vh;background:#1E2226;color:#E8ECEF;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.sb-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.sb-w h1{margin:0;font:800 24px 'HD Inter';color:#9BE37B}
+.sb-dock{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;background:#2B3136;border-radius:12px;padding:16px 12px;margin-top:12px;box-shadow:inset 0 -8px 0 #15181B}.sb-dock>*{min-width:0}
+.sb-day{all:unset;cursor:pointer;text-align:center;font-size:14px}
+.sb-cell{position:relative;height:170px;border:3px solid #9AA4AC;border-radius:10px;margin:10px auto 6px;width:62px;overflow:hidden;background:#15181B}
+.sb-cell:before{content:"";position:absolute;top:-10px;left:50%;width:22px;height:8px;margin-left:-11px;background:#C08A4E;border-radius:3px 3px 0 0}
+.sb-cell i{position:absolute;left:0;right:0;bottom:0;background:var(--c);transition:height .5s}
+.sb-cell b{position:absolute;left:0;right:0;top:44%;font:800 16px 'HD JetBrains Mono';color:#fff;text-shadow:0 1px 2px #000}
+.sb-day.low .sb-cell{animation:sb-blink 1.2s steps(2) infinite}@keyframes sb-blink{50%{border-color:#E5533D}}
+.sb-day.on .sb-cell{outline:3px solid #9BE37B}
+.sb-ev{font-size:14px;line-height:1.4;min-height:40px}.sb-ev span{display:block;border-radius:4px;padding:1px 4px;margin:2px 0;word-break:break-word}.sb-ev .dr{background:#5A2A26}.sb-ev .rc{background:#244A2E}
+.sb-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}.sb-g>*{min-width:0}
+.sb-pn{background:#E8ECEF;color:#1E2226;border-radius:8px;padding:12px;font-size:14px}
+.sb-pn h3{margin:0 0 6px;font:700 17px 'HD Inter'}
+.sb-pal{display:flex;flex-wrap:wrap;gap:6px}
+.sb-t{all:unset;cursor:pointer;padding:6px 10px;border-radius:14px;font-size:14px;color:#fff}.sb-t.dr{background:#B5473A}.sb-t.rc{background:#3E8E52}
+.sb-slip{background:#fff;border-radius:6px;padding:8px;margin-top:6px;border-left:4px solid #B5473A}
+.sb-b{all:unset;cursor:pointer;padding:7px 11px;border-radius:6px;background:#1E2226;color:#9BE37B;font:700 14px 'HD Inter';margin:6px 6px 0 0;display:inline-block}.sb-b.o{background:transparent;color:#1E2226;border:1px solid #1E2226}
+.sb-x{all:unset;cursor:pointer;margin-left:4px;color:#ffd}
+@media(max-width:860px){.sb-dock{grid-template-columns:repeat(4,minmax(0,1fr))}.sb-g{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.sb-day.low .sb-cell{animation:none;border-color:#E5533D}.sb-cell i{transition:none}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

@@ -1,0 +1,26 @@
+/* SpinBot — white enamel washers on cool tile, Telegram-ish blue chat */
+body.px.sb{margin:0;min-height:100vh;background:#E9EEF1;color:#1C2429;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.sb-w{max-width:1240px;margin:0 auto;padding:16px 14px 40px}.sb-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.sb-w h1{margin:0;font:700 36px 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);color:#2A6F97}.sb-w header span{font-size:15px;color:#56626A}.sb-w header em{margin-left:auto;font:600 20px 'HD JetBrains Mono',monospace;font-style:normal}
+.sb-g{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}.sb-g>*{min-width:0}
+.sb-room{background:linear-gradient(#0000 0 0),repeating-linear-gradient(0deg,#D7DFE4 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#D7DFE4 0 1px,transparent 1px 40px),#F3F6F8;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.sb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sb-m{background:#fff;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch;box-shadow:0 4px 0 #C9D3D9;border:2px solid transparent}.sb-m.mine{border-color:#2A6F97}
+.sb-panel{display:flex;justify-content:space-between;align-items:center;background:#EEF2F4;border-radius:6px;padding:4px 8px;font-size:15px}.sb-panel b{font-size:18px}
+.sb-door{width:110px;height:110px;margin:0 auto;border-radius:50%;background:radial-gradient(#C7D5DD 0 52%,#8FA3AF 53% 60%,#E3E8EB 61%);display:flex;align-items:center;justify-content:center}
+.sb-door i{width:66px;height:66px;border-radius:50%;display:block}
+.run .sb-door i{background:conic-gradient(#5AA2CC 0 25%,#9CC8E2 0 50%,#5AA2CC 0 75%,#9CC8E2 0);animation:sp 1.6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.done .sb-door i{background:radial-gradient(#E8B04A,#C98B1C)}.broken{opacity:.75}.broken .sb-door i{background:repeating-linear-gradient(45deg,#C2412D 0 6px,#F2D4CE 6px 12px)}
+@media (prefers-reduced-motion:reduce){.run .sb-door i{animation:none}}
+.run .sb-panel span{color:#2A6F97}.done .sb-panel span{color:#9A6A10;font-weight:600}.broken .sb-panel span{color:#A13A22}
+.sb-acts{display:flex;flex-wrap:wrap;gap:4px}.sb-acts button{flex:1;background:#2A6F97;color:#fff;border:0;border-radius:8px;padding:6px;font:600 14px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:36px;min-width:70px}.sb-acts button:disabled{opacity:.4;cursor:not-allowed}.sb-acts .lnk{background:none;color:#56626A;text-decoration:underline;flex:0 0 100%}
+.sb-m small{font-size:14px;color:#56626A;text-align:center}
+.sb-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.sb-ctl label{display:flex;flex-direction:column;font-size:14px;color:#56626A;gap:3px}.sb-ctl select{font:15px 'HD Inter',sans-serif;padding:7px;border-radius:8px;border:1.5px solid #C6D0D6}
+.sb-b{background:#2A6F97;color:#fff;border:0;border-radius:9px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.sb-b.o{background:#fff;color:#1C2429;border:1px solid #C6D0D6}
+.sb-mute{margin:0;font-size:15px;color:#3E4A52}
+.sb-phone{background:#1C2429;border-radius:28px;padding:10px;display:flex;flex-direction:column}
+.sb-top{background:#2A6F97;color:#fff;border-radius:20px 20px 0 0;padding:10px 14px;display:flex;gap:8px;align-items:baseline}.sb-top small{font-size:14px;opacity:.8}
+.sb-chat{background:#D6E4EC;height:420px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.sb-msg{max-width:85%;border-radius:12px;padding:7px 10px;font-size:15px;line-height:1.45;background:#fff}.sb-msg.me{align-self:flex-end;background:#E2F6CF;font-family:'HD JetBrains Mono',monospace}
+.sb-cmds{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border-radius:0 0 20px 20px;padding:8px}.sb-cmds button{background:#EEF4F8;border:0;border-radius:8px;padding:9px;font:15px 'HD JetBrains Mono',monospace;color:#2A6F97;cursor:pointer}
+@media (max-width:900px){.sb-g{grid-template-columns:1fr}.sb-row{grid-template-columns:repeat(2,1fr)}.sb-chat{height:320px}}

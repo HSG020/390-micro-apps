@@ -1,0 +1,28 @@
+/* ModCrate — record crate skeleton: a wooden crate of vinyl sleeves you flip through (each sleeve = a mod with cover art + spine), a turntable whose "setlist" is the load order, liner-notes panel for the selected mod. Warm walnut, cream sleeves, black vinyl, mustard label */
+body.px.mcr{margin:0;min-height:100vh;background:#2B211B;color:#F3E9D8;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.mc-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.mc-hd h1{margin:0;font:800 26px 'HD Inter';color:#F2B33D;letter-spacing:.02em}
+.mc-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:12px}
+.mc-crate{background:linear-gradient(#8A5A3A,#6B4128);border-radius:6px;padding:16px 14px 0;box-shadow:inset 0 -18px 0 #5A3420,0 10px 24px rgba(0,0,0,.4);position:relative}
+.mc-crate:after{content:"";position:absolute;left:0;right:0;bottom:30px;height:6px;background:rgba(0,0,0,.18)}
+.mc-sl{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:8px 2px 34px;min-height:220px}
+.mc-sv{all:unset;cursor:pointer;flex:none;width:44px;height:180px;border-radius:3px 3px 0 0;background:#EFE3CC;color:#2B211B;position:relative;transition:transform .3s;box-shadow:2px 0 4px rgba(0,0,0,.3)}
+.mc-sv span{position:absolute;left:50%;top:10px;writing-mode:vertical-rl;transform:translateX(-50%);font:700 14px 'HD Inter';white-space:nowrap;max-height:160px;overflow:hidden}
+.mc-sv i{position:absolute;left:6px;right:6px;bottom:8px;height:26px;border-radius:2px}
+.mc-sv.on{transform:translateY(-34px);width:150px}.mc-sv.on span{writing-mode:horizontal-tb;left:10px;right:10px;transform:none;white-space:normal;font-size:15px}
+.mc-sv.on i{height:90px}.mc-sv.ld{outline:3px solid #F2B33D}
+.mc-tt{background:#1A1411;border-radius:12px;padding:14px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.mc-plat{display:flex;gap:14px;align-items:center}.mc-rec{width:120px;height:120px;border-radius:50%;flex:none;background:repeating-radial-gradient(#111 0 2px,#222 2px 4px);display:grid;place-items:center;animation:spin 4s linear infinite}
+.mc-rec b{width:44px;height:44px;border-radius:50%;background:#F2B33D;color:#2B211B;display:grid;place-items:center;font:800 14px 'HD JetBrains Mono'}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.mc-rec{animation:none}}
+.mc-ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:n}.mc-ol li{counter-increment:n;display:flex;gap:6px;align-items:center;padding:6px 4px;border-bottom:1px solid #3A2E26;font-size:14px}
+.mc-ol li:before{content:counter(n,decimal-leading-zero);font:700 14px 'HD JetBrains Mono';color:#F2B33D;width:26px}.mc-ol li.bad{background:rgba(220,70,50,.18)}
+.mc-b{all:unset;cursor:pointer;padding:7px 11px;border-radius:6px;background:#F2B33D;color:#2B211B;font:700 14px 'HD Inter'}.mc-b.o{background:transparent;color:#F2B33D;border:1px solid #F2B33D}.mc-b.s{padding:4px 8px}
+.mc-nt{background:#EFE3CC;color:#2B211B;border-radius:6px;padding:12px 14px;margin-top:14px;font-size:14px}.mc-nt h2{margin:0 0 4px;font:800 18px 'HD Inter'}
+.mc-iss{margin-top:10px}.mc-iss div{font-size:14px;padding:5px 8px;border-radius:5px;margin:4px 0;background:rgba(220,70,50,.2);color:#FFD2C8}.mc-iss .ok{background:rgba(80,170,90,.2);color:#C8F0CC}
+.mc-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.mc-row select{background:#1A1411;color:#F3E9D8;border:1px solid #6B4128;border-radius:5px;padding:6px;font:14px 'HD Inter'}
+@media(max-width:820px){.mc-main{grid-template-columns:minmax(0,1fr)}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+.mc-main>*{min-width:0}

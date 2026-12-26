@@ -1,0 +1,22 @@
+/* FerrisPlan — fairground sunset: candy gondolas on a peach sky */
+html body.px.mo{--ui-ink:#2B2D42;--ui-bg:#FFF1E6;margin:0;min-height:100vh;background:linear-gradient(180deg,#FFD6BA 0,#FFF1E6 420px);color:#2B2D42;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.mo-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.mo-h h1{margin:0;font:700 46px/1 'HD Fredoka','HD Space Grotesk',sans-serif;color:#F94144}.mo-h p{margin:6px 0 0;font-size:15px;color:#5C5470;max-width:760px}
+.mo-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mo-kpi div{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;min-width:0;border:3px solid #2B2D42}.mo-kpi b{font:700 22px 'HD Fredoka',sans-serif;overflow-wrap:anywhere}.mo-kpi span{font-size:14px;color:#5C5470}
+.mo-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.mo-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.mo-stage{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}.mo-svg{width:min(420px,100%);height:auto}
+.mo-rot{transform-origin:170px 170px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.mo-cab{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.mo-ct{font:700 15px 'HD Fredoka',sans-serif;fill:#2B2D42}
+@media(prefers-reduced-motion:reduce){.mo-rot,.mo-cab{transition:none}}
+.mo-win{margin:0;font-size:16px;background:#fff;border-radius:14px;padding:10px 14px;border:3px dashed #F94144;text-align:center}.mo-win b{color:#F94144}
+.mo-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.mo-card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;border:3px solid #2B2D42}.mo-card h2{margin:0;font:700 19px 'HD Fredoka',sans-serif;color:#2B2D42}
+.mo-ck{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}.mo-l{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}.mo-l input[type=range]{width:100%;accent-color:#F94144}.mo-l select{font:inherit;font-size:15px;padding:6px 8px;border-radius:10px;border:2px solid #2B2D42;align-self:flex-start}
+.mo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.mo-list li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:2px dotted #F2D7C4}.mo-list li.off{opacity:.5}.mo-list i{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #2B2D42;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px}.mo-list span{display:flex;flex-direction:column;min-width:0;flex:1}.mo-list b{font-size:15px;overflow-wrap:anywhere}.mo-list small{font-size:14px;color:#5C5470}
+.mo-v{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:2px solid #F94144;color:#F94144;background:#fff;border-radius:99px;padding:5px 10px;flex:none}.mo-v.on{background:#F94144;color:#fff}
+.mo-form{display:flex;flex-direction:column;gap:8px;border-top:3px solid #2B2D42;padding-top:10px}.mo-form label:not(.mo-ck){display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}.mo-form input:not([type=checkbox]){font:inherit;font-size:15px;padding:8px 10px;border:2px solid #2B2D42;border-radius:10px;min-width:0;width:100%;box-sizing:border-box}.mo-form .mo-row label:first-child{width:110px}
+.mo-b{font:700 16px 'HD Fredoka',sans-serif;cursor:pointer;border:3px solid #2B2D42;border-radius:99px;padding:9px 20px;background:#F94144;color:#fff}.mo-b.o{background:#fff;color:#2B2D42}.mo-b.s{font-size:15px;padding:7px 14px}.mo-b:disabled{opacity:.45;cursor:not-allowed}
+.mo-lk{font:inherit;font-size:14px;background:none;border:0;color:#B5179E;text-decoration:underline;cursor:pointer;padding:4px;flex:none}
+.mo-err{margin:0;color:#B00020;font-size:14px}.mo-empty{margin:0;font-size:14px;color:#5C5470}
+.mo-past{list-style:none;margin:0;padding:0}.mo-past li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0}.mo-past small{color:#5C5470;font-size:14px}
+.mo-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.mo-main{grid-template-columns:1fr}.mo-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}

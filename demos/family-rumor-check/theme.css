@@ -1,0 +1,31 @@
+/* UVCheck — grey plastic banknote detector with LED readout, black-light tray that glows violet, fluorescent marks */
+html body.px.uv{--ui-ink:#1E1B2E;--ui-bg:#ECEAF2;margin:0;min-height:100vh;background:#ECEAF2;color:#1E1B2E;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.uv-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.uv-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.uv-h>div{flex:1 1 260px}.uv-h h1{margin:0;font:800 44px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#5B2FBF}.uv-h p{margin:6px 0 0;font-size:15px;color:#555068}
+.uv-tabs{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px}.uv-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:15px;font-weight:700;color:#555068}.uv-tabs button[aria-pressed=true]{background:#5B2FBF;color:#fff}
+.uv-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}.uv-main>*{min-width:0}
+.uv-feed{background:#E3F1E4;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}.uv-feed h2{margin:0;font-size:17px}
+.uv-msg{all:unset;cursor:pointer;background:#fff;border-radius:4px 14px 14px 14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;border:2px solid transparent}.uv-msg.on{border-color:#5B2FBF}.uv-msg b{font-size:14px;color:#2F7A3B}.uv-msg span{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.uv-paste{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.uv-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555068}.uv-f textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #BDB7CF;border-radius:8px;background:#fff;color:#1E1B2E}
+.uv-machine{background:linear-gradient(#D7D5DE,#B9B6C4);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 #8F8AA0}
+.uv-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.uv-top b{font:800 15px 'HD Space Grotesk',sans-serif;letter-spacing:2px;color:#3A3550}
+.uv-lamp{width:16px;height:16px;border-radius:50%;background:#5A566A}.uv-lamp.lit{background:#B388FF;box-shadow:0 0 12px #B388FF}
+.uv-disp{margin-left:auto;font:700 16px 'HD IBM Plex Mono',monospace;background:#101418;color:#7CFFB2;padding:6px 12px;border-radius:6px}.uv-disp.hi{color:#FF7A7A}.uv-disp.mid{color:#FFD166}
+.uv-tray{background:#2A2638;border-radius:12px;padding:16px;min-height:150px;box-shadow:inset 0 6px 14px #0008;transition:background .3s}.uv-tray.lit{background:radial-gradient(ellipse at 50% 0,#6B3FD8,#24153F 75%)}
+.uv-note{background:#F4F0E2;border-radius:6px;padding:12px 14px;background-image:repeating-linear-gradient(135deg,transparent 0 14px,#0000000a 14px 15px)}.uv-tray.lit .uv-note{background-color:#D9CCF5}
+.uv-note small{font-size:14px;color:#555068}.uv-note p{margin:4px 0 0;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.uv-m{background:#C6FF3D;color:#1E1B2E;padding:0 3px;border-radius:3px;box-shadow:0 0 8px #C6FF3D}
+.uv-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.uv-res{display:flex;flex-direction:column;gap:10px}
+.uv-flags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.uv-flags li{display:flex;gap:6px;align-items:center;font-size:14px;background:#fff;border-radius:8px;padding:6px 8px}.uv-flags i{width:10px;height:10px;border-radius:50%;background:#C9C5D6;flex:none}.uv-flags li.hit{background:#2A2638;color:#E6DBFF}.uv-flags li.hit i{background:#C6FF3D;box-shadow:0 0 6px #C6FF3D}
+.uv-rep{background:#fff;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.uv-rep h3{margin:0;font-size:15px}.uv-rep p{margin:0;font-size:15px;line-height:1.6}
+.uv-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:760px}.uv-card h2{margin:0;font-size:18px}.uv-card h3{margin:6px 0 0;font-size:16px}
+.uv-list{list-style:none;margin:0;padding:0}.uv-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #EEE;font-size:15px;flex-wrap:wrap}.uv-list b{font-size:14px}.uv-list .hi{color:#B42318}.uv-list .mid{color:#9A6700}.uv-list .lo{color:#2F7A3B}
+.uv-rules{margin:0;padding-left:20px;font-size:15px;line-height:1.8}
+.uv-b{all:unset;cursor:pointer;background:#5B2FBF;color:#fff;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:700;align-self:flex-start}.uv-b.o{background:#fff;color:#5B2FBF;border:2px solid #5B2FBF;padding:7px 14px}
+.uv-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#5B2FBF}
+.uv-b:focus-visible,.uv-lk:focus-visible,.uv-msg:focus-visible,.uv-tabs button:focus-visible{outline:3px solid #C6FF3D;outline-offset:2px}
+.uv-err{color:#B42318;font-size:14px;margin:0}.uv-mut{font-size:14px;color:#555068;margin:0}.uv-tray .uv-mut{color:#D9CCF5}.uv-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.uv-main{grid-template-columns:1fr}}
+@media (max-width:520px){.uv-flags{grid-template-columns:1fr 1fr}}

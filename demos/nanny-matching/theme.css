@@ -1,0 +1,25 @@
+/* Nestle — swipe-deck skeleton: one large profile card in the middle of a phone-proportioned stage, swipe left/right (drag or buttons), a "family brief" pill strip above, and a matches tray drawer at the bottom. Soft peach to lilac gradient, rounded, Nunito */
+body.px.nm{margin:0;min-height:100vh;background:linear-gradient(160deg,#FFE4D6,#E9D5FF);color:#3B2B4A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.nm h1,.nm h2,.nm h3{color:#3B2B4A}
+.nm-w{max-width:1080px;margin:0 auto;padding:14px 18px 110px;display:grid;grid-template-columns:270px 1fr 300px;gap:22px;align-items:start}
+.nm-brief,.nm-tray{background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(91,33,182,.08)}
+.nm-brief h2,.nm-tray h2{font:800 18px 'HD Fredoka';margin:0 0 10px}
+.nm-brief label{display:block;font-size:14px;margin-bottom:8px;font-weight:700}.nm-brief select,.nm-brief input{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:15px 'HD Fredoka';padding:7px 10px;border-radius:12px;border:1px solid #D8B4FE;background:#fff;color:#3B2B4A}
+.nm-pills{display:flex;gap:6px;flex-wrap:wrap}.nm-pill{all:unset;cursor:pointer;font-size:14px;padding:4px 10px;border-radius:20px;background:#fff;border:1px solid #D8B4FE}.nm-pill.on{background:#7C3AED;color:#fff;border-color:#7C3AED}
+.nm-stage{position:relative;height:560px;display:flex;justify-content:center}
+.nm-card{position:absolute;width:min(380px,100%);height:520px;border-radius:30px;background:#fff;box-shadow:0 20px 40px rgba(59,43,74,.18);overflow:hidden;touch-action:none;user-select:none;cursor:grab;transition:transform .35s}
+.nm-card,.nm-card *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.nm-card.back{transform:scale(.94) translateY(16px);opacity:.7}.nm-card.drag{transition:none}
+.nm-ph{height:230px;display:grid;place-items:center;font-size:96px;position:relative}
+.nm-score{position:absolute;top:14px;right:14px;background:#fff;border-radius:20px;padding:4px 12px;font-weight:800;font-size:15px}
+.nm-stamp{position:absolute;top:30px;font:900 30px 'HD Fredoka';border:4px solid;border-radius:10px;padding:2px 12px;opacity:0;transform:rotate(-14deg)}.nm-stamp.y{left:20px;color:#16A34A}.nm-stamp.n{right:20px;color:#E11D48;transform:rotate(14deg)}
+.nm-bd{padding:14px 18px}.nm-bd h3{font:800 24px 'HD Fredoka';margin:0}.nm-bd .m{font-size:14px;color:#6B5A7A;margin:2px 0 8px}
+.nm-tag{display:inline-block;font-size:14px;padding:2px 9px;border-radius:12px;background:#F3E8FF;margin:0 4px 4px 0}.nm-tag.ok{background:#DCFCE7;color:#166534}.nm-tag.no{background:#FFE4E6;color:#9F1239}
+.nm-bt{display:flex;justify-content:center;gap:22px;position:absolute;bottom:-6px;left:0;right:0}
+.nm-rb{all:unset;cursor:pointer;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 20px rgba(59,43,74,.18)}@media (hover:hover) and (pointer:fine){.nm-rb:hover{transform:scale(1.08)}}
+.nm-m{display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;background:#fff;margin-bottom:8px}.nm-m .a{font-size:30px}.nm-m b{display:block}.nm-m span{font-size:14px;color:#6B5A7A}
+.nm-b{all:unset;cursor:pointer;font-weight:800;font-size:14px;padding:7px 12px;border-radius:14px;background:#7C3AED;color:#fff;text-align:center}.nm-b.g{background:#fff;color:#7C3AED;border:1px solid #D8B4FE}
+.nm-empty{text-align:center;padding:60px 20px;font-size:16px}
+small{font-size:14px}
+@media(max-width:960px){.nm-w{grid-template-columns:1fr}.nm-stage{order:-1;height:540px}.nm-card{height:500px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

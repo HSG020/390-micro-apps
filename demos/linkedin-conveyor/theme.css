@@ -1,0 +1,30 @@
+/* PostLine — factory conveyor skeleton: a horizontal assembly line with five numbered stations (machines with status lamps), a moving belt (animated stripes) under them, and each post is a parcel box sitting at its station; a QC bench below inspects the selected parcel; quota gauges per client on a control cabinet at right. Safety-yellow + graphite, Archivo Black-ish via Archivo + JetBrains Mono */
+body.px.lkc{margin:0;min-height:100vh;background:#2B2D31;color:#F2F2EE;font-family:'HD Archivo',var(--zh-sans,sans-serif)}
+.lk-w{max-width:1220px;margin:0 auto;padding:14px 16px 40px}
+.lk-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.lk-h h1{margin:0;font:900 28px 'HD Archivo';color:#FFC629;letter-spacing:.04em}
+.lk-hz{height:10px;background:repeating-linear-gradient(45deg,#FFC629 0 14px,#1A1B1E 14px 28px);margin:10px 0}
+.lk-ln{overflow-x:auto}.lk-in{min-width:980px;position:relative}
+.lk-st{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lk-m{background:#3B3E44;border:2px solid #55585F;border-radius:8px 8px 0 0;padding:8px;min-height:240px;display:flex;flex-direction:column}
+.lk-m .t{display:flex;align-items:center;gap:6px;font:800 15px 'HD Archivo';color:#F2F2EE}.lk-m .t i{width:12px;height:12px;border-radius:50%;background:#5BD17A;box-shadow:0 0 8px #5BD17A}.lk-m .t i.y{background:#FFC629;box-shadow:0 0 8px #FFC629}.lk-m .t i.r{background:#FF5A4E;box-shadow:0 0 8px #FF5A4E}
+.lk-m .n{font:700 14px 'HD JetBrains Mono';color:#FFC629}
+.lk-bx{margin-top:8px;display:flex;flex-direction:column-reverse;gap:6px;flex:1;justify-content:flex-start}
+.bx{background:#C99A5B;border:2px solid #8C6334;border-radius:3px;padding:6px 8px;color:#2B1E0E;font-size:14px;cursor:pointer;position:relative;background-image:linear-gradient(90deg,transparent 45%,#E3C08A 45% 55%,transparent 55%)}
+.bx b{display:block;font-size:14px}.bx.on{outline:3px solid #FFC629;outline-offset:1px}.bx.rw{border-color:#FF5A4E}.bx.rw::after{content:'↺';position:absolute;right:6px;top:4px;color:#B42318;font-weight:900}
+.lk-belt{height:22px;background:repeating-linear-gradient(90deg,#1A1B1E 0 18px,#44474D 18px 22px);border-radius:11px;animation:belt 1.2s linear infinite;border:3px solid #111}
+@keyframes belt{to{background-position:22px 0}}
+.lk-g{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.lk-p{background:#F2F2EE;color:#1A1B1E;border-radius:8px;padding:14px}.lk-p h2{margin:0 0 8px;font:900 18px 'HD Archivo';color:#1A1B1E}
+.lk-p textarea{width:100%;box-sizing:border-box;font:15px/1.5 'HD Inter',sans-serif;border:2px solid #1A1B1E;border-radius:6px;padding:8px;background:#fff;color:#1A1B1E}
+.lk-p input,.lk-p select{font:15px 'HD JetBrains Mono';padding:6px;border:2px solid #1A1B1E;border-radius:6px;background:#fff;color:#1A1B1E}
+.lk-b{all:unset;cursor:pointer;padding:8px 13px;border-radius:6px;background:#1A1B1E;color:#FFC629;font:800 14px 'HD Archivo'}.lk-b.y{background:#FFC629;color:#1A1B1E}.lk-b.r{background:#B42318;color:#fff}
+.lk-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.lk-q{margin:8px 0}.lk-q .bar{height:14px;background:#D5D5CF;border-radius:7px;overflow:hidden}.lk-q .bar i{display:block;height:14px;background:#1A1B1E}
+.lk-w2{background:#FFF4D1;border-left:4px solid #C98B00;padding:6px 10px;font-size:14px;margin-top:8px}
+.lk-cc{font-size:14px;color:#55585F}
+small{font-size:14px}
+@media(max-width:820px){.lk-g{grid-template-columns:1fr}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard focus for existing interactive cards. */
+.bx[data-p]:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}

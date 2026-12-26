@@ -1,0 +1,35 @@
+/* DeskLine — 1990s beige office desk phone with LCD, lit line keys and keypad on a walnut desk; transcript on paper roll */
+html body.px.dp{--ui-ink:#2A2620;--ui-bg:#EDE6DA;margin:0;min-height:100vh;background:#EDE6DA;color:#2A2620;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.dp-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.dp-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.dp-h>div{flex:1 1 260px}.dp-h h1{margin:0;font:800 44px/1 'HD IBM Plex Mono','HD Space Grotesk',monospace;color:#2F5C6E}.dp-h p{margin:6px 0 0;font-size:15px;color:#665E52}
+.dp-tabs{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px}.dp-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:15px;font-weight:700;color:#665E52}.dp-tabs button[aria-pressed=true]{background:#2F5C6E;color:#fff}
+.dp-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.dp-main>*{min-width:0}
+.dp-desk{background:linear-gradient(#7A5232,#5E3E25);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.dp-set{position:relative;padding-top:40px}
+.dp-hand{position:absolute;top:0;left:8%;right:8%;height:56px;background:#D8CDB8;border-radius:28px;box-shadow:0 6px 0 #B5A88E;transition:transform .4s}.dp-hand.up{transform:translateY(-14px) rotate(-6deg)}
+.dp-base{background:#E6DCC8;border-radius:18px 18px 26px 26px;padding:30px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 8px 0 #B5A88E}
+.dp-lcd{grid-column:1/-1;background:#9CB59A;color:#1E2E1E;font:700 15px 'HD IBM Plex Mono',monospace;padding:10px 12px;border-radius:6px;box-shadow:inset 0 2px 6px #0004;min-height:22px;overflow-wrap:anywhere}
+.dp-keys{display:flex;flex-direction:column;gap:6px}.dp-line{font:700 14px 'HD IBM Plex Mono',monospace;background:#CFC3AC;border-radius:6px;padding:6px 10px;display:flex;align-items:center;gap:6px}.dp-line::before{content:'';width:10px;height:10px;border-radius:50%;background:#8C826F}.dp-line.lit::before{background:#E94B3C;box-shadow:0 0 8px #E94B3C;animation:dpb 1s infinite}.dp-line.miss::before{background:#E9A23B}
+@keyframes dpb{50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.dp-line.lit::before{animation:none}}
+.dp-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dp-pad i{font-style:normal;background:#F4EEE2;border-radius:6px;text-align:center;padding:6px 0;font:700 15px 'HD IBM Plex Mono',monospace;box-shadow:0 2px 0 #B5A88E}
+.dp-scen h2{margin:0 0 8px;font-size:17px;color:#F4EEE2}
+.dp-chips{display:flex;gap:6px;flex-wrap:wrap}.dp-chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:14px;background:#F4EEE2;color:#2A2620}.dp-chip.me{background:#2F5C6E;color:#fff}.dp-chip[aria-pressed=true]{background:#2F5C6E;color:#fff}.dp-card .dp-chip{border:1px solid #D9CDB8}
+.dp-roll{display:flex;flex-direction:column;gap:10px}.dp-roll h2{margin:0;font-size:18px}
+.dp-paper{background:#FFFEF8;border-radius:4px;padding:16px;min-height:260px;box-shadow:0 2px 6px #0002;font-family:'HD IBM Plex Mono',var(--zh-sans,monospace);display:flex;flex-direction:column;gap:8px;background-image:repeating-linear-gradient(transparent 0 27px,#EFE8D8 27px 28px)}
+.dp-paper p{margin:0;font-size:15px;line-height:1.6;overflow-wrap:anywhere}.dp-paper p b{display:inline-block;min-width:44px;color:#2F5C6E}.dp-paper p.me b{color:#B5652B}.dp-paper p.act{font-size:14px;background:#E6F0F3;padding:4px 8px;border-radius:4px}
+.dp-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.dp-row input{flex:1 1 140px;min-width:0}
+.dp-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid #DDD2BF}.dp-card h2{margin:0;font-size:18px}
+.dp-list{list-style:none;margin:0;padding:0}.dp-list li{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #F0E9DD;font-size:15px}.dp-list code{font-size:14px;background:#F4EEE2;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.dp-list em{font-style:normal;font-size:14px;padding:2px 10px;border-radius:10px;background:#EEE}.dp-list em.booked,.dp-list em.resched{background:#E2F1E6;color:#1E6B34}.dp-list em.faq{background:#E3EDF5;color:#1F4F7A}.dp-list em.transfer{background:#FFF1D6;color:#8A5B12}.dp-list em.missed{background:#FDECEA;color:#8A1F15}.dp-list em.spam{background:#EEE;color:#555}
+.dp-tr{width:100%;background:#FFFEF8;border-radius:6px;padding:8px 10px;font-size:14px}.dp-tr p{margin:2px 0;font-size:14px}
+.dp-fm{display:flex;flex-direction:column;gap:8px}
+.dp-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#665E52;min-width:0}.dp-f input,.dp-row input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #D9CDB8;border-radius:8px;background:#FFFCF6;color:#2A2620;min-width:0}
+.dp-c{display:flex;gap:6px;align-items:center;font-size:15px}
+.dp-b{all:unset;cursor:pointer;background:#2F5C6E;color:#fff;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:700;align-self:flex-start}.dp-b.o{background:#fff;color:#2F5C6E;border:2px solid #2F5C6E;padding:7px 14px}
+.dp-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#2F5C6E;overflow-wrap:anywhere}
+.dp-b:focus-visible,.dp-lk:focus-visible,.dp-chip:focus-visible,.dp-tabs button:focus-visible{outline:3px solid #E9A23B;outline-offset:2px}
+.dp-err{color:#B42318;font-size:14px;margin:0}.dp-mut{font-size:14px;color:#665E52;margin:0}.dp-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.dp-main{grid-template-columns:1fr}}
+@media (max-width:520px){.dp-base{grid-template-columns:1fr}}
+
+button.dp-line{border:0;text-align:left;cursor:pointer}button.dp-line:focus-visible{outline:3px solid #E9A23B}.dp-demo-hour{color:#F4EEE2}

@@ -1,0 +1,5 @@
+Fonts in this folder are subsets of SIL Open Font License / Apache 2.0 families from Google Fonts (free for commercial use), self-hosted: Anton, Orbitron, Rajdhani, Special Elite, JetBrains Mono, Oswald, Archivo Black, Plus Jakarta Sans, Patrick Hand, Caveat, Inter, Lora, Cormorant Garamond, Barlow, Barlow Condensed, Bebas Neue.
+Cinzel — SIL Open Font License 1.1 (Google Fonts)
+Fredoka — SIL Open Font License 1.1 (Google Fonts)
+Space Grotesk — SIL Open Font License 1.1 (Google Fonts)
+Unbounded — SIL Open Font License 1.1 (Google Fonts)

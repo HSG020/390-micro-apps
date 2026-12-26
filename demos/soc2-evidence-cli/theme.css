@@ -1,0 +1,13 @@
+/* EvidenceCLI — terminal skeleton: the whole product is a command line (prompt, history, tab completion, coloured output, ASCII progress bars), with tappable command chips for touch screens. Deep teal-black, phosphor green, JetBrains Mono */
+body.px.cli{margin:0;min-height:100vh;background:#071A1A;color:#B8F5D0;font-family:'HD JetBrains Mono',ui-monospace,monospace}
+.cl-win{max-width:1100px;margin:18px auto 0;border:1px solid #1F4D47;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 60px rgba(0,0,0,.5)}
+.cl-bar{display:flex;align-items:center;gap:8px;background:#0E2A28;padding:8px 12px;font-size:14px;color:#6FB5A0}.cl-bar i{width:12px;height:12px;border-radius:50%;background:#F87171}.cl-bar i:nth-child(2){background:#FBBF24}.cl-bar i:nth-child(3){background:#34D399}.cl-bar span{flex:1;text-align:center}
+.cl-out{background:#071A1A;padding:14px 16px;height:calc(100vh - 310px);min-height:360px;overflow-y:auto;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;text-shadow:0 0 6px rgba(52,211,153,.25)}
+.cl-out .p{color:#5EEAD4}.cl-out .e{color:#FCA5A5}.cl-out .w{color:#FDE68A}.cl-out .o{color:#86EFAC}.cl-out .m{color:#6FB5A0}.cl-out .h{color:#fff;font-weight:700}
+.cl-in{display:flex;align-items:center;gap:8px;background:#0B2322;padding:10px 16px;border-top:1px solid #1F4D47}.cl-in label{color:#5EEAD4;white-space:nowrap;font-size:14px}
+.cl-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:16px 'HD JetBrains Mono',monospace;caret-color:#34D399}
+.cl-chips{display:flex;gap:6px;flex-wrap:wrap;max-width:1100px;margin:10px auto 100px;padding:0 4px 80px}.cl-chips button{all:unset;cursor:pointer;border:1px solid #1F4D47;color:#86EFAC;padding:6px 10px;border-radius:6px;font-size:14px}@media (hover:hover) and (pointer:fine){.cl-chips button:hover{background:#0E2A28}}
+.cl-cur{display:inline-block;width:9px;height:16px;background:#34D399;vertical-align:-3px;animation:clb 1s steps(1) infinite}@keyframes clb{50%{opacity:0}}
+small{font-size:14px}
+@media(max-width:700px){.cl-win{margin:0;border-radius:0;border-left:0;border-right:0}.cl-out{height:62vh;padding:10px}.cl-in label{display:none}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

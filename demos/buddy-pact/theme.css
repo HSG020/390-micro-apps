@@ -1,0 +1,24 @@
+/* PactSeal — wax-sealed letter skeleton: a laid-paper letter on a writing desk lists the buddy pact's clauses in a script heading; two signature lines; pressing "seal" drops a red wax seal with the pair's initials; past meetups are tied on as small tags with string; a review envelope opens when the pact's term ends. Writing-desk walnut, laid paper, sealing-wax red, ink blue */
+body.px.bdp{margin:0;min-height:100vh;background:#4A3426;color:#2A2018;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.bp-w{max-width:1160px;margin:0 auto;padding:14px 16px 40px}
+.bp-w h1{margin:0;font:800 24px 'HD Inter';color:#F2DFC0}
+.bp-sub{color:#E6D2B2;font-size:14px}
+.bp-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:12px}.bp-g>*{min-width:0}
+.bp-lt{background:#FBF6EA;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.02) 0 2px,transparent 2px 6px);border-radius:3px;padding:22px 24px;box-shadow:0 14px 30px rgba(0,0,0,.4);position:relative;font-size:15px;line-height:1.7}
+.bp-lt h2{margin:0 0 10px;font:italic 700 24px Georgia,serif;color:#24407A}
+.bp-cl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}.bp-cl>*{min-width:0}
+.bp-cl select,.bp-cl input{width:100%;box-sizing:border-box;padding:6px;font:14px 'HD Inter';border:none;border-bottom:1px dashed #8A7A5A;background:transparent}
+.bp-sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.bp-sg input{width:100%;box-sizing:border-box;border:none;border-bottom:1px solid #24407A;background:transparent;font:italic 20px Georgia,serif;color:#24407A;padding:4px 0}
+.bp-seal{position:absolute;right:24px;bottom:-26px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E0443A,#9E1B16 70%);display:grid;place-items:center;color:#F7D0C0;font:900 22px Georgia,serif;box-shadow:0 6px 12px rgba(0,0,0,.4);transform:scale(0) rotate(-20deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.bp-seal.on{transform:scale(1) rotate(-8deg)}
+.bp-side{display:flex;flex-direction:column;gap:12px}
+.bp-c{background:#F2E6CF;border-radius:6px;padding:12px;font-size:14px}
+.bp-c h3{margin:0 0 6px;font:700 17px 'HD Inter'}
+.bp-tags{display:flex;flex-wrap:wrap;gap:8px}.bp-tag{background:#FFF8E8;border:1px solid #B79A6A;border-radius:3px 12px 12px 3px;padding:4px 10px;font-size:14px}
+.bp-c label{display:block;margin:3px 0}
+.bp-warn{color:#9E1B16;font-weight:700}
+.bp-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#9E1B16;color:#FBF6EA;font:700 14px 'HD Inter';margin:6px 6px 0 0;display:inline-block}.bp-b.o{background:transparent;color:#4A3426;border:1px solid #4A3426}
+@media(max-width:860px){.bp-g{grid-template-columns:minmax(0,1fr)}.bp-cl{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.bp-seal{transition:none}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

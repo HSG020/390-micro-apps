@@ -1,0 +1,23 @@
+/* KeyRack — hotel front-desk key rack skeleton: a walnut pigeonhole board where each member's room key hangs on a brass hook (tag colour = tier), a bell-and-ledger front desk for simulated checkout, and a game-server "night porter" panel showing whitelist sync. Walnut, brass, ledger cream, tag colours */
+body.px.krg{margin:0;min-height:100vh;background:#2B1D14;color:#F3E9D6;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.kr-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.kr-w h1{margin:0;font:800 24px 'HD Inter';color:#E7C36A}
+.kr-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:12px}.kr-g>*{min-width:0}
+.kr-rack{background:linear-gradient(#6B4428,#4E3019);border-radius:8px;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;box-shadow:inset 0 0 0 6px #3A2414}
+.kr-cell{all:unset;cursor:pointer;background:#3A2414;border-radius:4px;min-height:118px;padding:8px;text-align:center;position:relative;font-size:14px;box-shadow:inset 0 4px 8px rgba(0,0,0,.5)}
+.kr-cell.on{outline:2px solid #E7C36A}
+.kr-hook{width:14px;height:14px;border-radius:50%;background:#C9A24A;margin:0 auto}
+.kr-key{margin:4px auto 0;width:44px;height:60px;border-radius:6px 6px 14px 14px;background:var(--t);color:#1A120C;font:800 14px 'HD JetBrains Mono';display:grid;place-items:center;box-shadow:0 4px 6px rgba(0,0,0,.4)}
+.kr-cell.lapsed .kr-key{opacity:.35}.kr-cell .nm{margin-top:4px;word-break:break-word}
+.kr-desk{background:#F3E9D6;color:#2B1D14;border-radius:6px;padding:12px;font-size:14px}
+.kr-desk h3,.kr-np h3{margin:0 0 8px;font:700 17px 'HD Inter'}
+.kr-desk input,.kr-desk select{width:100%;box-sizing:border-box;padding:6px;font:14px 'HD Inter';border:1px solid #A88B5A;border-radius:4px;margin-top:4px}
+.kr-np{background:#14100C;border:1px solid #6B4428;border-radius:6px;padding:12px;margin-top:12px;font:14px 'HD JetBrains Mono';overflow-x:auto}
+.kr-np .ok{color:#7BD88F}.kr-np .pd{color:#E7C36A}.kr-np .rm{color:#F07A6A}
+.kr-tier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.kr-tier>*{min-width:0}
+.kr-tc{background:#F3E9D6;color:#2B1D14;border-radius:6px;padding:10px;font-size:14px;border-top:6px solid var(--t)}
+.kr-tc label{display:block;margin-top:3px}.kr-bad{color:#A3261B;font-weight:700}
+.kr-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#E7C36A;color:#2B1D14;font:700 14px 'HD Inter';margin:8px 6px 0 0;display:inline-block}.kr-b.o{background:transparent;color:#E7C36A;border:1px solid #E7C36A}.kr-desk .kr-b.o{color:#2B1D14;border-color:#2B1D14}
+@media(max-width:860px){.kr-g,.kr-tier{grid-template-columns:minmax(0,1fr)}.kr-rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

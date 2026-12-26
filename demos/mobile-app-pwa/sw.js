@@ -1,0 +1,5 @@
+// BentoGo service worker: precache the app shell, then network-first with cache fallback so the app opens offline.
+const V='bentogo-v1',SHELL=['./','./index.html','./app.js','./theme.css','./i18n.js','./manifest.json','./icon.svg','../../assets/hd.js','../../assets/demo-ui.css','../../assets/pro.css','../../assets/fonts.css','../../assets/demo-ui.js','../../assets/pro.js'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>null)))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bentogo-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));}return res;}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));});

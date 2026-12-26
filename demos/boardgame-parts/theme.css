@@ -1,0 +1,26 @@
+/* Missing Meeple — physical-object skeleton: wooden shelves of game boxes (spines with colours and tape), click a box to open its lid tray with component counters; quarantine crate and parts-order clipboard. Fredoka, felt green and pine wood */
+body.px.mm{margin:0;min-height:100vh;background:#1F4D3A radial-gradient(circle at 30% 20%,#2A6A4F,transparent 60%);color:#2B1D10;font-family:'HD Fredoka','HD Inter',var(--zh-sans)}
+.mm-hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 22px;color:#F5EBDD}.mm-hd h1{font:600 30px 'HD Fredoka';margin:0}.mm-hd p{margin:0;font-size:14px;color:#CFE3D6}.mm-hd .sp{flex:1}
+.mm-b{all:unset;cursor:pointer;background:#F2C14E;color:#2B1D10;font:600 15px 'HD Fredoka';padding:8px 14px;border-radius:999px;box-shadow:0 3px 0 #A97C17}.mm-b.g{background:#F5EBDD;box-shadow:0 3px 0 #B8A88E}.mm-b.r{background:#E4572E;color:#fff;box-shadow:0 3px 0 #922F14}.mm-b:active{transform:translateY(3px);box-shadow:none}
+.mm-room{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:0 22px 100px}.mm-room>*{min-width:0}
+.mm-shelf{background:#7A4E2D;border-radius:6px;padding:16px 16px 0;box-shadow:inset 0 0 0 6px #5E3A1F,0 14px 30px rgba(0,0,0,.35)}
+.mm-row{display:flex;align-items:flex-end;gap:6px;min-height:190px;padding:0 6px;border-bottom:16px solid #C08A57;box-shadow:0 10px 0 -2px #5E3A1F;margin-bottom:26px;overflow-x:auto;overflow-y:hidden}
+.mm-box{all:unset;cursor:pointer;flex:none;width:calc(var(--w)*1.45);height:calc(var(--h)*1.12);background:var(--c);border-radius:4px 4px 0 0;position:relative;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.mm-box.on{transform:translateY(-10px)}
+@media (hover:hover) and (pointer:fine){.mm-box:hover{transform:translateY(-10px)}}
+.mm-box span{writing-mode:vertical-rl;font:600 15px 'HD Fredoka';color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);max-height:92%;overflow:hidden}
+.mm-box.q::after{content:'';position:absolute;left:-4px;right:-4px;top:40%;height:22px;background:repeating-linear-gradient(45deg,#FACC15 0 10px,#111 10px 20px);transform:rotate(-8deg)}
+.mm-box.p{opacity:.35}.mm-box.p::before{content:'▶';position:absolute;top:6px;color:#fff;font-size:14px}
+.mm-lbl{color:#F5EBDD;font-size:14px;margin:-18px 0 14px 6px}
+.mm-side{display:flex;flex-direction:column;gap:16px}
+.mm-lid{background:#F5EBDD;border-radius:14px;padding:16px;box-shadow:0 10px 0 #CDBB9C,0 18px 30px rgba(0,0,0,.3);font-size:14px;animation:mmop .3s}
+@keyframes mmop{from{transform:perspective(600px) rotateX(-60deg);transform-origin:top;opacity:0}}
+.mm-lid h2{font:600 22px 'HD Fredoka';margin:0 0 4px}.mm-cnt{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #CDBB9C}
+.mm-step{display:flex;align-items:center;gap:6px}.mm-step button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;background:#2B1D10;color:#F5EBDD;display:grid;place-items:center;font-size:18px}.mm-step b{min-width:52px;text-align:center;font-size:16px}.mm-step b.short{color:#C2410C}
+.mm-clip{background:#FFFDF7;border-radius:6px;padding:28px 16px 16px;position:relative;font-size:14px;box-shadow:0 10px 20px rgba(0,0,0,.3)}.mm-clip::before{content:'';position:absolute;top:-8px;left:50%;width:90px;height:22px;margin-left:-45px;background:#9CA3AF;border-radius:6px}
+.mm-clip h3{font:600 18px 'HD Fredoka';margin:0 0 8px}.mm-it{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EEE4D3;align-items:center;flex-wrap:wrap}
+.mm-in{font:15px 'HD Fredoka';padding:7px 10px;border-radius:8px;border:2px solid #CDBB9C;background:#fff;width:100%;box-sizing:border-box;margin-top:4px}
+.mm-flt{display:flex;gap:6px;flex-wrap:wrap;padding:0 22px 12px}.mm-flt button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#F5EBDD;font-size:14px}.mm-flt button.on{background:#F5EBDD;color:#1F4D3A;font-weight:600}
+small{font-size:14px}
+@media(max-width:900px){.mm-room{grid-template-columns:1fr;padding:0 12px 100px}.mm-hd{padding:14px 12px}.mm-flt{padding:0 12px 12px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

@@ -1,0 +1,23 @@
+/* RailYard — signal-box green, gravel yard, rust rails, wagons */
+body.px.ry{margin:0;min-height:100vh;background:#E9E6DD;color:#1F2A24;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ry-w{max-width:1260px;margin:0 auto;padding:16px 14px 40px}.ry-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.ry-w h1{margin:0;font:700 34px 'HD Barlow Condensed','HD Oswald',var(--zh-sans,sans-serif);letter-spacing:.02em;color:#1F4D3A;text-transform:uppercase}.ry-w header span{font-size:15px;color:#56615A}
+.ry-g{display:grid;grid-template-columns:400px minmax(0,1fr);gap:14px;align-items:start}.ry-g>*{min-width:0}
+.ry-panel{background:#1F4D3A;color:#EDEBDF;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.ry-panel h2{margin:0;font-size:16px}
+.ry-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ry-sw{display:grid;grid-template-columns:20px 22px minmax(0,1fr);gap:4px 8px;align-items:center;background:#2B6150;border-radius:8px;padding:8px}.ry-sw b{font:700 16px 'HD JetBrains Mono',monospace;color:#F2C14E}
+.ry-lever{width:12px;height:24px;border-radius:3px;background:linear-gradient(#E8473B 0 45%,#555 45%)}.ry-sw.off .ry-lever{background:linear-gradient(#555 55%,#9E9E9E 55%)}.ry-sw.off{opacity:.6}
+.ry-cond{font-size:15px;overflow-wrap:anywhere}.ry-sw em{grid-column:3;font-style:normal;font-size:14px;background:#F2C14E;color:#1F2A24;border-radius:5px;padding:2px 6px}.ry-sw.shadow{box-shadow:inset 0 0 0 2px #F2C14E}
+.ry-ops{grid-column:3;display:flex;gap:4px;flex-wrap:wrap}.ry-ops button{min-height:32px;min-width:32px;border:0;border-radius:6px;background:#EDEBDF;color:#1F2A24;font:600 14px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;padding:0 8px}.ry-ops button:disabled{opacity:.35;cursor:not-allowed}
+.ry-empty{font-size:15px;background:#2B6150;border-radius:8px;padding:10px}
+.ry-add{display:flex;gap:6px;flex-wrap:wrap}.ry-add select,.ry-add input{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:7px;border-radius:7px;border:0;min-width:0;flex:1 1 120px}.ry-add input{flex:0 1 90px}
+.ry-err{margin:0;color:#FFD38A;font-size:14px}.ry-err:empty{display:none}
+.ry-yard{background:#CFC9BA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background-image:radial-gradient(#B9B2A0 1px,transparent 1.5px);background-size:7px 7px}
+.ry-ctl{display:flex;gap:6px;flex-wrap:wrap}.ry-hint{margin:0;font-size:15px;color:#3E463F}
+.ry-track{background:#ffffffAA;border-radius:8px;padding:8px 10px}.ry-track h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}.ry-track h3 span{font-family:'HD JetBrains Mono',monospace}
+.ry-rail{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:repeating-linear-gradient(90deg,#6B5440 0 4px,transparent 4px 18px) 0 50%/100% 8px no-repeat,linear-gradient(#8C6D52,#8C6D52) 0 calc(50% - 7px)/100% 3px no-repeat,linear-gradient(#8C6D52,#8C6D52) 0 calc(50% + 7px)/100% 3px no-repeat}
+.ry-wagon{display:inline-flex;flex-direction:column;align-items:center;background:#2F5D8C;color:#fff;border-radius:5px;padding:3px 8px;font:600 14px 'HD JetBrains Mono',monospace;box-shadow:0 3px 0 #1A3550;animation:ryin .5s calc(var(--k) * 80ms) both}.ry-wagon small{font-size:14px;opacity:.85}
+.t-hold .ry-wagon{background:#9C3D2E;box-shadow:0 3px 0 #5E2219}.t-intl .ry-wagon{background:#6A4C93;box-shadow:0 3px 0 #402D5A}.t-review .ry-wagon{background:#B07D12;box-shadow:0 3px 0 #6E4E0A}.t-fragile .ry-wagon{background:#2E7D6B;box-shadow:0 3px 0 #1B4D42}.t-main .ry-wagon{background:#3E463F;box-shadow:0 3px 0 #1F241F}
+@keyframes ryin{from{transform:translateX(-60px);opacity:0}}@media (prefers-reduced-motion:reduce){.ry-wagon{animation:none}}
+.ry-b{background:#1F4D3A;color:#fff;border:0;border-radius:8px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.ry-b.o{background:#fff;color:#1F2A24;border:1px solid #B9B2A0}.ry-b:disabled{opacity:.45;cursor:not-allowed}.ry-panel .ry-b{background:#F2C14E;color:#1F2A24}
+@media (max-width:900px){.ry-g{grid-template-columns:1fr}}

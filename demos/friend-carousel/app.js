@@ -1,0 +1,47 @@
+/* OldFriends — a carousel of old friends. Each horse is someone you used to be close to; the longer since you last
+   talked, the dustier the horse. Spin the carousel and it stops on someone, leaning toward the longest silence, with a
+   ready-made opening line. Log the contact and the horse is polished again. Fictional sample; nothing is sent. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$;
+var HOW={sch:LL('同学','School'),wk:LL('前同事','Ex-colleague'),home:LL('老家','Hometown'),trip:LL('旅行认识','Met travelling')};
+var WAY={msg:LL('发消息','Message'),call:LL('打电话','Call'),meet:LL('见面','Meet')};
+var OP={sch:LL('翻到一张毕业照，第一个想到你。最近怎么样？','Found an old class photo and thought of you first. How have you been?'),wk:LL('路过以前公司楼下，想起我们加班点的那家面。你还好吗？','Walked past our old office and remembered those late-night noodles. How are you?'),home:LL('过年回去没碰上你，下次一起吃顿饭？','Missed you when I was home — dinner next time?'),trip:LL('看到一张那次旅行的照片，想问问你现在在哪儿？','Saw a photo from that trip — where are you these days?')};
+var COL=['#E63946','#F4A261','#2A9D8F','#457B9D','#9B5DE5','#E9C46A','#06A77D','#F15BB5'];
+function seed(){ return {day:0,err:null,draft:null,pick:null,spin:0,
+ f:[{id:'f1',n:LL('小雨','Rain'),h:'sch',last:-210,log:[]},{id:'f2',n:LL('阿杰','Jay'),h:'wk',last:-45,log:[{d:-45,w:'msg'}]},{id:'f3',n:LL('老周','Joe'),h:'home',last:-400,log:[]},{id:'f4',n:LL('婷婷','Tina'),h:'trip',last:-120,log:[]},{id:'f5',n:LL('大伟','Dave'),h:'sch',last:-20,log:[{d:-20,w:'call'}]}]}; }
+var st=PX.store('oldfriends',seed,1),S=st.s; function save(){ st.save(); }
+function tx(v){ return typeof v==='string'?v:T(v); }
+function gap(f){ return S.day-f.last; }
+function ini(f){ var n=tx(f.n); return esc(Array.from(n)[0]||'?'); }
+function ride(){ var n=S.f.length,R=140;
+ return '<svg viewBox="0 0 400 360" class="mz-svg" role="group" aria-label="'+L('旋转木马，共 '+n+' 位老友','Carousel with '+n+' old friends')+'"><path d="M60 90 L200 20 L340 90 Z" fill="#E63946"/><path d="M60 90 L340 90" stroke="#F4D35E" stroke-width="8"/><ellipse cx="200" cy="320" rx="170" ry="28" fill="#F4D35E"/><line x1="200" y1="90" x2="200" y2="320" stroke="#B08900" stroke-width="10"/>'
+ +'<g class="mz-ring">'+S.f.map(function(f,i){ return [f,i,Math.sin((i/n)*Math.PI*2+S.spin*Math.PI/180)]; }).sort(function(a,b){ return a[2]-b[2]; }).map(function(q){ var f=q[0],i=q[1],a=(i/n)*Math.PI*2+S.spin*Math.PI/180,x=200+Math.cos(a)*R,y=225+Math.sin(a)*70,sc=(0.8+0.2*(Math.sin(a)+1)/2).toFixed(2),g=gap(f),dusty=g>180,on=S.pick===f.id;
+  return '<g class="mz-h'+(on?' on':'')+'" data-act="sel" data-id="'+f.id+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+esc(tx(f.n)+'，'+T(HOW[f.h])+'，'+L(g+' 天没联系',g+' days since contact'))+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+sc+')"><line x1="0" y1="-140" x2="0" y2="30" stroke="#B08900" stroke-width="3"/><path d="M-26 0 Q-30 -22 -8 -22 L14 -22 L22 -38 Q34 -36 30 -18 L26 10 L18 10 L16 -4 L-14 -4 L-18 10 L-26 10 Z" fill="'+(dusty?'#A8A29E':COL[i%8])+'" stroke="'+(on?'#1D3557':'#fff')+'" stroke-width="'+(on?4:2)+'"/><circle cx="0" cy="-52" r="20" fill="#fff" stroke="'+(dusty?'#A8A29E':COL[i%8])+'" stroke-width="3"/><text x="0" y="-44" text-anchor="middle" class="mz-in">'+ini(f)+'</text></g>'; }).join('')+'</g></svg>'; }
+function paint(){var focused=document.activeElement, focusId=focused&&focused.matches('g[data-act="sel"]')?focused.getAttribute('data-id'):null, focusTag=focused&&focused.tagName;  var dr=S.draft||{},p=S.f.filter(function(f){ return f.id===S.pick; })[0],ds=S.f.filter(function(f){ return gap(f)>180; }).length;
+ $('#app').innerHTML=PX.ribbon(L('示例为虚构；不会替你发出任何消息','The sample is fictional; no message is ever sent for you'))+'<div class="mz-wrap"><header class="mz-h1"><h1>OldFriends</h1><p>'+L('不是不想联系，是不知道从谁开始、说什么。每位老友一匹木马，越久没联系越灰。转一圈，它会停在某个人面前，还给你一句开场白','It isn\'t that you don\'t want to reach out — you just don\'t know who first or what to say. Each old friend is a horse that greys the longer you go quiet. Spin, and it stops on someone with an opening line ready')+'</p></header>'
+ +'<div class="mz-main"><section class="mz-scene">'+ride()+'<div class="mz-row"><button class="mz-b" data-act="spin"'+(S.f.length?'':' disabled')+'>'+L('转一圈','Spin')+'</button><span>'+L('第 '+S.day+' 天 · 积灰 '+ds+' 位','Day '+S.day+' · '+ds+' gathering dust')+'</span><button class="mz-b o" data-act="week">'+L('过一周','Skip a week')+'</button></div></section>'
+ +'<section class="mz-card">'+(p?'<h2>'+esc(tx(p.n))+'</h2><p class="mz-meta">'+T(HOW[p.h])+' · '+L(gap(p)+' 天没联系',gap(p)+' days since contact')+'</p><blockquote class="mz-q">'+T(OP[p.h])+'</blockquote><div class="mz-ways">'+Object.keys(WAY).map(function(k){ return '<button class="mz-b o" data-act="did" data-w="'+k+'">'+L('已','Did: ')+T(WAY[k])+'</button>'; }).join('')+'</div>'
+  +(p.log.length?'<ul class="mz-log">'+p.log.slice().reverse().map(function(x){ return '<li>'+L('第 '+x.d+' 天','Day '+x.d)+' · '+T(WAY[x.w])+'</li>'; }).join('')+'</ul>':'<p class="mz-empty">'+L('还没有联系记录。','No contact logged yet.')+'</p>')+'<button class="mz-lk" data-act="del">'+L('从木马上移除','Remove from carousel')+'</button>'
+  :'<h2>'+L('转一圈或点一匹马','Spin or tap a horse')+'</h2><p class="mz-empty">'+(S.f.length?L('越久没联系的人，越容易被转到。','The longer the silence, the likelier they come up.'):L('木马上还没有人，先加一位老友。','Nobody on the carousel yet — add an old friend.'))+'</p>')
+ +'<h2 class="mz-sub">'+L('加一位老友','Add an old friend')+'</h2><form id="ff" class="mz-form" novalidate><label>'+L('称呼','Name')+'<input id="f-n" maxlength="10" value="'+esc(dr.n||'')+'"></label><div class="mz-two"><label>'+L('怎么认识的','How you met')+'<select id="f-h">'+Object.keys(HOW).map(function(k){ return '<option value="'+k+'"'+(dr.h===k?' selected':'')+'>'+T(HOW[k])+'</option>'; }).join('')+'</select></label><label>'+L('多少天没联系','Days since contact')+'<input id="f-d" type="number" min="0" max="3650" inputmode="numeric" value="'+esc(dr.d||'')+'"></label></div><button class="mz-b fb">'+L('放上木马','Add to carousel')+'</button></form>'+(S.err?'<p class="mz-err" role="alert">'+T(S.err)+'</p>':'')+'</section></div>'
+ +'<section class="mz-card"><h2>'+L('所有老友','All old friends')+'</h2>'+(S.f.length?'<ul class="mz-all">'+S.f.slice().sort(function(a,b){ return gap(b)-gap(a); }).map(function(f){ return '<li><b>'+esc(tx(f.n))+'</b><span>'+T(HOW[f.h])+'</span><i class="'+(gap(f)>180?'d':'')+'">'+L(gap(f)+' 天',gap(f)+' days')+'</i></li>'; }).join('')+'</ul>':'<p class="mz-empty">'+L('列表是空的。','The list is empty.')+'</p>')+'</section>'
+ +'<div class="mz-foot"><button class="mz-b o" data-act="csv">'+L('导出 CSV','Export CSV')+'</button><button class="mz-lk" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div>';  if(focusId!=null){var next=Array.from(document.querySelectorAll('g[data-act="sel"]')).filter(function(el){return el.tagName===focusTag&&el.getAttribute('data-id')===focusId;})[0];if(next)next.focus({preventScroll:true});}}
+document.addEventListener('submit',function(e){ if(e.target.id!=='ff') return; e.preventDefault(); var n=$('#f-n').value.trim(),h=$('#f-h').value,dv=$('#f-d').value.trim(),d=+dv; S.draft={n:n,h:h,d:dv};
+ if(!n) S.err=LL('先写个称呼','Enter a name first');
+ else if(dv===''||isNaN(d)||d<0||d>3650||d!==Math.floor(d)) S.err=LL('天数填 0 到 3650 的整数','Days must be a whole number from 0 to 3650');
+ else if(S.f.length>=8) S.err=LL('木马最多坐 8 位，先联系几位再加','The carousel holds 8 — reach out to a few first');
+ else { var f={id:PX.uid(),n:n,h:h,last:S.day-d,log:[]}; S.f.push(f); S.pick=f.id; S.err=null; S.draft=null; }
+ save(); paint(); });
+document.addEventListener('keydown',function(e){var t=e.target.closest('g[data-act="sel"]');if(!t||e.target!==t||t.closest('.hd-bar,.hd-panel,.px-modal')||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();if(!e.repeat)t.dispatchEvent(new MouseEvent('click',{bubbles:true}));});
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=ev.target.closest('[data-act]'); if(!b) return; var d=b.dataset;
+ if(d.act==='sel'){ S.pick=d.id; save(); paint(); return; }
+ if(d.act==='spin'){ var tot=0,w=S.f.map(function(f){ var g=Math.max(1,gap(f)); tot+=g; return g; }),r=Math.random()*tot,i=0; while(r>w[i]&&i<w.length-1){ r-=w[i]; i++; }
+  S.spin=Math.round(90-(i/S.f.length)*360); S.pick=S.f[i].id; save(); paint(); return; }
+ if(d.act==='week'){ S.day+=7; save(); paint(); return; }
+ if(d.act==='did'){ var f=S.f.filter(function(x){ return x.id===S.pick; })[0]; if(!f) return; f.last=S.day; f.log.push({d:S.day,w:d.w}); save(); paint(); PX.toast(L('木马擦亮了','Horse polished')); return; }
+ if(d.act==='del'){ var g=S.f.filter(function(x){ return x.id===S.pick; })[0]; if(!g) return; PX.confirm(L('移除 '+esc(tx(g.n))+'？','Remove '+esc(tx(g.n))+'?'),L('联系记录也会删除。','Their contact log goes too.'),L('移除','Remove'),function(){ S.f=S.f.filter(function(x){ return x!==g; }); S.pick=null; save(); paint(); },true); return; }
+ if(d.act==='csv'){ var rows=[[L('称呼','Name'),L('认识','Met'),L('未联系天数','Days since'),L('联系次数','Contacts'),L('联系记录','Contact history')]]; S.f.forEach(function(f){ rows.push([tx(f.n),T(HOW[f.h]),gap(f),f.log.length,f.log.map(function(x){return L('第 '+x.d+' 天','Day '+x.d)+' '+T(WAY[x.w]);}).join('; ')]); }); PX.csv('oldfriends.csv',rows); return; }
+ if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('老友名单回到示例。','The list returns to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); } });
+HD.onLang(function(){ S=st.s; S.err=null; paint(); }); paint();
+})();

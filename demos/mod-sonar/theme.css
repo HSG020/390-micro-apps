@@ -1,0 +1,23 @@
+/* SonarDesk — submarine sonar console skeleton: a round green phosphor sonar scope with range rings and a rotating sweep, reports as contacts (bearing = category sector, distance from rim = time waiting toward the SLA centre), contact readout panel, and a riveted control strip of toggle switches for the watch crew. Deep navy steel, phosphor green, alarm red */
+body.px.mso{margin:0;min-height:100vh;background:#0B1418;color:#C9F7D4;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.so-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.so-hd h1{margin:0;font:800 24px 'HD JetBrains Mono';color:#4CFF8A;letter-spacing:.1em}
+.so-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px}
+.so-main>*{min-width:0}
+.so-scope{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%;border-radius:50%;background:radial-gradient(circle,#0E3020 0,#06180F 70%);box-shadow:0 0 0 10px #22313A,0 0 0 14px #111,0 0 40px rgba(76,255,138,.25);overflow:hidden}
+.so-scope svg{position:absolute;inset:0;width:100%;height:100%}
+.so-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(76,255,138,.35),transparent 18%);animation:sw 4s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.so-sweep{animation:none}}
+.so-ct{all:unset;cursor:pointer;position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#4CFF8A;box-shadow:0 0 12px #4CFF8A;z-index:2}
+.so-ct.hot{background:#FF4D4D;box-shadow:0 0 14px #FF4D4D}.so-ct.sel{outline:3px solid #fff;outline-offset:3px}.so-ct.as{background:#FFD24D;box-shadow:0 0 12px #FFD24D}
+.so-pn{background:#14232A;border:2px solid #2C4450;border-radius:10px;padding:14px;font-size:14px}
+.so-pn h2{margin:0 0 8px;font:700 17px 'HD JetBrains Mono';color:#4CFF8A}
+.so-q{background:#06180F;border:1px solid #2C4450;border-radius:6px;padding:10px;margin:8px 0;color:#E6FFE9;line-height:1.5}
+.so-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:5px;background:#1E3A2A;color:#4CFF8A;border:1px solid #4CFF8A;font:600 14px 'HD Inter';margin:4px 4px 0 0;display:inline-block}.so-b.r{border-color:#FF4D4D;color:#FF8A8A;background:#3A1414}.so-b.f{background:#4CFF8A;color:#06180F}
+.so-pn select,.so-pn textarea{background:#06180F;color:#C9F7D4;border:1px solid #2C4450;border-radius:5px;padding:6px;font:14px 'HD Inter';max-width:100%}
+.so-strip{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;background:#22313A;border-radius:8px;padding:10px 12px}.so-strip div{font-size:14px}.so-strip b{display:block;font:800 20px 'HD JetBrains Mono';color:#4CFF8A}
+.so-lg{font-size:14px;width:100%;border-collapse:collapse}.so-lg td{padding:4px;border-bottom:1px solid #2C4450}
+@media(max-width:860px){.so-main{grid-template-columns:minmax(0,1fr)}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+.so-lb{position:absolute;transform:translate(-50%,-50%);font:600 14px "HD Inter";color:#4CFF8A;opacity:.8;pointer-events:none;white-space:nowrap}

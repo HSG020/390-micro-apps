@@ -1,0 +1,23 @@
+/* BagTag — hotel brass & navy, kraft tags, steel rack */
+html body.px.xl{--ui-ink:#1B263B;--ui-bg:#F4EFE6;margin:0;min-height:100vh;background:#F4EFE6;color:#1B263B;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.xl-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.xl-h h1{margin:0;font:800 44px/1 'HD Space Grotesk',sans-serif;color:#1B263B}.xl-h h1::after{content:'';display:block;width:64px;height:5px;background:#C9A227;margin-top:8px}.xl-h p{margin:8px 0 0;font-size:15px;color:#4F5D75;max-width:760px}
+.xl-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.xl-kpi div{background:#fff;border-radius:10px;padding:12px;border-left:5px solid #C9A227;display:flex;flex-direction:column;min-width:0}.xl-kpi b{font:800 24px 'HD Space Grotesk',sans-serif}.xl-kpi span{font-size:14px;color:#4F5D75}
+.xl-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}.xl-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.xl-rack{background:#1B263B;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.xl-shelf{display:grid;grid-template-columns:24px repeat(4,minmax(0,1fr));gap:8px;border-bottom:8px solid #8D99AE;padding-bottom:6px;align-items:end}.xl-rl{color:#C9A227;font:800 18px 'HD Space Grotesk',sans-serif}
+.xl-slot{min-height:104px;border-radius:8px;border:2px dashed #415A77;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 4px;color:#8D99AE;font-size:14px;min-width:0}
+.xl-slot.full{font:inherit;cursor:pointer;background:#24324A;border:2px solid #415A77;color:#E0E1DD}.xl-slot.full:hover{border-color:#C9A227}.xl-slot svg{width:54px;height:50px}.xl-slot small{font-size:14px}
+.xl-tag{background:#D4A373;color:#1B263B;font:700 14px 'HD Space Grotesk',sans-serif;padding:1px 8px;border-radius:3px 10px 10px 3px}
+.xl-leg{margin:0;color:#E0E1DD;font-size:14px;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}.xl-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:-6px}.xl-leg i.ok{background:#2F6690}.xl-leg i.late{background:#D1495B}.xl-leg i.long{background:#7B2CBF}
+.xl-card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 #DDD3C2;min-width:0}.xl-card h2{margin:0;font:700 18px 'HD Space Grotesk',sans-serif;color:#1B263B}.xl-card p{margin:0;font-size:14px}
+.xl-see{border:2px solid #C9A227}
+.xl-form{display:flex;flex-direction:column;gap:8px}.xl-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}.xl-form input:not([type=checkbox]){font:inherit;font-size:15px;padding:8px 10px;border:2px solid #CFC6B5;border-radius:8px;min-width:0;width:100%;box-sizing:border-box}.xl-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xl-ck{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}
+.xl-b{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:#1B263B;color:#fff}.xl-b.g{background:#C9A227;color:#1B263B}.xl-b.s{font-size:14px;padding:7px 12px}.xl-b.o{background:#fff;color:#1B263B;border:2px solid #1B263B}
+.xl-lk{font:inherit;font-size:14px;background:none;border:0;color:#9D2B3C;text-decoration:underline;cursor:pointer;padding:4px}
+.xl-err{color:#B00020!important}.xl-note,.xl-empty{color:#4F5D75}
+.xl-stub{align-self:flex-start;background:#F2E3C9;border:2px solid #1B263B;border-left:10px dotted #1B263B;padding:10px 14px;display:flex;flex-direction:column;gap:2px;font-size:14px;max-width:100%}.xl-stub b{font:800 30px 'HD Space Grotesk',sans-serif}.xl-stub strong{font:800 18px 'HD Space Grotesk',monospace;letter-spacing:.15em}
+.xl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.xl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.xl-list li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;border-bottom:1px solid #EEE6D8;padding:6px 0}.xl-list b{font:700 15px 'HD Space Grotesk',sans-serif}.xl-list small{margin-left:auto;color:#4F5D75;font-size:14px}.xl-list em{font-style:normal;font-weight:700;margin-left:auto}.xl-list em.late{color:#D1495B}.xl-list em.long{color:#7B2CBF}
+.xl-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.xl-main{grid-template-columns:1fr}.xl-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.xl-shelf{grid-template-columns:18px repeat(4,minmax(0,1fr));gap:5px}.xl-slot svg{width:40px;height:38px}.xl-slot{min-height:90px}}

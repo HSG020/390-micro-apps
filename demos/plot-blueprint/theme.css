@@ -1,0 +1,22 @@
+/* PlotPlan — blueprint skeleton: a full-width cyanotype drawing sheet (white line-work on blueprint blue, fine grid), plots drawn as numbered rectangles in four sections with paths and trees, a drafting title block in the bottom-right corner, and a pinned "record card" overlay for the selected plot. Blueprint blue + chalk white, Space Mono + Archivo Narrow-like via Archivo */
+body.px.ppb{margin:0;min-height:100vh;background:#123A6B;color:#EAF2FF;font-family:'HD Archivo',var(--zh-sans,sans-serif)}
+.pp-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.pp-sh{position:relative;background-color:#1A4F8C;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:12px 12px,12px 12px,60px 60px,60px 60px;border:3px solid #EAF2FF;outline:1px solid #EAF2FF;outline-offset:6px;padding:14px;margin:8px}
+.pp-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:14px 'HD Space Mono'}.pp-top h1{margin:0;font:700 24px 'HD Space Mono';letter-spacing:.12em;color:#EAF2FF}
+.pp-top input,.pp-top select{background:transparent;border:1px dashed #EAF2FF;color:#EAF2FF;font:15px 'HD Space Mono';padding:5px 8px}.pp-top select option{color:#111}
+.pp-map{overflow-x:auto;margin-top:10px}.pp-map svg{display:block;min-width:820px;width:100%;height:auto}
+.pp-map text{font-family:'HD Space Mono';fill:#EAF2FF}
+.pl{cursor:pointer}.pl rect{fill:rgba(255,255,255,.04);stroke:#EAF2FF;stroke-width:1.2}.pl.o rect{fill:rgba(255,255,255,.28)}.pl.r rect{fill:url(#hat)}.pl.m rect{stroke-dasharray:4 3;stroke:#FFD36B}.pl.on rect{stroke:#FFD36B;stroke-width:3}.pl.hit rect{stroke:#7CFFB2;stroke-width:3}
+.pp-lg{display:flex;gap:16px;flex-wrap:wrap;font:14px 'HD Space Mono';margin-top:8px}.pp-lg i{display:inline-block;width:18px;height:12px;border:1px solid #EAF2FF;margin-right:6px;vertical-align:-1px}
+.pp-tb{display:grid;grid-template-columns:1fr 1fr;border:2px solid #EAF2FF;font:14px 'HD Space Mono';margin-top:10px;max-width:420px;margin-left:auto}.pp-tb div{border:1px solid #EAF2FF;padding:4px 8px}.pp-tb b{display:block;font-size:14px;opacity:.7;font-weight:400}
+.pp-cd{background:#F4F1E6;color:#1C2B44;border-radius:3px;padding:14px;margin-top:14px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(-.4deg);max-width:620px}
+.pp-cd h2{margin:0 0 6px;font:700 20px 'HD Space Mono';color:#1C2B44}.pp-cd label{display:inline-flex;flex-direction:column;font-size:14px;margin:4px 6px 4px 0}.pp-cd input,.pp-cd select{font:15px 'HD Space Mono';padding:5px;border:1px solid #8C97A8;background:#fff;color:#1C2B44}
+.pp-b{all:unset;cursor:pointer;padding:7px 12px;border:1.5px solid #1C2B44;font:700 14px 'HD Space Mono';color:#1C2B44;background:#fff}.pp-b.k{background:#1C2B44;color:#F4F1E6}.pp-b.w{border-color:#EAF2FF;color:#EAF2FF;background:transparent}
+.pp-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.pp-er{color:#B42318;font-size:14px;min-height:18px}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard focus for existing interactive cards. */
+g.pl[data-p]:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}
+g.pl[data-p]:focus-visible rect{stroke:#FFD24A;stroke-width:4}

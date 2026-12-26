@@ -1,0 +1,50 @@
+/* FlowRail — a chat ordering bot shown as a metro line. Stations are the bot's steps: hello → menu → item → quantity → address → confirm → done, with branch lines to "talk to a person" and a retry loop. On the right is a phone chat simulator: type or tap quick replies and the train moves along the line, the current station lit. Each step validates (item number from the menu, quantity 1–20, address at least 6 characters); two failed tries at one station switch to the person line. Click any station to edit what the bot says there. Completed orders go to a log with CSV export. The chat log is a live region and quick replies are real buttons, so it works by keyboard and screen reader. Fictional shop; not connected to WhatsApp; no payment. */
+(function(){
+'use strict';
+var L=PX.L,$=PX.$;
+function tx(v){return v==null?'':typeof v==='string'?v:L(v.zh,v.en);}
+var LINE=['hi','menu','item','qty','addr','conf','done'];
+var MENU=[{n:{zh:'招牌牛肉面',en:'Signature beef noodles'},p:32},{n:{zh:'番茄鸡蛋面',en:'Tomato & egg noodles'},p:24},{n:{zh:'酸辣凉粉',en:'Hot & sour jelly noodles'},p:18}];
+function SNm(k){ return {hi:L('问候','Hello'),menu:L('菜单','Menu'),item:L('选菜','Pick item'),qty:L('数量','Quantity'),addr:L('地址','Address'),conf:L('确认','Confirm'),done:L('完成','Done'),human:L('转人工','Person'),retry:L('重试','Retry')}[k]; }
+var DEF={hi:{zh:'你好！我是面馆小助手，回复“菜单”看看今天有什么。',en:'Hi! I’m the noodle shop helper. Reply “menu” to see today’s dishes.'},menu:{zh:'今天的菜单：',en:'Today’s menu:'},item:{zh:'回复序号选一道菜。',en:'Reply with a number to pick a dish.'},qty:{zh:'要几份？（1–20）',en:'How many? (1–20)'},addr:{zh:'送到哪里？请写详细地址。',en:'Where should we deliver? Please give the full address.'},conf:{zh:'请确认订单，回复“确认”或“取消”。',en:'Please confirm: reply “confirm” or “cancel”.'},done:{zh:'下单成功！大约 30 分钟送到。（演示，不会真的送）',en:'Order placed! About 30 minutes. (Demo: nothing will arrive.)'},human:{zh:'已经帮你转给店员，请稍等。',en:'I’ve passed you to a member of staff; please hold on.'}};
+function seed(){ return {at:'hi',fail:0,cart:{},msgs:[],orders:[{id:'A-101',it:0,q:2,addr:{zh:'幸福路 18 号 3 楼',en:'3F, 18 Xingfu Road'},t:'11:42'}],say:{},edit:null,err:null}; }
+var st=PX.store('flowrail',seed,1),S=st.s; function save(){ st.save(); }
+function botText(k){ var t=S.say[k]?S.say[k]:tx(DEF[k]); if(k==='menu') t+='\n'+MENU.map(function(m,i){return (i+1)+'. '+tx(m.n)+' ¥'+m.p;}).join('\n'); if(k==='conf') t=summary()+'\n'+t; return t; }
+function summary(){ var m=MENU[S.cart.it];return m&&S.cart.q&&S.cart.addr?tx(m.n)+' ×'+S.cart.q+' = ¥'+(m.p*S.cart.q)+'\n'+L('送到：','To: ')+tx(S.cart.addr):''; }
+function bot(k){var lang=HD.lang,text;try{HD.lang='zh';var zh=botText(k);HD.lang='en';text={zh:zh,en:botText(k)};}finally{HD.lang=lang;}S.msgs.push({f:'b',k:k,text:text});}
+function go(k){ S.at=k; S.fail=0; bot(k); }
+function failed(code){ S.fail++; if(S.fail>=2){ S.msgs.push({f:'b',e:code}); S.at='human'; bot('human'); } else S.msgs.push({f:'b',e:code}); }
+function ERR(c){ return {item:L('没找到这个序号，请回复 1–'+MENU.length+'。','I couldn’t find that number; reply 1–'+MENU.length+'.'),qty:L('数量要是 1–20 的整数。','Quantity must be a whole number from 1 to 20.'),addr:L('地址太短了，至少 6 个字。','That address is too short; at least 6 characters.'),conf:L('请回复“确认”或“取消”。','Please reply “confirm” or “cancel”.'),hi:L('回复“菜单”就能开始点单。','Reply “menu” to start ordering.')}[c]; }
+function user(raw){ var t=tx(raw); S.msgs.push({f:'u',t:raw}); var s=t.trim().toLowerCase();
+ if(/^(人工|转人工|人工客服|真人|human|person|staff|talk to (?:a )?person)$/.test(s)){ S.at='human'; bot('human'); return; }
+ if(S.at==='hi'||S.at==='done'){ if(/菜单|menu/.test(s)){ S.cart={}; go('menu'); go('item'); } else failed('hi'); }
+ else if(S.at==='item'){ var n=+s; if(/^\d+$/.test(s)&&n>=1&&n<=MENU.length){ S.cart.it=n-1; go('qty'); } else failed('item'); }
+ else if(S.at==='qty'){ var q=+s; if(/^\d+$/.test(s)&&q>=1&&q<=20){ S.cart.q=q; go('addr'); } else failed('qty'); }
+ else if(S.at==='addr'){ if(Array.from(t.trim()).length>=6){ S.cart.addr=typeof raw==='string'?t.trim():raw; go('conf'); } else failed('addr'); }
+ else if(S.at==='conf'){ if(/^(确认|confirm|yes|ok)$/.test(s)){ var id='A-'+(101+S.orders.length); S.orders.unshift({id:id,it:S.cart.it,q:S.cart.q,addr:S.cart.addr,t:'12:'+('0'+(S.orders.length*7%60)).slice(-2)}); go('done'); PX.toast(L('新订单 ','New order ')+id); } else if(/^(取消|cancel|no|不确认)$/.test(s)){ S.cart={}; go('hi'); } else failed('conf'); }
+ else if(S.at==='human'){ S.msgs.push({f:'b',k:'human'}); } }
+function quick(){ return {hi:[{zh:'菜单',en:'menu'},{zh:'转人工',en:'talk to a person'}],done:[{zh:'菜单',en:'menu'}],item:MENU.map(function(_,i){return String(i+1);}),qty:['1','2','25'],addr:[{zh:'人民路 66 号 5 楼',en:'5F, 66 Renmin Road'},'abc'],conf:[{zh:'确认',en:'confirm'},{zh:'取消',en:'cancel'}],human:[]}[S.at]||[]; }
+function station(k,x,y,extra){ var on=S.at===k,i=LINE.indexOf(k),past=i>=0&&LINE.indexOf(S.at)>i; return '<button class="fr-st'+(on?' on':'')+(past?' past':'')+(extra||'')+'" style="left:'+x+'%;top:'+y+'%" data-edit="'+k+'" aria-label="'+SNm(k)+(on?L('（当前）',' (current)'):'')+L('，点击编辑话术',', click to edit its message')+'"><i></i><span>'+SNm(k)+'</span></button>'; }
+function paint(){ var pos=[[6,30],[20,30],[34,30],[48,30],[62,30],[76,30],[92,30]];
+ var map='<div class="fr-map"><div class="fr-line main"></div><div class="fr-line br"></div><div class="fr-loop" aria-hidden="true">'+L('失败 ×2','2 fails')+'</div>'+LINE.map(function(k,i){return station(k,pos[i][0],pos[i][1]);}).join('')+station('human',48,78,' alt')+'</div>';
+ var ed=S.edit?'<div class="fr-ed"><h3>'+L('编辑「','Edit “')+SNm(S.edit)+L('」站的话术','” message')+'</h3><textarea id="frE" rows="3" maxlength="160">'+PX.esc(S.say[S.edit]||tx(DEF[S.edit]))+'</textarea>'+(S.err==='say'?'<p class="fr-err" role="alert">'+L('话术不能为空','The message can’t be empty')+'</p>':'')+'<div class="fr-btns"><button class="fr-b" data-act="saveSay">'+L('保存','Save')+'</button><button class="fr-b o" data-act="defSay">'+L('恢复默认','Use default')+'</button><button class="fr-b o" data-act="closeEd">'+L('关闭','Close')+'</button></div></div>':'<p class="fr-mut">'+L('点线路图上的任一站，可以改机器人在那一站说的话。','Click any station on the map to change what the bot says there.')+'</p>';
+ var log=S.msgs.length?S.msgs.map(function(m){ var t=m.f==='u'?tx(m.t):m.e?ERR(m.e):m.text?tx(m.text):botText(m.k); return '<li class="'+m.f+(m.e?' e':'')+'">'+PX.esc(t).replace(/\n/g,'<br>')+'</li>'; }).join(''):'<li class="fr-empty">'+L('对话还没开始。发一句“你好”或点下面的按钮。','No conversation yet. Say hello or tap a button below.')+'</li>';
+ $('#app').innerHTML=PX.ribbon(L('演示：面馆和订单虚构，未连接 WhatsApp，不会下单或收款','Demo: fictional shop and orders; not connected to WhatsApp, no real order or payment'))
+ +'<div class="fr-w"><header><h1>FlowRail</h1><span>'+L('聊天下单机器人的流程，画成一条地铁线','A chat ordering bot’s flow, drawn as a metro line')+'</span></header>'
+ +'<div class="fr-g"><section class="fr-left">'+map+ed+'<h2>'+L('订单记录','Orders')+'</h2>'+(S.orders.length?'<table class="fr-t"><thead><tr><th>#</th><th>'+L('菜品','Dish')+'</th><th>'+L('份','Qty')+'</th><th>'+L('地址','Address')+'</th><th>'+L('时间','Time')+'</th></tr></thead><tbody>'+S.orders.map(function(o){ return '<tr><td>'+o.id+'</td><td>'+tx(MENU[o.it].n)+'</td><td>'+o.q+'</td><td>'+PX.esc(tx(o.addr))+'</td><td>'+o.t+'</td></tr>'; }).join('')+'</tbody></table>':'<p class="fr-mut">'+L('还没有订单。','No orders yet.')+'</p>')+'<div class="fr-btns"><button class="fr-b o" data-act="csv">'+L('导出订单 CSV','Export orders CSV')+'</button><button class="fr-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></section>'
+ +'<section class="fr-phone" aria-label="'+L('聊天模拟器','Chat simulator')+'"><div class="fr-ph"><b>'+L('面馆小助手','Noodle shop helper')+'</b><small>'+L('当前站：','Station: ')+SNm(S.at)+'</small></div><ul class="fr-log" role="log" aria-live="polite">'+log+'</ul><div class="fr-qr">'+quick().map(function(q,i){return '<button class="fr-q" data-q="'+i+'">'+PX.esc(tx(q))+'</button>';}).join('')+'</div><form class="fr-in" onsubmit="return false"><label class="sr" for="frI">'+L('输入消息','Type a message')+'</label><input id="frI" autocomplete="off" placeholder="'+L('输入消息…','Type a message…')+'"><button class="fr-b" data-act="send">'+L('发送','Send')+'</button></form><button class="fr-b o fr-new" data-act="newchat">'+L('新顾客（清空对话）','New customer (clear chat)')+'</button></section></div></div>';
+ var lg=document.querySelector('.fr-log'); if(lg) lg.scrollTop=lg.scrollHeight; }
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=ev.target.closest('[data-act],[data-q],[data-edit]'); if(!b) return; var d=b.dataset,refocus=null;
+ if(d.q!=null){ user(quick()[+d.q]); S.err=null; }
+ else if(d.edit){ S.edit=d.edit; S.err=null; }
+ else if(d.act==='send'){ var t=$('#frI').value; if(!t.trim()) return; user(t); refocus='frI'; }
+ else if(d.act==='saveSay'){ var v=$('#frE').value.trim(); if(!v) S.err='say'; else { if(v===tx(DEF[S.edit])) delete S.say[S.edit]; else S.say[S.edit]=v; S.err=null; S.edit=null; PX.toast(L('话术已保存','Message saved')); } }
+ else if(d.act==='defSay'){ delete S.say[S.edit]; S.edit=null; S.err=null; }
+ else if(d.act==='closeEd'){ S.edit=null; S.err=null; }
+ else if(d.act==='newchat'){ S.msgs=[]; S.at='hi'; S.fail=0; S.cart={}; bot('hi'); }
+ else if(d.act==='csv'){ PX.csv('flowrail-orders.csv',[[L('订单','Order'),L('菜品','Dish'),L('份数','Qty'),L('金额','Amount'),L('地址','Address'),L('时间','Time')]].concat(S.orders.map(function(o){ return [o.id,tx(MENU[o.it].n),o.q,MENU[o.it].p*o.q,tx(o.addr),o.t]; }))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('对话、话术和订单回到示例。','Chat, messages and orders return to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ else return; save(); paint(); if(refocus){ var el=document.getElementById(refocus); el&&el.focus(); } });
+document.addEventListener('keydown',function(ev){ if(ev.target.id==='frI'&&ev.key==='Enter'){ ev.preventDefault(); var b=document.querySelector('[data-act=send]'); b&&b.click(); } });
+HD.onLang(function(){ S=st.s; paint(); }); if(!S.msgs.length){ bot('hi'); save(); } paint();
+})();

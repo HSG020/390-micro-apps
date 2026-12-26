@@ -1,0 +1,37 @@
+/* FilterWheel — technician's year wheel: brushed-steel dial with 12 month segments, coloured contract beads, a red "this month" hand; navy service-van palette with safety yellow */
+body.px.fw{margin:0;min-height:100vh;background:#13233A;color:#E8EEF5;font-family:'HD Barlow',var(--zh-sans,sans-serif)}
+.fw-w{max-width:1280px;margin:0 auto;padding:14px 16px 40px}
+.fw-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.fw-top h1{margin:0;font:700 32px 'HD Barlow Condensed';letter-spacing:.02em;color:#FFD23F}.fw-top span{font-size:14px;color:#9FB3C8}
+.fw-kpi{display:flex;gap:8px}.fw-kpi span{background:#1D3352;border-radius:8px;padding:6px 12px;font-size:14px;color:#9FB3C8}.fw-kpi b{display:block;font:700 22px 'HD Barlow Condensed';color:#fff}
+.fw-kpi .y b{color:#FFD23F}.fw-kpi .r b{color:#FF6B6B}
+.fw-g{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:16px;margin-top:14px;align-items:start}.fw-g>*{min-width:0}
+.fw-list h2{margin:0 0 8px;font:700 18px 'HD Barlow Condensed';color:#FFD23F}
+.fw-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#1D3352;border:2px solid transparent;border-radius:8px;padding:8px;margin-bottom:6px;color:inherit;cursor:pointer;flex-wrap:wrap;font:inherit}
+.fw-row.sel{border-color:#FFD23F}.fw-row i{width:12px;height:12px;border-radius:50%;flex:none}.fw-row span{flex:1;min-width:0}.fw-row b{display:block;font-size:15px}.fw-row small{font-size:14px;color:#9FB3C8}
+.fw-row em{font-style:normal;font-size:14px;padding:2px 7px;border-radius:10px;background:#2A4A70}.fw-row em.r{background:#7A2430;color:#FFD7D7}.fw-row em.y{background:#6B5A12;color:#FFF2B3}.fw-row em.g{background:#1F5446;color:#C8F2E4}.fw-row em.exp{background:#4B2F66;color:#E7D3FF}
+.fw-add{display:flex;flex-direction:column;gap:6px;background:#0E1B2E;border:1px dashed #36577F;border-radius:8px;padding:10px;margin-top:10px;font-size:14px}
+.fw-add input,.fw-add select,.fw-l select{padding:7px;border-radius:6px;border:1px solid #36577F;background:#13233A;color:#fff;font:15px 'HD Barlow'}
+.fw-dial{background:radial-gradient(circle at 50% 40%,#2A4363,#162A45);border-radius:16px;padding:12px;box-shadow:inset 0 0 0 2px #36577F}
+.fw-svg{display:block;width:100%;max-width:520px;margin:0 auto}
+.fw-seg{fill:#24405F;stroke:#13233A;stroke-width:2;cursor:pointer;transition:fill .2s}.fw-seg:nth-child(4n+1){fill:#284766}.fw-seg.on{fill:#3B6491}.fw-seg.now{stroke:#FFD23F;stroke-width:3}
+@media (hover:hover) and (pointer:fine){.fw-seg:hover{fill:#33587F}}
+.fw-seg:focus-visible{outline:none;fill:#426F9E;stroke:#fff;stroke-width:4}
+.fw-mt{fill:#9FB3C8;font:600 14px 'HD Barlow Condensed'}
+.fw-bead{stroke:#0E1B2E;stroke-width:2;cursor:pointer}.fw-bead.sel{stroke:#fff;stroke-width:3}.fw-bead.over{stroke:#FF6B6B;stroke-width:3}
+.fw-hand{stroke:#FF4D4D;stroke-width:4;stroke-linecap:round}.fw-hub{fill:#0E1B2E;stroke:#FFD23F;stroke-width:3}.fw-hubt{fill:#fff;font:700 18px 'HD Barlow Condensed'}.fw-hubs{fill:#9FB3C8;font:600 14px 'HD Barlow'}
+.fw-mon{margin-top:8px}.fw-mon h3{margin:0 0 6px;font:700 16px 'HD Barlow Condensed';color:#FFD23F}.fw-mon span{font-size:14px;color:#9FB3C8}
+.fw-chip{border:0;border-radius:14px;background:#FFD23F;color:#13233A;padding:5px 10px;margin:0 6px 6px 0;font:600 14px 'HD Barlow';cursor:pointer}
+.fw-card{background:#F4F1E8;color:#1D2633;border-radius:10px;padding:14px;box-shadow:0 6px 0 #0A1524;position:relative}
+.fw-card:before{content:"";position:absolute;top:-8px;left:50%;width:60px;height:14px;margin-left:-30px;background:#9FB3C8;border-radius:4px}
+.fw-card.empty{font-size:15px;color:#555}
+.fw-ch{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1D2633;padding-bottom:6px}.fw-ch b{font:700 20px 'HD Barlow Condensed'}.fw-ch span{font:14px 'HD JetBrains Mono'}
+.fw-card dl{display:grid;grid-template-columns:90px 1fr;gap:4px 8px;font-size:14px;margin:10px 0}.fw-card dt{color:#666}.fw-card dd{margin:0}.r{color:#C0392B;font-weight:700}
+.fw-l{display:flex;gap:8px;align-items:center;font-size:14px}.fw-l select{background:#fff;color:#1D2633}
+.fw-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fw-b{padding:9px 12px;border:0;border-radius:8px;background:#FFD23F;color:#13233A;font:700 14px 'HD Barlow';cursor:pointer;min-height:40px}.fw-b.o{background:#1D3352;color:#E8EEF5}.fw-card .fw-b.o{background:#DCE3EC;color:#1D2633}.fw-b.danger{color:#C0392B!important}
+.fw-log{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px}.fw-log b{width:100%}.fw-log span{background:#E2EBDD;border-radius:4px;padding:2px 6px}
+.fw-empty{font-size:14px;color:#9FB3C8}
+@media (max-width:1060px){.fw-g{grid-template-columns:1fr}.fw-dial{order:-1}}
+
+.fw-queues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.fw-queues section{padding:12px;background:#1D3352;border-radius:8px}.fw-queues h3{margin:0 0 8px;font-size:16px;color:#FFD23F}@media(max-width:700px){.fw-queues{grid-template-columns:1fr}}

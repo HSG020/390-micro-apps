@@ -1,0 +1,35 @@
+/* TenFrame — a 10-week offline social challenge kept on a bowling score sheet. Each frame is one week; the 10 pins are 10 small real-world actions (say hi to a neighbour, join a class...). Knock pins down for what you did in the first half of the week (roll 1), then the second half (roll 2). All 10 in roll 1 = strike, all 10 across both = spare; scoring follows real bowling rules incl. 10th-frame bonus. Undo last roll, weekly note, CSV export, restore demo. Data fictional. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$;
+var PINS=[LL('跟邻居打招呼','Greet a neighbour'),LL('问店员推荐','Ask a shop staff for a tip'),LL('参加一次课','Go to a class'),LL('约朋友吃饭','Dinner with a friend'),LL('给老朋友打电话','Call an old friend'),LL('去一个新地方','Visit a new place'),LL('志愿服务一小时','Volunteer 1 hour'),LL('参加社区活动','Join a community event'),LL('请同事喝咖啡','Coffee with a colleague'),LL('不看手机吃一顿饭','A phone-free meal')];
+function seed(){ return {rolls:[[10],[7,3],[9,0],[10],[6,2]],down:[],pinRolls:{},note:{0:LL('第一次在楼道里和对门聊了十分钟','Talked to the neighbour across the hall for 10 min'),3:LL('报了陶艺课','Signed up for pottery')}}; }
+var st=PX.store('tenframe',seed,1,{optional:['pinRolls']}),S=st.s; function save(){ st.save(); }
+if(!S.pinRolls){S.pinRolls={};save();}
+function flat(){ var a=[]; S.rolls.forEach(function(f){ a=a.concat(f); }); return a; }
+function score(){ var r=flat(),out=[],i=0,tot=0; for(var f=0;f<10;f++){ if(i>=r.length) break; if(r[i]===10){ if(r[i+2]===undefined) break; tot+=10+r[i+1]+r[i+2]; i++; } else { if(r[i+1]===undefined) break; if(r[i]+r[i+1]===10){ if(r[i+2]===undefined) break; tot+=10+r[i+2]; } else tot+=r[i]+r[i+1]; i+=2; } out.push(tot); } return out; }
+function cur(){ var n=S.rolls.length; if(!n) return {f:0,r:0}; var last=S.rolls[n-1],fi=n-1;
+ if(fi<9){ if(last[0]===10||last.length===2) return n>=10?{f:10}:{f:n,r:0}; return {f:fi,r:1}; }
+ var need=(last[0]===10||(last[0]+(last[1]||0))===10)?3:2; return last.length<need?{f:9,r:last.length}:{f:10}; }
+function standing(){ var c=cur(); if(c.f>=10) return 0; var fr=S.rolls[c.f]||[]; if(c.f<9) return c.r?10-fr[0]:10; if(c.r===0) return 10; if(c.r===1) return fr[0]===10?10:10-fr[0]; return (fr[0]===10&&fr[1]!==10)?10-fr[1]:10; }
+function blocked(){ var c=cur(),left=standing(); if(left===10)return []; var rolls=S.pinRolls&&S.pinRolls[c.f],index=c.f===9&&c.r===2&&S.rolls[9][0]===10?1:0; return rolls&&rolls[index]||Array.from({length:10-left},function(_,i){return left+i;}); }
+function mark(fr,k,f){ var v=fr[k]; if(v===undefined) return ''; if(v===10&&(k===0||f===9&&(fr[k-1]===10||k===2&&fr[0]+fr[1]===10))) return 'X'; if(k>0&&f<9&&fr[0]+v===10) return '/'; if(f===9&&((k===1&&fr[0]!==10&&fr[0]+v===10)||(k===2&&fr[0]===10&&fr[1]!==10&&fr[1]+v===10))) return '/'; return v?String(v):'-'; }
+function sheet(){ var sc=score(),c=cur(),h=''; for(var f=0;f<10;f++){ var fr=S.rolls[f]||[],n=f===9?3:2,b=''; for(var k=0;k<n;k++) b+='<span>'+mark(fr,k,f)+'</span>'; h+='<div class="bw-fr'+(c.f===f?' on':'')+'"><small>'+L('第 '+(f+1)+' 周','Wk '+(f+1))+'</small><div class="bw-rl">'+b+'</div><b>'+(sc[f]!==undefined?sc[f]:'')+'</b></div>'; } return h; }
+function lane(){ var c=cur(); if(c.f>=10) return '<div class="bw-done"><h2>'+L('十周完成！','Ten weeks done!')+'</h2><p>'+L('总分 ','Final score ')+(score()[9]||0)+' / 300</p><button class="bw-b o" data-act="undo">'+L('撤销上一球','Undo last roll')+'</button></div>';
+ var left=standing(),pos=[[0,3],[1,2.5],[2,2],[3,1.5],[1,3.5],[2,3],[3,2.5],[2,4],[3,3.5],[3,4.5]],h='<div class="bw-grid">';
+ for(var p=0;p<10;p++){ var avail=blocked().indexOf(p)<0,dn=S.down.indexOf(p)>=0; h+='<button class="bw-pin'+(dn?' down':'')+'" '+(avail?'data-pin="'+p+'"':'disabled')+' style="grid-row:'+(4-pos[p][0])+';grid-column:'+(pos[p][1]*2-1)+' / span 2" aria-pressed="'+dn+'"><i></i><span>'+T(PINS[p])+'</span></button>'; }
+ return h+'</div><p class="bw-mute">'+L('第 '+(c.f+1)+' 周 · 第 '+(c.r+1)+' 球：点亮你做到的事（剩 '+left+' 个瓶）','Week '+(c.f+1)+' · roll '+(c.r+1)+': knock down what you did ('+left+' pins standing)')+'</p><div class="bw-row"><button class="bw-b" data-act="roll">'+L('投出（记 '+S.down.length+' 个）','Bowl ('+S.down.length+' down)')+'</button><button class="bw-b o" data-act="undo"'+(S.rolls.length?'':' disabled')+'>'+L('撤销上一球','Undo last roll')+'</button></div>'; }
+function paint(){ var c=cur(),wk=Math.min(c.f,9),tot=score();
+ $('#app').innerHTML=PX.ribbon(L('示例进度为虚构；只记在本机','Sample progress is fictional; stored locally'))
+ +'<div class="bw-w"><header><h1>TenFrame</h1><span>'+L('十周线下社交挑战 · 保龄球计分','10-week offline social challenge, bowling-scored')+'</span><strong>'+(tot.length?tot[tot.length-1]:0)+'</strong></header><div class="bw-sheet">'+sheet()+'</div>'
+ +'<div class="bw-g"><section class="bw-lane">'+lane()+'</section><aside class="bw-card"><h2>'+L('第 '+(wk+1)+' 周笔记','Week '+(wk+1)+' note')+'</h2><textarea id="note" maxlength="120" rows="3" placeholder="'+L('这周最难忘的一次交谈…','The most memorable chat this week…')+'">'+esc(S.note[wk]?T(S.note[wk]):'')+'</textarea><button class="bw-b" data-act="note">'+L('保存笔记','Save note')+'</button><p class="bw-mute">'+L('规则：上半周全中 = 全中 X（下两球加分）；两半周合计 10 = 补中 /（下一球加分）。','Rules: all 10 in the first half = strike X (next two rolls bonus); 10 over both halves = spare / (next roll bonus).')+'</p><div class="bw-row"><button class="bw-b o" data-act="csv">'+L('导出 CSV','Export CSV')+'</button><button class="bw-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></aside></div></div>'; }
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=ev.target.closest('[data-pin],[data-act]'); if(!b) return; var d=b.dataset;
+ if(d.pin!==undefined){ var p=+d.pin,i=S.down.indexOf(p); if(i<0) S.down.push(p); else S.down.splice(i,1); }
+ else if(d.act==='roll'){ var c=cur(); if(c.f>=10) return; S.pinRolls=S.pinRolls||{}; (S.pinRolls[c.f]=S.pinRolls[c.f]||[])[c.r]=S.down.slice(); (S.rolls[c.f]=S.rolls[c.f]||[]).push(S.down.length); var n=S.down.length; S.down=[]; PX.toast(n===10?L('全中！','Strike!'):L('记下 '+n+' 个','Logged '+n)); }
+ else if(d.act==='undo'){ var last=S.rolls[S.rolls.length-1]; if(!last)return; if(S.pinRolls&&S.pinRolls[S.rolls.length-1]) S.pinRolls[S.rolls.length-1].pop(); last.pop(); if(!last.length) S.rolls.pop(); S.down=[]; }
+ else if(d.act==='note'){ var v=$('#note').value.trim(),w=Math.min(cur().f,9); if(v) S.note[w]=v; else delete S.note[w]; PX.toast(L('已保存','Saved')); }
+ else if(d.act==='csv'){ var sc=score(); PX.csv('tenframe.csv',[[L('周','Week'),L('第1球','Roll 1'),L('第2球','Roll 2'),L('第3球','Roll 3'),L('累计','Running total'),L('笔记','Note')]].concat(Array.from({length:10},function(_,i){ var f=S.rolls[i]||[]; return [i+1,f[0],f[1]===undefined?'':f[1],f[2]===undefined?'':f[2],sc[i]===undefined?'':sc[i],S.note[i]?T(S.note[i]):'']; }))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('计分表恢复为示例。','The score sheet returns to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ save(); paint(); });
+HD.onLang(function(){ paint(); }); paint();
+})();

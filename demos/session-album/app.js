@@ -1,0 +1,37 @@
+/* CaseAlbum — counselling case notes as a photo-album timeline: each session is a polaroid on the timeline (risk sessions tinted); open one to edit a SOAP note (Subjective / Objective / Assessment / Plan); before the simulated AI summary, a redaction pass masks names, phone numbers, emails, ID numbers and street addresses and shows what was masked; risk words (self-harm, suicide) raise a safety-protocol reminder and the summary refuses to replace clinician judgement; add / delete sessions, export redacted notes TXT and session log CSV. Client is a pseudonym; AI is simulated. */
+(function(){
+'use strict';
+var L=PX.L,esc=PX.esc,$=PX.$;
+function seed(){ return {cur:0,ai:0,ss:[
+ {d:'2026-08-04',S:'Client reports trouble sleeping since changing jobs. Called her sister Lin Mei at 13800001111 for support.',O:'Calm, good eye contact, speech normal.',A:'Adjustment stress, mild.',P:'Sleep diary; next session in 2 weeks.'},
+ {d:'2026-08-18',S:'Sleep improved a little. Worries about deadlines.',O:'Brought sleep diary, 5 of 7 nights logged.',A:'Progress; anxiety around work.',P:'Introduce breathing exercise.'},
+ {d:'2026-09-01',S:'Bad week; said "sometimes I think about self-harm" after an argument.',O:'Tearful, then settled.',A:'Risk statement — safety assessment done, no plan or intent.',P:'Safety plan written together; crisis line card given.'},
+ {d:'2026-09-15',S:'Feels steadier. Emailed manager (j.wu@example.com) about workload.',O:'Brighter affect.',A:'Improving.',P:'Continue fortnightly.'}]}; }
+var st=PX.store('casealbum',seed,1),S=st.s; function save(){ st.save(); }
+var RX=[[/地址[:：]?[ \t]*[^，。；\n]{3,80}/g,'ADDRESS'],[/(?:姓名|我叫|来访者姓名)[:：\s]*[\u4e00-\u9fff]{2,4}(?=[，。；\s]|$)/g,'NAME'],[/\b\d+\s+(?:[\w.-]+\s+){1,5}(?:Road|Street|St|Rd|Lane|Avenue|Ave)\b/gi,'ADDRESS'],[/\+?\d{1,3}[ -]?(?:\(\d{2,4}\)|\d{2,4})[ -]\d{3,4}[ -]\d{3,4}/g,'PHONE'],[/\b1\d{10}\b/g,'PHONE'],[/[\w.+-]+@[\w-]+\.[\w.]+/g,'EMAIL'],[/\b\d{17}[\dXx]\b/g,'ID'],[/\b\d+\s+\w+\s+(Road|Street|St|Rd|Lane)\b/gi,'ADDRESS'],[/\b(Lin Mei|[A-Z][a-z]+ [A-Z][a-z]+)\b/g,'NAME']];
+function redact(t){ var n={}; RX.forEach(function(r){ t=t.replace(r[0],function(){ n[r[1]]=(n[r[1]]||0)+1; return '['+r[1]+']'; }); }); return {t:t,n:n}; }
+function risk(s){ return /self-harm|suicide|kill myself|自伤|自杀|轻生/i.test(s.S+' '+s.O+' '+s.A+' '+s.P); }
+function full(s){ return 'S: '+s.S+'\nO: '+s.O+'\nA: '+s.A+'\nP: '+s.P; }
+function summ(s){ var r=redact(full(s)).t; return L('（模拟 AI 摘要，基于已脱敏文本）\n','(Simulated AI summary, from redacted text)\n')+L('· 主诉：','· Presenting: ')+r.split('\n')[0].slice(3,90)+'\n'+L('· 评估：','· Assessment: ')+redact(s.A).t+'\n'+L('· 下一步：','· Next: ')+redact(s.P).t+'\n'+L('摘要不替代咨询师判断；脱敏规则需人工复核。','This summary does not replace clinician judgement; manually review redaction results.')+(risk(s)?'\n'+L('· 含风险表述：摘要不替代咨询师判断，请按安全流程复核。','· Contains a risk statement: this summary does not replace clinician judgement; review per safety protocol.'):''); }
+function mark(t){ return esc(t).replace(/\[(PHONE|EMAIL|ID|ADDRESS|NAME)\]/g,'<span class="sa-red">$1</span>'); }
+function paint(){ var s=S.ss[S.cur];
+ $('#app').innerHTML=PX.ribbon(L('来访者为化名，笔记全为虚构；AI 摘要为模拟','Client is a pseudonym and notes are fictional; the AI summary is simulated'))+'<div class="sa-w"><div class="sa-hd"><h1>CaseAlbum</h1><span style="font-size:14px">'+L('来访者 A-07 · 个案时间线','Client A-07 · case timeline')+'</span></div>'
+ +'<div class="sa-tl">'+S.ss.map(function(x,i){return '<button class="sa-pol'+(i===S.cur?' on':'')+(risk(x)?' rk':'')+'" data-i="'+i+'"><div class="ph">#'+(i+1)+'</div>'+x.d+(risk(x)?' ⚠':'')+'</button>';}).join('')+'<button class="sa-pol add" data-act="add"><div class="ph">+</div>'+L('新增会谈','New session')+'</button></div>'
+ +(s?'<div class="sa-g"><div class="sa-card"><h3>'+L('会谈 #','Session #')+(S.cur+1)+' · SOAP</h3><label>'+L('日期','Date')+'<input id="f-d" type="date" value="'+s.d+'"></label>'+[['S',L('主观（来访者自述）','Subjective')],['O',L('客观（观察）','Objective')],['A',L('评估','Assessment')],['P',L('计划','Plan')]].map(function(f){return '<label>'+f[0]+' · '+f[1]+'<textarea data-f="'+f[0]+'" data-noi18n>'+esc(s[f[0]])+'</textarea></label>';}).join('')
+  +'<button class="sa-b o" data-act="del">'+L('删除本次','Delete session')+'</button></div><div class="sa-card"><h3>'+L('脱敏 → AI 摘要','Redact → AI summary')+'</h3>'+(function(){ var r=redact(full(s)), k=Object.keys(r.n); return '<div class="sa-ai" data-noi18n>'+mark(r.t)+'</div><div style="margin-top:6px">'+(k.length?L('已遮盖：','Masked: ')+k.map(function(x){return x+'×'+r.n[x];}).join('，'):L('未匹配身份信息规则，仍需人工复核','No identifier rules matched; manual review is still required'))+'</div>'; })()
+  +(risk(s)?'<div class="sa-risk">⚠ '+L('本次含自伤/自杀表述：请确认已做风险评估、安全计划，并按机构流程记录与督导沟通。','Self-harm/suicide statement: confirm risk assessment and safety plan, and follow your service protocol for recording and supervision.')+'</div>':'')
+  +'<button class="sa-b" data-act="ai">'+L('生成摘要（模拟）','Summarise (simulated)')+'</button>'+(S.ai?'<div class="sa-ai sa-summary" data-noi18n>'+esc(summ(s))+'</div>':'')
+  +'<div><button class="sa-b o" data-act="txt">'+L('脱敏笔记 TXT','Redacted notes TXT')+'</button><button class="sa-b o" data-act="csv">CSV</button><button class="sa-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div></div>'
+ :'<div class="sa-card" style="margin-top:14px">'+L('相册是空的。点「新增会谈」添加第一次记录。','The album is empty. Press “New session” to add the first note.')+'<div><button class="sa-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div>')+'</div>'; }
+document.addEventListener('change',function(e){ var s=S.ss[S.cur]; if(!s) return; if(e.target.dataset.f){ s[e.target.dataset.f]=e.target.value; S.ai=0; save(); paint(); } if(e.target.id==='f-d'){ if(!e.target.value){ PX.toast(L('日期不能为空','Date is required')); e.target.value=s.d; return; } s.d=e.target.value; save(); paint(); } });
+document.addEventListener('click',function(e){ if(e.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=e.target.closest('[data-act],[data-i]'); if(!b) return; var d=b.dataset;
+ if(d.i!=null){ S.cur=+d.i; S.ai=0; }
+ else if(d.act==='add'){ var now=new Date(),date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');S.ss.push({d:date,S:'',O:'',A:'',P:''}); S.cur=S.ss.length-1; S.ai=0; }
+ else if(d.act==='del'){ PX.confirm(L('删除这次会谈？','Delete this session?'),L('删除后无法撤销。','This cannot be undone.'),L('删除','Delete'),function(){ S.ss.splice(S.cur,1); S.cur=Math.max(0,S.cur-1); save(); paint(); },true); return; }
+ else if(d.act==='ai'){ var s=S.ss[S.cur]; if(!(s.S+s.O+s.A+s.P).trim()){ PX.toast(L('笔记为空，无法摘要','The note is empty; nothing to summarise')); return; } S.ai=1; }
+ else if(d.act==='txt'){ HD.download('casealbum-redacted.txt',L('CaseAlbum 脱敏笔记（演示）· A-07\n\n','CaseAlbum redacted notes (demo) · A-07\n\n')+S.ss.map(function(s,i){return '#'+(i+1)+' '+s.d+'\n'+redact(full(s)).t;}).join('\n\n')+'\n','text/plain'); return; }
+ else if(d.act==='csv'){ PX.csv('casealbum-sessions.csv',[['n','date','risk','assessment','plan']].concat(S.ss.map(function(s,i){return [i+1,s.d,risk(s)?'yes':'no',redact(s.A).t,redact(s.P).t];}))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('所有笔记会恢复为示例。','All notes return to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ save(); paint(); });
+HD.onLang(paint); paint();
+})();

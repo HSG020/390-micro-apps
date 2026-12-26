@@ -1,0 +1,25 @@
+/* ToolDrawer — red steel toolbox, brushed drawer fronts, masking-tape labels */
+body.px.td{margin:0;min-height:100vh;background:#E9E5DD;background-image:radial-gradient(#0000000d 1px,transparent 1px);background-size:6px 6px;color:#222;font-family:'HD Barlow',var(--zh-sans,sans-serif)}
+.td-w{max-width:1200px;margin:0 auto;padding:16px 14px 40px}.td-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.td-w h1{margin:0;font:700 40px 'HD Oswald',var(--zh-sans,sans-serif);color:#C62828;text-transform:uppercase}.td-w header span{font-size:15px}
+.td-g{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px}.td-g>*{min-width:0}
+.td-box{background:#C62828;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 -6px 0 #8E1C1C,0 8px 18px #0003}
+.td-top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:17px}
+.td-dr{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(#D9DCDF,#AEB3B8);border:0;border-radius:6px;padding:14px 12px 14px;cursor:pointer;text-align:left;min-height:64px;font:15px 'HD Barlow',var(--zh-sans,sans-serif);color:#222;box-shadow:inset 0 2px 0 #fff8,inset 0 -2px 0 #0003;transition:transform .2s}
+.td-dr.on{transform:translateX(14px);outline:3px solid #FFC94A}
+.td-lab{background:#F4E7B8;padding:3px 10px;font:600 16px 'HD Patrick Hand',var(--zh-sans,cursive);transform:rotate(-1deg);box-shadow:0 1px 0 #0002}
+.td-cnt{font-size:14px;color:#333}.td-tag{background:#C62828;color:#fff;font-size:14px;padding:2px 8px;border-radius:4px;font-weight:700}
+.td-h{position:absolute;right:14px;top:50%;width:60px;height:10px;margin-top:-5px;border-radius:5px;background:#5F656B}
+.td-sum{display:flex;justify-content:space-between;color:#fff;font-size:15px;flex-wrap:wrap;gap:6px}.td-sum b{font-size:20px}
+.td-row{display:flex;gap:6px;flex-wrap:wrap}.td-row input{flex:1;min-width:0;font:15px 'HD Barlow',var(--zh-sans,sans-serif);padding:8px;border-radius:8px;border:0}
+.td-in{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 #CFC8BB}
+.td-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.td-hd h2{margin:0;font:700 26px 'HD Oswald',var(--zh-sans,sans-serif)}
+.td-new{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.td-new input,.td-new select,.td-ctl select,.td-ctl input{font:15px 'HD Barlow',var(--zh-sans,sans-serif);padding:8px;border:1.5px solid #CFC8BB;border-radius:8px;min-width:0;background:#fff}
+.td-job{border:1.5px solid #E0DAD0;border-left:6px solid #9AA0A6;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:15px}.td-job.p-hi{border-left-color:#C62828}.td-job.p-mid{border-left-color:#E0A100}.td-job.late{background:#FFF1F0}
+.td-jh{display:flex;justify-content:space-between;gap:8px}.td-pr{font-size:14px;background:#F1EEE8;padding:2px 8px;border-radius:99px}
+.td-meta{font-size:14px;color:#555}.td-meta em{color:#C62828;font-style:normal;font-weight:700}
+.td-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.td-steps span{font-size:14px;text-align:center;padding:4px 2px;border-radius:6px;background:#F1EEE8}.td-steps span.on{background:#222;color:#FFC94A}
+.td-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:end}.td-ctl label{display:flex;flex-direction:column;gap:2px;font-size:14px}.td-ctl input{width:100px}
+.td-b{background:#222;color:#FFC94A;border:0;border-radius:8px;padding:8px 12px;font:700 15px 'HD Barlow',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.td-b.o{background:#F1EEE8;color:#222;border:1px solid #CFC8BB}
+.td-empty{font-size:15px;color:#555;text-align:center;padding:24px 8px;margin:0;border:2px dashed #E0DAD0;border-radius:10px}
+@media (max-width:860px){.td-g{grid-template-columns:1fr}.td-new{grid-template-columns:1fr}.td-dr.on{transform:none}}

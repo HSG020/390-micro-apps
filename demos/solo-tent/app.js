@@ -1,0 +1,41 @@
+/* SoloTent — a social battery that lives in a tent. Log social things (how many people, how long, how close) and
+   the battery drains; zip yourself into the tent for a solo activity and it recharges. While inside, a door sign
+   says when you'll be back. Fictional sample day; nothing is shared with anyone. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$;
+var ACT={read:{n:LL('看书','Reading'),r:6},walk:{n:LL('一个人散步','Solo walk'),r:5},nap:{n:LL('小睡','Nap'),r:8},game:{n:LL('打游戏','Gaming'),r:4},music:{n:LL('戴耳机听歌','Headphones on'),r:5}};
+var CLOSE={c:{n:LL('很熟的人','Close friends'),k:.5},m:{n:LL('一般熟','Acquaintances'),k:1},s:{n:LL('陌生人','Strangers'),k:1.6}};
+function seed(){ return {bat:54,inT:null,err:null,draft:null,
+ ev:[{k:'soc',t:LL('部门周会','Team weekly meeting'),p:12,m:60,c:'m',d:-24},{k:'soc',t:LL('和客户吃午饭','Lunch with a client'),p:3,m:90,c:'s',d:-30},{k:'rest',a:'music',m:20,d:10},{k:'soc',t:LL('和室友聊天','Chat with my flatmate'),p:1,m:30,c:'c',d:-2}]}; }
+var st=PX.store('solotent',seed,1),S=st.s; function save(){ st.save(); }
+function tx(v){ return typeof v==='string'?v:T(v); }
+function cost(p,m,c){ return Math.round(Math.min(60,(4+Math.sqrt(p)*3)*(m/30)*CLOSE[c].k)); }
+function gain(a,m){ return Math.round(Math.min(60,ACT[a].r*(m/15))); }
+function col(b){ return b<25?'#E63946':b<55?'#F4A261':'#52B788'; }
+function tent(){ var b=S.bat,c=col(b),inside=!!S.inT;
+ return '<svg viewBox="0 0 360 260" class="zg-svg" role="img" aria-label="'+L('社交电量 '+b+'%','Social battery '+b+'%')+'"><path d="M20 230 L180 30 L340 230 Z" fill="#40916C" stroke="#1B4332" stroke-width="5" stroke-linejoin="round"/><path d="M180 30 L180 230" stroke="#1B4332" stroke-width="3"/><path class="zg-door'+(inside?' shut':'')+'" d="M180 230 L120 230 L180 110 Z" fill="'+(inside?'#2D6A4F':'#081C15')+'"/><path d="M180 230 L240 230 L180 110 Z" fill="'+(inside?'#2D6A4F':'#081C15')+'"/><g transform="translate(150 150)"><rect x="0" y="0" width="60" height="30" rx="5" fill="#fff" stroke="#1B4332" stroke-width="3"/><rect x="60" y="9" width="6" height="12" fill="#1B4332"/><rect class="zg-lvl" x="4" y="4" width="'+(52*b/100)+'" height="22" rx="3" fill="'+c+'"/></g>'+(inside?'<g class="zg-z"><text x="250" y="90" class="zg-zz">z</text><text x="270" y="66" class="zg-zz">z</text></g>':'')+'<line x1="0" y1="232" x2="360" y2="232" stroke="#6C584C" stroke-width="5"/></svg>'; }
+function paint(){ var dr=S.draft||{},b=S.bat,soc=S.ev.filter(function(e){ return e.k==='soc'; }),rest=S.ev.filter(function(e){ return e.k==='rest'; });
+ $('#app').innerHTML=PX.ribbon(L('示例日程为虚构；不会通知或分享给任何人','The sample day is fictional; nothing is sent or shared with anyone'))+'<div class="zg-wrap"><header class="zg-h"><h1>SoloTent</h1><p>'+L('开完会、见完人，整个人像被抽空。记下每次社交花了多少电，钻进帐篷独处一会儿把电充回来，门口挂个牌子说几点出来','After meetings and meetups you feel drained. Log what each social thing cost, crawl into the tent for some alone time to recharge, and hang a sign saying when you will be back')+'</p></header>'
+ +'<div class="zg-kpi"><div style="--c:'+col(b)+'"><b>'+b+'%</b><span>'+L('社交电量','Social battery')+'</span></div><div><b>'+soc.reduce(function(a,e){ return a-e.d; },0)+'</b><span>'+L('今天社交耗电','Spent socialising')+'</span></div><div><b>'+rest.reduce(function(a,e){ return a+e.d; },0)+'</b><span>'+L('独处充回','Recharged alone')+'</span></div></div>'
+ +'<div class="zg-main"><section class="zg-scene">'+tent()+(S.inT?'<div class="zg-sign" role="status"><b>'+L('独处中，请勿打扰','Recharging, please do not disturb')+'</b><span>'+T(ACT[S.inT.a].n)+' · '+L(S.inT.m+' 分钟后出来',S.inT.m+' min, back soon')+'</span><button class="zg-b" data-act="out">'+L('出帐篷，充 +'+gain(S.inT.a,S.inT.m),'Come out, +'+gain(S.inT.a,S.inT.m))+'</button><button class="zg-lk" data-act="cancel">'+L('提前出来，不算','Leave early, no charge')+'</button></div>':(b<25?'<p class="zg-warn">'+L('电量低于 25%，今晚的局可以推掉。','Under 25% — it is fine to skip tonight\'s plans.')+'</p>':''))+'</section>'
+ +'<div class="zg-side"><section class="zg-card"><h2>'+L('刚社交完','Just socialised')+'</h2><form id="sf" class="zg-form" novalidate><label>'+L('做了什么','What was it')+'<input id="s-t" maxlength="20" value="'+esc(dr.t||'')+'"></label><div class="zg-3"><label>'+L('几个人','People')+'<input id="s-p" inputmode="numeric" maxlength="3" value="'+esc(dr.p||'')+'"></label><label>'+L('多少分钟','Minutes')+'<input id="s-m" inputmode="numeric" maxlength="3" value="'+esc(dr.m||'')+'"></label><label>'+L('多熟','How close')+'<select id="s-c">'+Object.keys(CLOSE).map(function(k){ return '<option value="'+k+'"'+((dr.c||'m')===k?' selected':'')+'>'+T(CLOSE[k].n)+'</option>'; }).join('')+'</select></label></div><button class="zg-b o"'+(S.inT?' disabled':'')+'>'+L('扣电','Drain')+'</button></form>'+(S.err?'<p class="zg-err" role="alert">'+T(S.err)+'</p>':'')+'</section>'
+ +'<section class="zg-card"><h2>'+L('钻进帐篷','Into the tent')+'</h2><div class="zg-acts">'+Object.keys(ACT).map(function(k){ return '<button class="zg-chip'+((dr.a||'read')===k?' on':'')+'" data-a="'+k+'" aria-pressed="'+((dr.a||'read')===k)+'">'+T(ACT[k].n)+'</button>'; }).join('')+'</div><div class="zg-row"><label class="zg-in">'+L('独处','Alone for')+'<select id="t-m">'+[15,30,45,60,90].map(function(m){ return '<option value="'+m+'"'+(+(dr.tm||30)===m?' selected':'')+'>'+L(m+' 分钟',m+' min')+'</option>'; }).join('')+'</select></label><button class="zg-b" data-act="in"'+(S.inT?' disabled':'')+'>'+L('拉上拉链','Zip it up')+'</button></div></section></div></div>'
+ +'<section class="zg-card"><h2>'+L('今天的电量流水','Today\'s battery log')+'</h2>'+(S.ev.length?'<ul class="zg-list">'+S.ev.slice().reverse().map(function(e){ return '<li class="'+e.k+'"><b>'+(e.d>0?'+':'')+e.d+'</b><span>'+(e.k==='soc'?esc(tx(e.t))+' · '+L(e.p+' 人 · '+e.m+' 分钟 · ',e.p+' people · '+e.m+' min · ')+T(CLOSE[e.c].n):L('帐篷里','In the tent')+' · '+T(ACT[e.a].n)+' · '+L(e.m+' 分钟',e.m+' min'))+'</span></li>'; }).join('')+'</ul>':'<p class="zg-empty">'+L('今天还没有记录，电量满格。','Nothing logged today — fully charged.')+'</p>')+'</section>'
+ +'<div class="zg-foot"><button class="zg-b o" data-act="csv">'+L('导出流水 CSV','Export log CSV')+'</button><button class="zg-lk" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div>'; }
+document.addEventListener('submit',function(e){ if(e.target.id!=='sf') return; e.preventDefault(); var t=$('#s-t').value.trim(),p=$('#s-p').value.trim(),m=$('#s-m').value.trim(),c=$('#s-c').value; S.draft={t:t,p:p,m:m,c:c};
+ if(S.inT) S.err=LL('你还在帐篷里','You are still in the tent');
+ else if(t.length<2) S.err=LL('写一下做了什么','Say what it was');
+ else if(!/^\d+$/.test(p)||+p<1||+p>500) S.err=LL('人数填 1 到 500','People must be 1 to 500');
+ else if(!/^\d+$/.test(m)||+m<5||+m>600) S.err=LL('时长填 5 到 600 分钟','Minutes must be 5 to 600');
+ else { var d=-Math.min(S.bat,cost(+p,+m,c)); S.ev.push({k:'soc',t:t,p:+p,m:+m,c:c,d:d}); S.bat+=d; S.err=null; S.draft=null; if(S.bat<25) PX.toast(L('电量见底了，该进帐篷了','Running low — time for the tent')); }
+ save(); paint(); });
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=ev.target.closest('[data-a],[data-act]'); if(!b) return; var d=b.dataset;
+ if(d.a){ var tm=$('#t-m')?$('#t-m').value:30; S.draft=Object.assign({},S.draft||{},{a:d.a,tm:tm}); paint(); return; }
+ if(d.act==='in'){ if(S.inT) return; var a=(S.draft&&S.draft.a)||'read'; S.inT={a:a,m:+$('#t-m').value}; S.draft=null; S.err=null; save(); paint(); return; }
+ if(d.act==='out'){ var g=Math.min(100-S.bat,gain(S.inT.a,S.inT.m)); S.ev.push({k:'rest',a:S.inT.a,m:S.inT.m,d:g}); S.bat+=g; S.inT=null; save(); paint(); PX.toast(L('充回 '+g+'%','Recharged '+g+'%')); return; }
+ if(d.act==='cancel'){ S.inT=null; save(); paint(); return; }
+ if(d.act==='csv'){ var rows=[[L('类型','Type'),L('内容','What'),L('人数','People'),L('分钟','Minutes'),L('电量变化','Battery change')]]; S.ev.forEach(function(e){ rows.push(e.k==='soc'?[L('社交','Social'),tx(e.t),e.p,e.m,e.d]:[L('独处','Alone'),T(ACT[e.a].n),'',e.m,'+'+e.d]); }); PX.csv('solotent-log.csv',rows); return; }
+ if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('电量和流水回到示例。','Battery and log return to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); } });
+HD.onLang(function(){ S=st.s; S.err=null; paint(); }); paint();
+})();

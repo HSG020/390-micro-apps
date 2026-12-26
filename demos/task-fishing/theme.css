@@ -1,0 +1,21 @@
+/* TinyCatch — lakeside: reed green, deep water blue, bobber red */
+html body.px.dy{--ui-ink:#0B2545;--ui-bg:#EEF5E9;margin:0;min-height:100vh;background:#EEF5E9;color:#0B2545;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.dy-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.dy-h h1{margin:0;font:700 46px/1 'HD Fredoka',sans-serif;color:#1B4965}.dy-h p{margin:6px 0 0;font-size:15px;color:#41566B;max-width:760px}
+.dy-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dy-kpi div{background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;min-width:0;border-bottom:5px solid #5FA8D3}.dy-kpi b{font:700 24px 'HD Fredoka',sans-serif}.dy-kpi span{font-size:14px;color:#41566B}
+.dy-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}.dy-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.dy-stage{display:flex;flex-direction:column;gap:12px;min-width:0}.dy-svg{width:100%;height:auto;display:block}
+.dy-sw{animation:dys 3s ease-in-out infinite alternate}@keyframes dys{to{transform:translateX(-14px)}}.dy-fish.hk .dy-sw{animation:none;transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.dy-sw{animation:none}}
+.dy-hook{background:#fff;border:3px solid #E71D36;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.dy-hook small{font-size:14px;font-weight:700;color:#E71D36}.dy-hook b{font-size:20px}
+.dy-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dy-card{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.dy-card h2{margin:0;font:700 19px 'HD Fredoka',sans-serif;color:#0B2545}
+.dy-form{display:flex;flex-direction:column;gap:8px}.dy-form>label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}.dy-form input:not([type=radio]){font:inherit;font-size:15px;padding:8px 10px;border:2px solid #C7D8C0;border-radius:10px;min-width:0}
+.dy-sz{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.dy-sz legend{font-size:14px;font-weight:600;margin-bottom:4px}.dy-sz label{position:relative}.dy-sz input{position:absolute;opacity:0}.dy-sz span{display:inline-block;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;border:2px solid #5FA8D3;cursor:pointer}.dy-sz input:checked+span{background:#5FA8D3;color:#fff}.dy-sz input:focus-visible+span{outline:3px solid #E71D36}
+.dy-b{font:700 16px 'HD Fredoka',sans-serif;cursor:pointer;border:0;border-radius:99px;padding:10px 22px;background:#1B4965;color:#fff}.dy-b.g{background:#2EC4B6;color:#0B2545}.dy-b.s{font-size:15px;padding:8px 16px;align-self:flex-start}.dy-b.o{background:#fff;color:#0B2545;border:2px solid #0B2545}.dy-b:disabled{opacity:.45;cursor:not-allowed}
+.dy-lk{font:inherit;font-size:14px;background:none;border:0;color:#B5172E;text-decoration:underline;cursor:pointer;padding:4px}
+.dy-err{margin:0;color:#B00020;font-size:14px}.dy-note,.dy-empty{margin:0;font-size:14px;color:#41566B}
+.dy-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.dy-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:15px;border-bottom:1px solid #E3ECDD;padding:6px 0}.dy-list span{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.dy-list small{font-size:14px;color:#41566B}
+.dy-bars{display:flex;gap:12px;align-items:flex-end;padding-top:6px}.dy-bars span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px}.dy-bars i{width:26px;background:#5FA8D3;border-radius:6px 6px 0 0}.dy-bars small{font-size:14px;color:#41566B}
+.dy-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.dy-main{grid-template-columns:1fr}.dy-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}

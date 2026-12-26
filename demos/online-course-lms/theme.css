@@ -1,0 +1,26 @@
+/* RemoteClass — walnut TV cabinet, warm cream screen, chunky rubber remote */
+body.px.rc{margin:0;min-height:100vh;background:#EFE8DC;color:#2A2622;font-family:'HD Lora',var(--zh-serif,serif)}
+.rc-w{max-width:1220px;margin:0 auto;padding:16px 14px 40px}.rc-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.rc-w h1{margin:0;font:600 38px 'HD Lora',var(--zh-serif,serif);color:#8A4B23}.rc-w header span{font-size:16px;color:#5E554C}
+.rc-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"tv rm" "gd rm";gap:16px}.rc-g>*{min-width:0}
+.rc-tv{grid-area:tv;background:linear-gradient(#6B4027,#4E2E1C);border-radius:22px;padding:18px 18px 8px;box-shadow:0 10px 0 #3A2214}
+.rc-scr{background:#FBF5E8;border-radius:14px;border:6px solid #2A2622;min-height:340px;padding:18px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 40px #0002}
+.rc-bar{display:flex;gap:12px;align-items:center;font-size:18px}.rc-bar b{background:#2A2622;color:#FBF5E8;border-radius:6px;padding:2px 10px}.rc-bar em{margin-left:auto;font-style:normal;color:#8A4B23}
+.rc-k{margin:0;font-size:16px;color:#7A6F64}.rc-scr h2{margin:0;font:600 var(--fs) / 1.35 'HD Lora',var(--zh-serif,serif)}
+.rc-dots{display:flex;gap:8px}.rc-dots i{width:18px;height:18px;border-radius:50%;background:#E3D8C6}.rc-dots i.on{background:#8A4B23}
+.rc-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rc-opt{font:600 calc(var(--fs) * .8) 'HD Lora',var(--zh-serif,serif);padding:16px;border-radius:14px;border:3px solid #D8CBB6;background:#fff;cursor:pointer;color:#2A2622;min-height:72px}
+.rc-opt.ok{border-color:#3C7A4A;background:#E5F2E7}.rc-opt.no{border-color:#B5452F;background:#F8E3DD}
+.rc-hint,.rc-yes{margin:0;font-size:18px}.rc-hint{color:#9A3B26}.rc-yes{color:#2F6A3D;font-weight:600}
+.rc-note{margin:auto 0 0;background:#FFF1B8;border-radius:8px;padding:10px 12px;font-size:17px;transform:rotate(-.4deg)}
+.rc-legs{display:flex;justify-content:space-between;padding:0 40px}.rc-legs i{width:12px;height:16px;background:#3A2214;border-radius:0 0 4px 4px;margin-top:8px}
+.rc-remote{grid-area:rm;background:#2F2C2A;border-radius:40px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;align-self:start;box-shadow:0 8px 0 #1B1918}
+.rc-row{display:flex;gap:10px}.rc-row>*{flex:1}
+.rc-remote button{font:600 17px 'HD Lora',var(--zh-serif,serif);border:0;border-radius:14px;cursor:pointer;min-height:52px}
+.rc-k2{background:#4A4643;color:#F4EEE5}.rc-ok{background:#D9643A;color:#fff;font-size:19px!important;min-height:64px!important;flex:1.6!important}
+.rc-num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rc-num button{background:#F4EEE5;color:#2A2622;font-size:22px;min-height:56px}.rc-num button.dn{box-shadow:inset 0 -4px 0 #3C7A4A}.rc-num button.cur{background:#D9643A;color:#fff}
+.rc-guide{grid-area:gd;background:#fff;border-radius:16px;padding:14px 16px}.rc-guide h3{margin:0 0 8px;font-size:20px}.rc-guide h3 small{font-size:15px;color:#7A6F64;font-weight:400}
+.rc-guide ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.rc-guide li button{width:100%;display:flex;gap:10px;align-items:center;background:#F7F1E7;border:2px solid transparent;border-radius:10px;padding:10px;font:16px 'HD Lora',var(--zh-serif,serif);cursor:pointer;color:#2A2622;text-align:left}
+.rc-guide li button.cur{border-color:#D9643A}.rc-guide li b{background:#2A2622;color:#fff;border-radius:6px;padding:0 8px}.rc-guide em{font-style:normal;margin-left:auto}
+.rc-mute{color:#7A6F64;font-size:15px;margin:0 0 8px}
+@media (max-width:860px){.rc-g{grid-template-columns:1fr;grid-template-areas:"tv" "rm" "gd"}.rc-remote{border-radius:24px}.rc-scr{min-height:260px;padding:14px}.rc-opts{grid-template-columns:1fr}}

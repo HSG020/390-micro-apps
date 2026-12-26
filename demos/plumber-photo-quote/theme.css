@@ -1,0 +1,26 @@
+/* SnapQuote — camera viewfinder skeleton: a full-screen camera UI (corner brackets, grid thirds, exposure readout), tap the scene to drop issue pins, a mode dial (Pin / Measure / Review) like a phone camera, a film strip of shots at the bottom and a shutter button; the quote appears as a review sheet over the viewfinder. Matte black, safety-orange accents, Rajdhani */
+body.px.pq{margin:0;min-height:100vh;background:#0A0A0A;color:#F5F5F5;font-family:'HD Rajdhani','HD Inter',var(--zh-sans,sans-serif);font-size:16px}
+.pq h1,.pq h2,.pq h3{color:#fff}
+.pq-w{max-width:1200px;margin:0 auto;padding:10px 14px 110px;display:grid;grid-template-columns:1fr 330px;gap:14px}
+.pq-hud{display:flex;justify-content:space-between;font:600 15px 'HD Rajdhani';letter-spacing:.08em;color:#FDBA74;padding:4px 2px}
+.pq-vf{position:relative;border-radius:18px;overflow:hidden;background:#111;aspect-ratio:4/3;cursor:crosshair}
+.pq-vf svg.sc,.pq-vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pq-vf .gd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.18) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.18) 66.6%,transparent 66.8%),linear-gradient(transparent 33.2%,rgba(255,255,255,.18) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.18) 66.6%,transparent 66.8%)}
+.pq-br{position:absolute;width:34px;height:34px;border:3px solid #fff;pointer-events:none}.pq-br.a{top:14px;left:14px;border-right:0;border-bottom:0}.pq-br.b{top:14px;right:14px;border-left:0;border-bottom:0}.pq-br.c{bottom:14px;left:14px;border-right:0;border-top:0}.pq-br.d{bottom:14px;right:14px;border-left:0;border-top:0}
+.pq-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#F97316;color:#0A0A0A;font:800 17px 'HD Rajdhani';display:grid;place-items:center;border:3px solid #fff;box-shadow:0 0 0 6px rgba(249,115,22,.35);cursor:pointer}
+.pq-menu{position:absolute;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(2,auto);gap:6px;background:rgba(10,10,10,.85);padding:10px;border-radius:14px;border:1px solid #F97316;z-index:3}
+.pq-menu button{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;background:#1F1F1F;font-size:15px;font-weight:600}@media (hover:hover) and (pointer:fine){.pq-menu button:hover{background:#F97316;color:#0A0A0A}}
+.pq-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.pq-strip{display:flex;gap:8px;overflow-x:auto}.pq-th{all:unset;cursor:pointer;width:74px;height:56px;border-radius:8px;overflow:hidden;border:2px solid #333;flex:none;position:relative;background:#222}.pq-th.on{border-color:#F97316}.pq-th svg,.pq-th img{width:100%;height:100%;object-fit:cover}.pq-th b{position:absolute;right:3px;bottom:1px;font-size:14px;background:#F97316;color:#000;border-radius:6px;padding:0 4px}
+.pq-sh{all:unset;cursor:pointer;width:70px;height:70px;border-radius:50%;border:5px solid #fff;background:#F97316;flex:none;box-shadow:inset 0 0 0 4px #0A0A0A}
+.pq-dial{display:flex;gap:4px;background:#1A1A1A;border-radius:20px;padding:4px}.pq-dial button{all:unset;cursor:pointer;padding:5px 12px;border-radius:16px;font-weight:700;font-size:15px;letter-spacing:.06em}.pq-dial button.on{background:#FDBA74;color:#0A0A0A}
+.pq-sd{background:#151515;border-radius:18px;padding:14px;min-width:0}.pq-sd h2{font:700 20px 'HD Rajdhani';margin:0 0 8px;letter-spacing:.04em}
+.pq-ln{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #262626;font-size:15px}.pq-ln .n{width:24px;height:24px;border-radius:50%;background:#F97316;color:#000;display:grid;place-items:center;font-weight:800;flex:none}.pq-ln .p{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pq-tier{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pq-tier button{all:unset;cursor:pointer;text-align:center;padding:8px 4px;border-radius:10px;border:1px solid #333;font-size:14px}.pq-tier button.on{border-color:#F97316;background:#2A1608}.pq-tier b{display:block;font-size:18px}
+.pq-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:10px;background:#F97316;color:#0A0A0A;font-weight:800;font-size:15px}.pq-b.g{background:#262626;color:#F5F5F5}
+.pq-sd input{width:100%;box-sizing:border-box;font:16px 'HD Rajdhani';padding:7px;border-radius:8px;border:1px solid #444;background:#0A0A0A;color:#fff}
+small{font-size:14px}
+@media(max-width:900px){.pq-w{grid-template-columns:1fr}.pq-ctl{flex-wrap:wrap}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+/* Keyboard business controls */
+.pq-pin{padding:0}.pq-pin:disabled{cursor:default}.pq-placement{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}.pq-placement label{display:flex;flex-direction:column;font-size:14px}.pq-placement input{width:160px}.pq-pin:focus-visible,.pq-placement :focus-visible{outline:3px solid #F97316;outline-offset:4px}

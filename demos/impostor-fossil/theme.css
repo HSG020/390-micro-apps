@@ -1,0 +1,28 @@
+/* FossilDig — sandstone strata, bone-white fossils, excavation tape */
+html body.px.zs{--ui-ink:#3A2A1E;--ui-bg:#F3EADC;margin:0;min-height:100vh;background:#F3EADC;color:#3A2A1E;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.zs-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.zs-h{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.zs-h>div:first-child{flex:1 1 280px}.zs-h h1{margin:0;font:800 44px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#A0522D}.zs-h p{margin:6px 0 0;font-size:15px;color:#6E5A48}
+.zs-kpi{display:flex;gap:8px;flex-wrap:wrap}.zs-kpi div{background:#fff;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;min-width:90px}.zs-kpi b{font:800 22px 'HD Space Grotesk',sans-serif;color:#A0522D}.zs-kpi span{font-size:14px;color:#6E5A48}
+.zs-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}.zs-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.zs-site{border-radius:14px;overflow:hidden;background:#7FA36B;min-width:0;box-shadow:0 6px 0 #5B4433}
+.zs-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:10px;background:repeating-linear-gradient(45deg,#F2C230 0 14px,#2A2A2A 14px 28px)}.zs-tabs button{all:unset;cursor:pointer;background:#fff;border-radius:6px;padding:5px 10px;font-size:14px;font-weight:700}.zs-tabs button[aria-pressed=true]{background:#3A2A1E;color:#fff}
+.zs-ground{height:16px;background:#6E8F58}
+.zs-layer{display:flex;gap:10px;padding:12px;align-items:flex-start;border-top:2px dashed #00000022}.zs-layer.l0{background:#D9B98E}.zs-layer.l1{background:#C9A274}.zs-layer.l2{background:#B88B5E}.zs-layer.l3{background:#A0754C}
+.zs-year{font:800 18px 'HD Space Grotesk',sans-serif;color:#3A2A1E;background:#ffffffaa;border-radius:6px;padding:2px 8px;flex:0 0 auto}
+.zs-fl{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}.zs-fl em{font-size:14px;color:#3A2A1E;font-style:normal;opacity:.8}
+.zs-fos{background:#EFE6D4;color:#3A2A1E;border-radius:12px 18px 12px 20px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;max-width:220px;min-width:0;box-shadow:inset 0 0 0 2px #00000018;transition:all .4s}.zs-fos svg{width:36px;color:var(--c)}.zs-fos b{font-size:14px;overflow-wrap:anywhere}.zs-fos small{font-size:14px;color:#6E5A48}
+.zs-fos.on{background:#FFFBF2;box-shadow:0 0 0 3px var(--c),0 4px 12px #0003;transform:translateY(-3px)}
+.zs-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.zs-card h2{margin:0;font-size:17px;color:#A0522D}
+.zs-card textarea,.zs-card input:not([type=range]),.zs-card select{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #D6C7B0;border-radius:8px;box-sizing:border-box;max-width:100%;min-width:0}.zs-card textarea{width:100%;resize:vertical}
+.zs-lb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:700}.zs-lb input[type=range]{flex:1;min-width:120px;accent-color:#A0522D}
+.zs-qa{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.zs-q{margin:0;font-size:15px;font-style:italic;background:#F7F0E4;border-radius:8px;padding:8px}
+.zs-found{margin:0;padding-left:18px;font-size:14px}
+.zs-y{width:80px}.zs-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.zs-b{all:unset;cursor:pointer;box-sizing:border-box;background:#A0522D;color:#fff;font-size:14px;font-weight:700;padding:9px 14px;border-radius:9px;text-align:center}.zs-b.o{background:#fff;color:#A0522D;box-shadow:inset 0 0 0 2px #A0522D}
+.zs-lk{all:unset;cursor:pointer;font-size:14px;color:#A0522D;text-decoration:underline}
+.zs-err{margin:0;font-size:14px;color:#B4241F;font-weight:700}.zs-empty{margin:0;font-size:14px;background:#F7F0E4;border-radius:8px;padding:12px;text-align:center}
+.zs-site>.zs-empty{margin:12px}
+.zs-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.zs-log li{border-left:4px solid #D9B98E;padding-left:10px;display:flex;flex-direction:column;gap:2px}.zs-log p{margin:0;font-size:14px;overflow-wrap:anywhere}.zs-re{color:#5E7F4F}.zs-log span{font-size:14px;color:#6E5A48}.zs-log .zs-lk{align-self:flex-start}
+.zs-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.zs-main{grid-template-columns:1fr}.zs-h h1{font-size:36px}.zs-layer{flex-direction:column}.zs-fos{max-width:100%}}

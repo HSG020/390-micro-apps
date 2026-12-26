@@ -1,0 +1,25 @@
+/* ShelfWatch — planogram skeleton: a front elevation of a 4-tier store shelf unit with wooden edges and shelf-edge price strips; each product is drawn as a run of facings (little packs) whose count = stock on hand, a red shelf tag when below minimum; side drawer = the selected SKU; bottom strip = reorder message preview grouped by supplier. Pine + white, Bricolage Grotesque + Inter */
+body.px.shs{margin:0;min-height:100vh;background:#EEF1EC;color:#1C2321;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.sh-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:1fr 300px;gap:16px}
+.sh-h{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sh-h h1{margin:0;font:800 26px 'HD Bricolage Grotesque';color:#1C2321}
+.sh-k{font-size:14px;padding:4px 10px;border-radius:12px;background:#fff;border:1px solid #CBD3CC}.sh-k.r{background:#FDE2DF;border-color:#E2675A;color:#8E2A1F}
+.sh-u{background:#D9CBB0;border:10px solid #8A6A43;border-radius:4px;padding:0 10px;overflow-x:auto}
+.sh-t{position:relative;display:flex;align-items:flex-end;gap:14px;min-height:116px;padding:24px 0 0;border-bottom:12px solid #A88457;min-width:640px}
+.sh-p{display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:0 4px;border-radius:4px}.sh-p.on{background:rgba(255,255,255,.5);outline:2px solid #1C2321}
+.sh-fc{display:flex;align-items:flex-end;gap:2px;height:66px}.sh-fc i{display:block;border-radius:3px 3px 1px 1px;box-shadow:inset -3px 0 0 rgba(0,0,0,.15)}
+.sh-fc .gap{width:14px;height:58px;border:1.5px dashed #8E2A1F;border-radius:3px;background:rgba(255,255,255,.35)}
+.sh-tg{margin-top:4px;background:#fff;border:1px solid #9BA59E;font-size:14px;padding:1px 6px;white-space:nowrap;border-radius:2px}.sh-tg.r{background:#E2675A;color:#fff;border-color:#B5473B}
+.sh-sd{background:#fff;border:1px solid #CBD3CC;border-radius:10px;padding:14px}.sh-sd h2{font:800 20px 'HD Bricolage Grotesque';margin:0 0 4px;color:#1C2321}
+.sh-ct{display:flex;align-items:center;gap:10px;margin:12px 0}.sh-ct button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#1C2321;color:#fff;text-align:center;font-size:24px;line-height:44px}.sh-ct b{font:800 36px 'HD Bricolage Grotesque';min-width:60px;text-align:center}
+.sh-sd label{display:block;font-size:14px;margin:6px 0;color:#4B5651}.sh-sd input,.sh-sd select{font-size:15px;padding:6px;border:1px solid #9BA59E;border-radius:6px;width:90px;background:#fff;color:#1C2321}
+.sh-b{all:unset;cursor:pointer;padding:8px 14px;border-radius:8px;background:#1C6B4A;color:#fff;font-weight:700;font-size:14px}.sh-b.o{background:#fff;color:#1C2321;border:1px solid #1C2321}
+.sh-ms{grid-column:1/-1;background:#fff;border:1px solid #CBD3CC;border-radius:10px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sh-bub{background:#DCF8C6;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:15px;white-space:pre-wrap;line-height:1.5;color:#1C2321}
+.sh-ms h3{margin:0 0 6px;font:700 16px 'HD Bricolage Grotesque';color:#1C2321}
+.sh-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+small{font-size:14px}
+@media(max-width:860px){.sh-w{grid-template-columns:1fr}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard business controls */
+[data-p]:focus-visible{outline:3px solid #166534;outline-offset:3px}

@@ -1,0 +1,35 @@
+/* PairPin — a card-shop corkboard: lined sign-up sheet, pinned index cards per table, sticky-note standings, string bracket */
+html body.px.pp{--ui-ink:#2A2118;--ui-bg:#B98B5E;margin:0;min-height:100vh;color:#2A2118;font-family:'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);background:#B98B5E radial-gradient(circle at 20% 30%,rgba(0,0,0,.07) 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/30px 30px}
+.pp-wrap{max-width:1240px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.pp-h h1{margin:0;font:800 44px/1 'HD Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 2px 0 #6E4A2A;letter-spacing:-1px}.pp-h p{margin:6px 0 0;font-size:15px;color:#FFF3E2;font-weight:600}
+.pp-board{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start;border:14px solid #6E4A2A;border-radius:6px;padding:18px;box-shadow:inset 0 0 30px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.3)}
+.pp-left,.pp-right{min-width:0}.pp-right{display:flex;flex-direction:column;gap:22px}
+.pp-pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF8A80,#C62828);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.pp-sheet{position:relative;background:#fff;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#D6E4F2 31px 32px);padding:18px 14px 14px;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(-.6deg)}
+.pp-sheet h3{margin:0 0 8px;font-size:18px}.pp-sheet h3 small{font-size:14px;color:#6B5A48;font-weight:600}
+.pp-q{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:7px 10px;border:1px solid #CDBBA6;border-radius:8px;margin-bottom:6px}
+.pp-names{margin:0;padding:0 0 0 22px;font-size:15px}.pp-names li{padding:3px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline}.pp-names label{grid-column:1/-1}.pp-names small{padding-left:24px}.pp-names input{width:17px;height:17px;vertical-align:-3px;accent-color:#C62828}.pp-names small{font-size:14px;color:#6B5A48}.pp-names li.drop b{text-decoration:line-through;color:#999}
+.pp-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:10px}.pp-form input{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #CDBBA6;border-radius:8px;min-width:0}.pp-form .pp-b{grid-column:1/-1;justify-self:start}
+.pp-hint{position:relative;background:#FFF8D6;padding:22px;box-shadow:0 6px 14px rgba(0,0,0,.25);max-width:420px}.pp-hint p{font-size:15px}
+.pp-rh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pp-rh h2,.pp-h2{margin:0;font-size:24px;color:#fff;text-shadow:0 1px 0 #6E4A2A}.pp-h2{margin-bottom:12px}.pp-rh small{font-size:15px;color:#FFF3E2}
+.pp-timer{display:flex;align-items:center;gap:8px;background:#F4F1EA;border-radius:40px;padding:6px 8px 6px 16px;box-shadow:0 4px 8px rgba(0,0,0,.25)}.pp-timer span{font:800 24px ui-monospace,monospace;color:#2A2118}.pp-timer span.over{color:#C62828}
+.pp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.pp-card{position:relative;background:#FFFDF6;background-image:linear-gradient(180deg,transparent 30px,#F2A3A3 30px 32px,transparent 32px);padding:10px 12px 12px;box-shadow:0 6px 12px rgba(0,0,0,.25);transform:rotate(var(--r))}
+.pp-card small{font-size:14px;font-weight:700;color:#6B5A48}.pp-vs{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:15px}.pp-vs b{min-width:0;overflow-wrap:anywhere}.pp-vs i{font-style:normal;font-size:14px;color:#6B5A48;white-space:nowrap}
+.pp-res{display:flex;gap:3px;margin-top:10px;flex-wrap:wrap}.pp-res button{all:unset;cursor:pointer;font:700 14px ui-monospace,monospace;padding:4px 6px;border-radius:5px;background:#EFE8DA}.pp-res button.on{background:#2A2118;color:#FFD54F}.pp-res button[disabled]{cursor:default}.pp-res button:focus-visible{outline:2px solid #C62828}
+.pp-mut{font-size:14px;color:#6B5A48;margin:8px 0 0}
+.pp-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.pp-note{background:#FFE873;padding:10px 12px;box-shadow:0 5px 10px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:2px}.pp-note:nth-child(-n+3){background:#FFB3C7}.pp-note b{font-size:15px;overflow-wrap:anywhere}.pp-note span{font-size:15px}.pp-note small{font-size:14px;color:#5A4A30}.pp-note.drop{opacity:.55}
+.pp-br{display:flex;gap:26px;overflow-x:auto;padding:8px 2px}.pp-col{display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-width:150px}
+.pp-m{display:flex;flex-direction:column;gap:2px;background:#fff;padding:6px;box-shadow:0 4px 8px rgba(0,0,0,.2);border-right:3px solid #C62828}
+.pp-mp{all:unset;cursor:pointer;font-size:15px;padding:4px 6px;border-radius:4px}.pp-mp.w{background:#2A2118;color:#FFD54F;font-weight:700}.pp-mp.l{color:#999;text-decoration:line-through}.pp-mp[disabled]{cursor:default}.pp-mp:focus-visible{outline:2px solid #C62828}
+.pp-champ{background:#FFD54F;padding:14px;font-size:18px;font-weight:800;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.pp-acts{display:flex;gap:10px;margin-top:16px}
+.pp-b{all:unset;cursor:pointer;background:#C62828;color:#fff;padding:9px 16px;border-radius:10px;font-size:15px;font-weight:700;box-shadow:0 3px 0 #8E1C1C}.pp-b.sm{font-size:14px;padding:6px 12px}.pp-b.o{background:#fff;color:#C62828;box-shadow:none;border:2px solid #C62828}.pp-b:focus-visible,.pp-lk:focus-visible{outline:2px solid #2A2118}
+.pp-lk{all:unset;cursor:pointer;font-size:14px;color:#6B5A48;text-decoration:underline}.pp-lk.light{color:#FFF3E2}
+.pp-err{font-size:14px;color:#fff;background:#B3261E;padding:6px 10px;border-radius:6px;margin:10px 0 0;display:inline-block}.pp-sheet .pp-err{display:block}
+.pp-empty{font-size:15px;color:#6B5A48}
+.pp-foot{display:flex}
+@media (max-width:860px){.pp-board{grid-template-columns:1fr;border-width:8px;padding:12px}.pp-left{order:2}}
+@media (max-width:520px){.pp-h h1{font-size:36px}.pp-cards{grid-template-columns:1fr}.pp-notes{grid-template-columns:1fr 1fr}}

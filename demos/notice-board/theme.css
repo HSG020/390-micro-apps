@@ -1,0 +1,23 @@
+/* PinBoard — cork board, pastel paper, red push-pins */
+html body.px.gg{--ui-ink:#2E2A24;--ui-bg:#EDE6DA;margin:0;min-height:100vh;background:#EDE6DA;color:#2E2A24;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.gg-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.gg-h h1{margin:0;font:800 44px/1 'HD Space Grotesk',sans-serif;color:#9C4A1A}.gg-h p{margin:6px 0 0;font-size:15px;color:#5F574B;max-width:760px}
+.gg-bar{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px}.gg-bar b{font:800 18px 'HD Space Grotesk',sans-serif}.gg-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:2px solid #D3C6B1}
+.gg-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.gg-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.gg-cork{background:#B98B5E radial-gradient(circle at 20% 30%,rgba(0,0,0,.08) 0 2px,transparent 3px) 0 0/14px 14px;border:14px solid #7A5230;border-radius:8px;padding:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px;min-height:360px;align-content:start;min-width:0}
+.gg-note{font:inherit;cursor:pointer;position:relative;background:var(--bg);color:#2E2A24;border:0;padding:22px 14px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;transform:rotate(var(--r));box-shadow:2px 6px 10px rgba(0,0,0,.3);min-height:150px;min-width:0}
+.gg-note:hover{transform:rotate(0) scale(1.03)}.gg-note b{font-size:16px;overflow-wrap:anywhere}.gg-note small{font-size:14px;color:#5F574B}.gg-note em{position:absolute;top:6px;right:8px;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:#D62828;padding:0 6px;border-radius:99px}
+.gg-note.late{outline:3px solid #D62828}
+.gg-pin{position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF7B7B,#B5171E);box-shadow:0 3px 3px rgba(0,0,0,.4)}
+.gg-dots{display:flex;gap:4px;margin-top:auto;flex-wrap:wrap}.gg-dots i,.gg-leg i{width:12px;height:12px;border-radius:50%;border:2px solid #2E2A24;background:transparent;display:inline-block}.gg-dots i.rd,.gg-leg i.rd{background:#8ECAE6}.gg-dots i.dn,.gg-leg i.dn{background:#2A9D8F}
+.gg-leg{margin:0;font-size:14px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}.gg-leg i{margin-right:-8px}
+.gg-card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.gg-card h2{margin:0;font:700 18px 'HD Space Grotesk',sans-serif;color:#2E2A24;overflow-wrap:anywhere}.gg-card h3{margin:4px 0 0;font-size:15px;color:#2E2A24}.gg-card p{margin:0;font-size:15px}
+.gg-open{border-top:8px solid #9C4A1A}.gg-meta{font-size:14px!important;color:#5F574B}.gg-ok{color:#1F7A6E;font-weight:700}
+.gg-pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.gg-pl li{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px dashed #E2D8C8;padding:4px 0}.gg-pl small{font-size:14px;color:#9C4A1A}
+.gg-form{display:flex;flex-direction:column;gap:8px}.gg-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}.gg-form input:not([type=checkbox]),.gg-form textarea{font:inherit;font-size:15px;padding:8px 10px;border:2px solid #D3C6B1;border-radius:8px;min-width:0;resize:vertical}.gg-ck{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}
+.gg-b{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:#9C4A1A;color:#fff;align-self:flex-start}.gg-b.o{background:#fff;color:#2E2A24;border:2px solid #2E2A24}
+.gg-lk{font:inherit;font-size:14px;background:none;border:0;color:#9C2A1A;text-decoration:underline;cursor:pointer;padding:4px}
+.gg-row{display:flex;gap:10px;flex-wrap:wrap}.gg-err{color:#B00020;font-size:14px!important}.gg-empty{color:#fff;font-size:15px;margin:0}
+.gg-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.gg-main{grid-template-columns:1fr}.gg-cork{border-width:8px;padding:16px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+.gg-note.new b{padding-right:40px}

@@ -1,0 +1,29 @@
+/* YarnUnwind — knitting basket on oatmeal linen, tangled SVG yarn ball, loose thread ends, wooden spool rack */
+html body.px.yn{--ui-ink:#3A2E28;--ui-bg:#F3ECE2;margin:0;min-height:100vh;background:#F3ECE2;color:#3A2E28;font-family:'HD Nunito','HD Inter',var(--zh-sans,sans-serif)}
+.yn-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.yn-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.yn-h>div{flex:1 1 260px}.yn-h h1{margin:0;font:800 44px/1 'HD Fraunces','HD Nunito',var(--zh-serif,serif);color:#B0573B}.yn-h p{margin:6px 0 0;font-size:15px;color:#6E6058}
+.yn-tabs{display:flex;gap:4px;background:#fff;border-radius:22px;padding:4px}.yn-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:18px;font-size:15px;font-weight:700;color:#6E6058}.yn-tabs button[aria-pressed=true]{background:#B0573B;color:#fff}
+.yn-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.yn-main>*{min-width:0}
+.yn-basket{background:repeating-linear-gradient(90deg,#C9A27A 0 10px,#B98F66 10px 20px);border-radius:24px 24px 40px 40px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:inset 0 0 0 8px #A87C55}
+.yn-ball{width:100%;max-width:340px;background:#F7F1E8;border-radius:50%;box-shadow:inset 0 -12px 30px #0002}.yn-ball .core{fill:#EADFCF}.yn-ball ellipse{fill:none;stroke-width:3.5;opacity:.85}
+.yn-cap{margin:0;font-size:15px;font-weight:700;background:#FFF9F0;padding:4px 14px;border-radius:14px}
+.yn-ends{display:flex;flex-direction:column;gap:8px;width:100%}
+.yn-end{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;background:#FFF9F0;border-radius:12px;padding:8px 12px;border-left:6px solid var(--c)}
+.yn-pull{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:15px;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.yn-pull i{width:22px;height:3px;background:var(--c);border-radius:2px;flex:none}
+.yn-side{display:flex;flex-direction:column;gap:14px}
+.yn-card{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid #E6D9C8}.yn-card h2{margin:0;font-size:18px;overflow-wrap:anywhere}
+.yn-unw{border-top:6px solid var(--c)}
+.yn-q{display:flex;flex-direction:column;gap:6px;font-size:15px}.yn-seg{display:flex;gap:6px;flex-wrap:wrap}.yn-seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:14px;border:1px solid #D8C6B2;font-size:14px}.yn-seg button[aria-pressed=true]{background:#B0573B;color:#fff;border-color:#B0573B}
+.yn-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#6E6058}.yn-f input,.yn-row input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #D8C6B2;border-radius:8px;background:#FFFCF7;color:#3A2E28;min-width:0}
+.yn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}.yn-row input{width:80px}
+.yn-list{list-style:none;margin:0;padding:0}.yn-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #E6D9C8;font-size:15px;flex-wrap:wrap}
+.yn-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.yn-kpi div{background:#F7F1E8;border-radius:12px;padding:12px;text-align:center}.yn-kpi b{display:block;font:800 30px 'HD Fraunces',serif;color:#B0573B}.yn-kpi small{font-size:14px;color:#6E6058}
+.yn-rack{list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;background:linear-gradient(#fff 0 calc(100% - 10px),#A87C55 0)}
+.yn-rack li{display:flex;gap:10px;align-items:center}.yn-rack li div{display:flex;flex-direction:column;min-width:0}.yn-rack b{font-size:15px;overflow-wrap:anywhere}.yn-rack small{font-size:14px;color:#6E6058}
+.yn-sp{width:34px;height:44px;flex:none;border-radius:4px;background:linear-gradient(#A87C55 0 6px,#81B29A 6px calc(100% - 6px),#A87C55 0);background-size:100% 100%}.yn-rack .snip .yn-sp{background:linear-gradient(#A87C55 0 6px,#EADFCF 6px calc(100% - 6px),#A87C55 0)}
+.yn-b{all:unset;cursor:pointer;background:#B0573B;color:#fff;padding:9px 16px;border-radius:20px;font-size:15px;font-weight:800;align-self:flex-start}.yn-b.o{background:#fff;color:#B0573B;border:2px solid #B0573B;padding:7px 14px}
+.yn-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#8A4A30}
+.yn-b:focus-visible,.yn-lk:focus-visible,.yn-pull:focus-visible,.yn-seg button:focus-visible,.yn-tabs button:focus-visible{outline:3px solid #3D85C6;outline-offset:2px}
+.yn-err{color:#B42318;font-size:14px;margin:0}.yn-mut{font-size:14px;color:#6E6058;margin:0}.yn-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.yn-main{grid-template-columns:1fr}}
+@media (max-width:520px){.yn-kpi{grid-template-columns:1fr}}

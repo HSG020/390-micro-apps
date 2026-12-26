@@ -1,0 +1,29 @@
+/* LanternLetter — deep indigo night, warm lanterns, writing paper */
+body.px.lnt{margin:0;min-height:100vh;background:#141A33;color:#EDE8F5;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ll-w{max-width:1200px;margin:0 auto;padding:16px 14px 40px}.ll-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.ll-w h1{margin:0;font:500 38px 'HD Cormorant Garamond',var(--zh-serif,serif);color:#FFD59A}.ll-w header span{font-size:15px;color:#B9B3CC}
+.ll-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.ll-g>*{min-width:0}
+.ll-sky{position:relative;height:600px;border-radius:16px;overflow:hidden;background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 40% 30%,#fff7,transparent),radial-gradient(1px 1px at 88% 40%,#fff8,transparent),radial-gradient(1px 1px at 25% 52%,#fff6,transparent),linear-gradient(#0B1026,#26305E 70%,#3A3B6B)}
+.ll-moon{position:absolute;right:9%;top:7%;width:56px;height:56px;border-radius:50%;background:#FFF4D2;box-shadow:0 0 40px #FFF4D288,inset -12px -6px 0 #E8DDB8}
+.ll-hills{position:absolute;left:-5%;right:-5%;bottom:-40px;height:140px;background:radial-gradient(ellipse at 30% 100%,#151935 60%,transparent 61%),radial-gradient(ellipse at 75% 100%,#1B2042 60%,transparent 61%)}
+.ll-star{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:#EDE8F5;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;font:15px 'HD Inter',var(--zh-sans,sans-serif);z-index:2}
+.ll-star i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:lltw 3s ease-in-out infinite}.ll-star span{text-shadow:0 1px 3px #000}
+@keyframes lltw{50%{opacity:.6;transform:scale(.8)}}
+.ll-lan{width:44px;height:58px;filter:drop-shadow(0 0 12px #FFB54788)}.ll-lan.up{animation:llup 2.6s ease-out both}
+@keyframes llup{from{transform:translateY(420px) scale(1.3);opacity:.2}60%{opacity:1}to{transform:translateY(0) scale(.6)}}
+@media (prefers-reduced-motion:reduce){.ll-star i,.ll-lan.up{animation:none}}
+.ll-emptysky{position:absolute;left:10%;right:10%;top:40%;text-align:center;font-size:16px;color:#C9C3DD;margin:0}
+.ll-read{position:absolute;left:6%;right:6%;bottom:6%;background:#FBF6EA;color:#3A2E24;border-radius:10px;padding:14px 16px;z-index:3;box-shadow:0 10px 30px #0008;max-height:60%;overflow:auto}
+.ll-read h3{margin:0 0 6px;font:500 22px 'HD Cormorant Garamond',var(--zh-serif,serif)}.ll-read h3 small{font:14px 'HD Inter',var(--zh-sans,sans-serif);color:#7A6A5A}.ll-read p{font:17px/1.75 'HD Lora',var(--zh-serif,serif);margin:0 0 10px;overflow-wrap:anywhere}
+.ll-paper{background:#FBF6EA;color:#3A2E24;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:9px}.ll-paper h2{margin:0;font:500 24px 'HD Cormorant Garamond',var(--zh-serif,serif)}
+.ll-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ll-row label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:#7A6A5A}
+.ll-paper input,.ll-paper select{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:7px 9px;border:1px solid #DCCFB8;border-radius:8px;background:#fff;color:#3A2E24;min-width:0}
+.ll-paper textarea{font:17px/1.8 'HD Lora',var(--zh-serif,serif);padding:8px 12px;border:1px solid #DCCFB8;border-radius:8px;resize:vertical;color:#3A2E24;background:repeating-linear-gradient(#fff 0 30px,#EFE3CF 30px 31px);background-attachment:local;line-height:31px}
+.ll-hint{margin:0;font-size:14px;color:#7A6A5A}.ll-count{margin:-4px 0 0;text-align:right;font-size:14px;color:#7A6A5A}
+.ll-starters{display:flex;flex-wrap:wrap;gap:5px}.ll-starters button{background:#F1E6D2;border:0;border-radius:99px;padding:6px 12px;font:15px 'HD Inter',var(--zh-sans,sans-serif);color:#3A2E24;cursor:pointer}
+.ll-cols{display:flex;gap:8px;flex-wrap:wrap}.ll-cols button{background:#141A33;border:2px solid transparent;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#EDE8F5;font:14px 'HD Inter',var(--zh-sans,sans-serif)}.ll-cols button[aria-pressed=true]{border-color:#C9822E}.ll-cols .ll-lan{width:30px;height:40px}
+.ll-err{margin:0;background:#F8E0D6;color:#8A3A1E;border-radius:8px;padding:7px 10px;font-size:14px}
+.ll-care{margin:0;font-size:14px;color:#7A6A5A;border-top:1px dashed #DCCFB8;padding-top:8px}
+.ll-btns{display:flex;gap:6px;flex-wrap:wrap}.ll-b{background:#C9822E;color:#fff;border:0;border-radius:9px;padding:9px 15px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.ll-b.o{background:#fff;color:#3A2E24;border:1px solid #DCCFB8}
+@media (max-width:860px){.ll-g{grid-template-columns:1fr}.ll-sky{height:420px}}
+@media (max-width:420px){.ll-row{grid-template-columns:1fr}}

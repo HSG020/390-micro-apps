@@ -1,0 +1,21 @@
+/* SuanPan — abacus skeleton: a wooden abacus frame with one rod per product (beads slide to show ordered quantity against stock), a red paper chain-list (接龙) pinned beside it, and a points ledger in a cloth-bound account book. Rosewood, bead ivory, paper red, ink */
+body.px.abr{margin:0;min-height:100vh;background:#F1E8D8;color:#2A1A10;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ab-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.ab-w h1{margin:0;font:800 24px 'HD Inter';color:#7A2418}
+.ab-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:12px}.ab-g>*{min-width:0}
+.ab-ch{background:#B8322A;color:#FFF3E0;border-radius:4px;padding:12px;font-size:14px;box-shadow:0 6px 14px rgba(80,20,10,.25)}
+.ab-ch textarea{width:100%;box-sizing:border-box;min-height:220px;font:14px/1.6 'HD JetBrains Mono';background:#FFF3E0;color:#2A1A10;border:none;border-radius:3px;padding:8px}
+.ab-ch .er{background:#FFF3E0;color:#9E1F14;border-radius:3px;padding:6px;margin-top:6px}
+.ab-fr{background:#5A2C18;border-radius:10px;padding:14px 18px;box-shadow:inset 0 0 0 8px #3E1C0E,0 10px 20px rgba(60,20,5,.3)}
+.ab-rod{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:8px 0;color:#FFF3E0;font-size:14px}
+.ab-bar{position:relative;height:26px}.ab-bar:before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:#C9A26A}
+.ab-bd{position:absolute;top:1px;width:22px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF8E6,#D8BE8A);transition:left .4s}
+.ab-bd.ov{background:radial-gradient(circle at 35% 35%,#FFB3A0,#C0392B)}
+.ab-sum{background:#FFF3E0;color:#2A1A10;border-radius:4px;padding:8px;margin-top:10px;font-size:14px}
+.ab-bk{background:#FFFDF7;border-radius:4px;padding:12px;margin-top:14px;font-size:14px;border-left:10px solid #3E5A7A;overflow-x:auto}
+.ab-bk table{width:100%;border-collapse:collapse;min-width:520px}.ab-bk td,.ab-bk th{padding:5px;border-bottom:1px solid #E5DCC8;text-align:left}
+.ab-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#7A2418;color:#FFF3E0;font:700 14px 'HD Inter';margin:8px 6px 0 0;display:inline-block}.ab-b.o{background:transparent;color:#7A2418;border:1px solid #7A2418}.ab-ch .ab-b{background:#FFF3E0;color:#7A2418}
+.ab-sm{all:unset;cursor:pointer;padding:3px 8px;border:1px solid #3E5A7A;border-radius:4px;color:#3E5A7A;font-size:14px}
+@media(max-width:860px){.ab-g{grid-template-columns:minmax(0,1fr)}.ab-rod{grid-template-columns:80px minmax(0,1fr) 70px}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

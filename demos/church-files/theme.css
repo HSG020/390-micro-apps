@@ -1,0 +1,31 @@
+/* Ledger Oak — filing-cabinet skeleton: a front view of a 4-drawer steel cabinet with label holders; a drawer slides open into a row of manila folders with staggered tabs; pulling a folder lays it open on the desk as a two-page file (left: member card, right: giving ledger). Steel grey + manila, Archivo + Courier Prime */
+body.px.chf{margin:0;min-height:100vh;background:#3B3F44;color:#22252A;font-family:'HD Archivo',var(--zh-sans,sans-serif)}
+.cf-w{max-width:1120px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:330px 1fr;gap:20px}
+.cf-h{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#E9E6DD}.cf-h h1{margin:0;font:800 24px 'HD Archivo';color:#E9E6DD;letter-spacing:.02em}.cf-h .s{font-size:14px;color:#B9BEC4}
+.cf-cab{background:linear-gradient(#9AA1A8,#80878F);border-radius:6px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.cf-dr{margin:8px 0;background:linear-gradient(#B7BDC3,#A1A8AF);border:1px solid #6F767E;border-radius:4px;padding:10px 10px 12px;cursor:pointer;transition:transform .25s}
+.cf-dr.on{transform:translateX(14px);background:linear-gradient(#C9CED3,#B0B6BC)}
+.cf-lb{margin:0 auto;width:150px;background:#F4F0E2;border:2px solid #555B62;text-align:center;font:700 15px 'HD Courier Prime';padding:3px 0}
+.cf-hd{margin:8px auto 0;width:80px;height:10px;border-radius:5px;background:#555B62}
+.cf-dr small{display:block;text-align:center;margin-top:6px;color:#2F3338}
+.cf-fd{background:#2C2F33;border-radius:6px;padding:16px 12px 12px;margin-top:6px;display:flex;flex-direction:column;gap:0}
+.cf-f{position:relative;background:#E8D7A6;border:1px solid #B79F5E;border-radius:3px 3px 0 0;padding:16px 10px 8px;margin-top:-8px;cursor:pointer;font-size:15px;transition:transform .15s}
+.cf-f:first-child{margin-top:0}.cf-f.on{transform:translateY(-6px)}@media (hover:hover) and (pointer:fine){.cf-f:hover{transform:translateY(-6px)}}.cf-f.on{background:#F1E3B8}
+.cf-f .tab{position:absolute;top:-12px;height:14px;padding:0 8px;background:#E8D7A6;border:1px solid #B79F5E;border-bottom:0;border-radius:4px 4px 0 0;font:700 14px/14px 'HD Courier Prime'}
+.cf-desk{background:#6B4E2E;border-radius:6px;padding:16px;min-height:420px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.cf-open{display:grid;grid-template-columns:1fr 1.5fr;background:#F1E3B8;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.4);min-height:380px}
+.cf-pg{padding:16px;position:relative}.cf-pg+.cf-pg{border-left:2px dashed #C2AA6B}
+.cf-card{background:#fff;border:1px solid #CBBF9D;padding:12px;font:15px/1.6 'HD Courier Prime';transform:rotate(-1deg)}
+.cf-pg h2{font:800 20px 'HD Archivo';margin:0 0 8px;color:#22252A}
+.cf-tb{width:100%;border-collapse:collapse;font:15px 'HD Courier Prime'}.cf-tb td,.cf-tb th{border-bottom:1px solid #D3C08B;padding:5px 4px;text-align:left}.cf-tb .n{text-align:right}
+.cf-st{display:inline-block;border:3px double #9B2C2C;color:#9B2C2C;font:800 15px 'HD Archivo';padding:2px 8px;transform:rotate(-6deg);letter-spacing:.08em}
+.cf-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:4px;background:#22252A;color:#F1E3B8;font-size:14px;font-weight:700}.cf-b.l{background:#F1E3B8;color:#22252A;border:1px solid #22252A}
+.cf-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cf-emp{color:#E9E6DD;text-align:center;padding:80px 20px;font-size:16px}
+.cf-desk input,.cf-desk select{font:15px 'HD Courier Prime';padding:5px;border:1px solid #9C8650;background:#fff;color:#22252A;border-radius:3px}
+.cf-desk h2{color:#22252A}
+small{font-size:14px}
+@media(max-width:800px){.cf-w{grid-template-columns:1fr}.cf-open{grid-template-columns:1fr}.cf-pg+.cf-pg{border-left:0;border-top:2px dashed #C2AA6B}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+/* Keyboard business controls */
+[data-dr]:focus-visible,[data-m]:focus-visible{outline:3px solid #B45309;outline-offset:3px}

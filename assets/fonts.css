@@ -1,0 +1,45 @@
+/* Self-hosted OFL fonts (latin subset). See fonts/LICENSES.txt. Browsers only download faces a page actually uses. */
+@font-face{font-family:'HD Anton';src:url(fonts/anton.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Orbitron';src:url(fonts/orbitron.woff) format('woff');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Rajdhani';src:url(fonts/rajdhani-500.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Rajdhani';src:url(fonts/rajdhani-700.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Special Elite';src:url(fonts/specialelite.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'HD JetBrains Mono';src:url(fonts/jbmono.woff) format('woff');font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Oswald';src:url(fonts/oswald.woff) format('woff');font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Archivo Black';src:url(fonts/archivoblack.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Plus Jakarta Sans';src:url(fonts/jakarta.woff) format('woff');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Patrick Hand';src:url(fonts/patrickhand.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Caveat';src:url(fonts/caveat.woff) format('woff');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Inter';src:url(fonts/inter.woff) format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Lora';src:url(fonts/lora.woff) format('woff');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Cormorant Garamond';src:url(fonts/cormorant.woff) format('woff');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Cormorant Garamond';src:url(fonts/cormorant-i.woff) format('woff');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:'HD Barlow';src:url(fonts/barlow-500.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Barlow';src:url(fonts/barlow-600.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Barlow Condensed';src:url(fonts/barlowc-700.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Bebas Neue';src:url(fonts/bebas.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Cinzel';src:url(fonts/cinzel.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Fredoka';src:url(fonts/fredoka.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Space Grotesk';src:url(fonts/spacegrotesk.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'HD Unbounded';src:url(fonts/unbounded.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+:root{--zh-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--zh-serif:"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;--zh-kai:"Kaiti SC","STKaiti","KaiTi","Noto Sans CJK SC",sans-serif}
+/* layout variant: top navigation (desktop) */
+@media (min-width:901px){
+ body.lay-top .px-shell{display:block}
+ body.lay-top .px-side{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;align-items:center;gap:18px;padding:10px 28px;border-right:0;border-bottom:1px solid var(--ui-line);overflow:visible}
+ body.lay-top .px-brand{padding:0}
+ body.lay-top .px-nav{display:flex;gap:4px;flex-wrap:wrap}
+ body.lay-top .px-nh,body.lay-top .px-side .px-foot{display:none}
+ body.lay-top .px-top{position:static;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;min-height:0;padding:22px 28px 0}
+ body.lay-top .px-top h1{display:none}
+ body.lay-top .px-top:not(:has(#pxTopActs *)){display:none}
+ /* icon rail */
+ body.lay-rail{--px-side:92px}
+ body.lay-rail .px-brand{flex-direction:column;padding:4px 0 14px;text-align:center}
+ body.lay-rail .px-brand>span:last-child{font-size:12px;line-height:1.2}
+ body.lay-rail .px-brand small,body.lay-rail .px-nh,body.lay-rail .px-side .px-foot{display:none}
+ body.lay-rail .px-side{padding:16px 8px;align-items:stretch}
+ body.lay-rail .px-nav a{flex-direction:column;gap:4px;font-size:12px;text-align:center;padding:10px 4px;line-height:1.2}
+ body.lay-rail .px-nav .ic{width:22px;height:22px}
+ body.lay-rail .px-nav .ct{position:absolute;margin:0;transform:translate(16px,-6px)}
+}

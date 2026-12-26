@@ -1,0 +1,24 @@
+/* RantTube — 1950s office pneumatic-tube skeleton: the rant goes into a brass capsule at the inlet, a heat gauge with a needle shows how hot it is, the capsule shoots along a glass tube to the outlet desk where three typed message slips (calm / firm / light) arrive; a cooling timer lamp must go green before a slip can be copied; a shredder slot destroys the rant. Brass, glass, office green, typed paper */
+body.px.rnt{margin:0;min-height:100vh;background:#26332C;color:#EFEBDD;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.rt-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.rt-w h1{margin:0;font:800 24px 'HD Inter';color:#E2B85C}
+.rt-g{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.2fr);gap:14px;margin-top:12px;align-items:start}.rt-g>*{min-width:0}
+.rt-in{background:#3A4A40;border-radius:10px;padding:12px;border:3px solid #B8923A}
+.rt-in textarea{width:100%;box-sizing:border-box;min-height:170px;font:15px/1.6 'HD Inter';background:#F4F0E2;color:#2A2A22;border:none;border-radius:6px;padding:10px}
+.rt-ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;font-size:14px}.rt-ctx select{width:100%;padding:6px;font:14px 'HD Inter';border-radius:4px}
+.rt-gauge{width:150px;height:80px;margin:10px auto 0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#3E9B5A 0 60deg,#E2B85C 60deg 120deg,#C0392B 120deg 180deg,transparent 180deg);position:relative}
+.rt-gauge i{position:absolute;left:50%;bottom:0;width:4px;height:70px;margin-left:-2px;background:#111;transform-origin:bottom center;border-radius:2px;transition:transform .6s}
+.rt-gl{text-align:center;font-size:14px;margin-top:4px}
+.rt-tube{height:100%;min-height:300px;position:relative;display:flex;justify-content:center}
+.rt-tube:before{content:"";width:34px;border-radius:17px;background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.35),rgba(255,255,255,.1));border:2px solid #9FB3A6}
+.rt-cap{position:absolute;top:10px;width:26px;height:46px;border-radius:13px;background:linear-gradient(90deg,#8A6A22,#E2B85C,#8A6A22);transition:top 1s cubic-bezier(.6,0,.3,1)}.rt-cap.go{top:calc(100% - 56px)}
+.rt-out{display:flex;flex-direction:column;gap:10px}
+.rt-sl{background:#FBF8EE;color:#22261F;border-radius:4px;padding:12px;font:15px/1.6 'HD Inter';box-shadow:0 4px 10px rgba(0,0,0,.3);white-space:pre-wrap;position:relative}
+.rt-sl b{display:block;font:700 14px 'HD JetBrains Mono';color:#5A6A5A;margin-bottom:4px}
+.rt-lamp{display:inline-block;width:12px;height:12px;border-radius:50%;background:#C0392B;margin-right:6px;vertical-align:middle}.rt-lamp.g{background:#3E9B5A}
+.rt-rm{background:#3A4A40;border-radius:6px;padding:10px;font-size:14px;margin-top:10px}
+.rt-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#E2B85C;color:#26332C;font:700 14px 'HD Inter';margin:8px 6px 0 0;display:inline-block}.rt-b.o{background:transparent;color:#E2B85C;border:1px solid #E2B85C}.rt-sl .rt-b{padding:5px 10px}.rt-b[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:860px){.rt-g{grid-template-columns:minmax(0,1fr)}.rt-tube{display:none}}
+@media (prefers-reduced-motion:reduce){.rt-cap,.rt-gauge i{transition:none}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

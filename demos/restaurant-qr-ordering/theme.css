@@ -1,0 +1,22 @@
+/* EmberSkewer — charcoal black, ember orange, cast-iron grate, kraft paper menu */
+body.px.es{margin:0;min-height:100vh;background:#EDE7DE;color:#221E1B;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.es-w{max-width:1240px;margin:0 auto;padding:16px 14px 40px}.es-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.es-w h1{margin:0;font:700 36px 'HD Oswald',var(--zh-sans,sans-serif);color:#B4471C}.es-w header span{font-size:15px;color:#5E5750}.es-w header em{margin-left:auto;font-style:normal;font-size:15px;background:#221E1B;color:#F4B26B;border-radius:8px;padding:3px 10px}
+.es-g{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}.es-g>*{min-width:0}
+.es-phone{background:#F7F0E2;border:10px solid #221E1B;border-radius:30px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.es-tbl span{font-size:14px;color:#6A6159}.es-tbl div{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:4px}.es-tbl button{border:1.5px solid #D6C9B4;background:#fff;border-radius:8px;min-height:36px;font:600 15px 'HD Inter',sans-serif;cursor:pointer;color:#221E1B}.es-tbl button.on{background:#B4471C;color:#fff;border-color:#B4471C}
+.es-menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.es-menu li{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:8px 10px}.es-menu li.out{opacity:.55}
+.es-menu li span{display:flex;flex-direction:column}.es-menu b{font-size:16px}.es-menu small{font-size:14px;color:#6A6159}
+.es-menu li div{display:flex;align-items:center;gap:8px}.es-menu li button{width:36px;height:36px;border-radius:50%;border:0;background:#221E1B;color:#fff;font-size:18px;cursor:pointer}.es-menu li button:disabled{opacity:.3;cursor:not-allowed}.es-menu i{font-style:normal;min-width:20px;text-align:center;font-size:16px}
+.es-cart,.es-bill{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}.es-bill{border-top:1px dashed #C9B99F;padding-top:10px}
+.es-b{background:#B4471C;color:#fff;border:0;border-radius:9px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.es-b.o{background:#fff;color:#221E1B;border:1px solid #D2C6B4}.es-b:disabled{opacity:.45;cursor:not-allowed}
+.es-kitchen{background:#2A2523;color:#F3ECE3;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}.es-kitchen h2,.es-kitchen h3{margin:0;font:600 22px 'HD Oswald',var(--zh-sans,sans-serif)}.es-kitchen h3{font-size:18px}.es-kitchen small{font:400 14px 'HD Inter',sans-serif;color:#BBAEA2}
+.es-khead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.es-khead div{display:flex;gap:6px}
+.es-grate{background:radial-gradient(#E0622A55,transparent 70%),repeating-linear-gradient(90deg,#141110 0 6px,#3B3431 6px 26px);border-radius:10px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;min-height:150px}
+.es-sk{background:#1E1A18cc;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}.es-sk b{font-size:15px}.es-sk small{color:#F4B26B}
+.es-stick{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#B4471C var(--p),#6B5E55 0)}
+.es-empty{grid-column:1/-1;margin:auto;color:#BBAEA2;font-size:15px}
+.es-pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.es-plate{background:#F3ECE3;color:#221E1B;border-radius:50px 50px 12px 12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:15px}.es-plate .es-b{align-self:flex-start}
+.es-out{display:flex;gap:6px;flex-wrap:wrap}.es-out button{background:#3B3431;color:#F3ECE3;border:1px solid #57504B;border-radius:20px;padding:6px 12px;font:15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer}.es-out button[aria-pressed=true]{background:#7A2A12;border-color:#B4471C;text-decoration:line-through}
+.es-btns{display:flex;gap:6px;flex-wrap:wrap}.es-mute{margin:0;font-size:14px;color:#8A7F75}.es-kitchen .es-mute{color:#BBAEA2}
+@media (max-width:860px){.es-g{grid-template-columns:1fr}.es-phone{border-width:6px;border-radius:20px}}

@@ -1,0 +1,37 @@
+/* CueBox — remote attendance for an unstaffed billiards room as an elevator panel: each lit call button is a table (amber = in use, red = alert); pick one to see the inspection plate (time left, lights relay, one-time door code, sensors); extend 30 min (simulated payment), end session, remote unlock with confirmation, issue a fresh door code; "Fast-forward 10 min" drives the clock and raises alerts (overstay, door open > 2 min, cue rack sensor). Venue, tables and money are fictional; nothing is connected to locks or lights, and staff calls are simulated. */
+(function(){
+'use strict';
+var L=PX.L,esc=PX.esc,$=PX.$;
+var PRICE=38;
+function code(n){ var c,used=S.T.map(function(t){return t.code;});do{S.codeSeq=(S.codeSeq||0)+1;c=String(100000+((S.codeSeq*7919+n*101+S.clock*31)%900000));}while(used.indexOf(c)>=0);return c;}
+function seed(){ return {clock:600,sel:1,log:[],T:[{n:1,u:1,end:640,door:0,cue:1,lt:1,code:'482913',paid:76},{n:2,u:0,end:0,door:0,cue:1,lt:0,code:'',paid:0},{n:3,u:1,end:605,door:0,cue:0,lt:1,code:'730264',paid:38},{n:4,u:0,end:0,door:0,cue:1,lt:0,code:'',paid:0},{n:5,u:1,end:700,door:3,cue:1,lt:1,code:'195507',paid:114},{n:6,u:0,end:0,door:0,cue:1,lt:0,code:'',paid:0}]}; }
+var st=PX.store('cuebox',seed,1),S=st.s; function save(){ st.save(); }
+function hm(m){ return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+function alerts(t){ var o=[]; if(t.u&&S.clock>t.end) o.push(L('超时 '+(S.clock-t.end)+' 分钟','Overstay '+(S.clock-t.end)+' min')); if(t.door>2) o.push(L('门已开 '+t.door+' 分钟','Door open '+t.door+' min')); if(t.u&&!t.cue) o.push(L('球杆架少一支','Cue rack missing a cue')); if(!t.u&&t.lt) o.push(L('空台灯还亮着','Lights on at an empty table')); return o; }
+function log(n,ev){ S.log.push({t:hm(S.clock),n:n,ev:ev}); }
+function paint(){ var t=S.T.filter(function(x){return x.n===S.sel;})[0], a=alerts(t), all=S.T.reduce(function(s,x){return s+alerts(x).length;},0), busy=S.T.filter(function(x){return x.u;}).length;
+ $('#app').innerHTML=PX.ribbon(L('场馆、球台与金额均为虚构；不连接门锁和灯控，呼叫店员为模拟','Fictional venue, tables and amounts; no locks or lights are connected; staff calls are simulated'))+'<div class="ch-w"><div class="ch-pn"><div class="ch-dm">'+hm(S.clock)+' · '+busy+'/6<small>'+(all?L('⚠ 告警 '+all+' 条','⚠ '+all+' alert(s)'):L('一切正常','All normal'))+'</small></div>'
+ +'<div class="ch-bt">'+S.T.map(function(x){ var al=alerts(x).length; return '<button class="ch-k'+(x.u?' busy':'')+(al?' al':'')+(x.n===S.sel?' on':'')+'" data-t="'+x.n+'" aria-label="'+L('台 ','Table ')+x.n+'">'+x.n+'<span>'+(x.u?L('使用中','In use'):L('空闲','Free'))+'</span></button>';}).join('')+'</div>'
+ +'<div class="ch-row"><span>CueBox · '+L('无人值守','Unstaffed')+'</span><button class="ch-bell" data-act="ff" aria-label="'+L('快进 10 分钟','Fast-forward 10 min')+'">⏩</button></div><div style="font-size:14px;text-align:right;margin-top:4px">'+L('快进 10 分钟','Fast-forward 10 min')+'</div></div>'
+ +'<div class="ch-ins"><h2>'+L('台 ','Table ')+t.n+' · '+(t.u?L('使用中','In use'):L('空闲','Free'))+'</h2>'
+ +'<div class="ch-plate"><div>'+L('结束时间','Ends')+'<b>'+(t.u?hm(t.end):'—')+'</b></div><div>'+L('剩余','Left')+'<b>'+(t.u?(t.end-S.clock)+' min':'—')+'</b></div><div>'+L('灯光继电器','Lights relay')+'<b>'+(t.lt?'ON':'OFF')+'</b></div><div>'+L('一次性门码','One-time door code')+'<b>'+(t.code||'—')+'</b></div><div>'+L('门','Door')+'<b>'+(t.door?L('开着 ','Open ')+t.door+'m':L('关','Closed'))+'</b></div><div>'+L('本单已付（模拟）','Paid (simulated)')+'<b>¥'+t.paid+'</b></div></div>'
+ +(a.length?a.map(function(x){return '<div class="ch-al">⚠ '+esc(x)+'</div>';}).join(''):'<div style="font-size:14px;color:#9BE3B0">✓ '+L('这张台没有告警','No alerts on this table')+'</div>')
+ +'<div style="margin-top:8px">'+(t.u?'<button class="ch-b" data-act="ext">'+L('续 30 分钟 ¥'+PRICE/2*1,'Extend 30 min ¥'+PRICE/2)+'</button><button class="ch-b o" data-act="end">'+L('结束计时','End session')+'</button>':'<button class="ch-b" data-act="open">'+L('开台 1 小时 ¥'+PRICE,'Start 1 h ¥'+PRICE)+'</button>')+'<button class="ch-b o" data-act="unlock">'+L('远程开门','Remote unlock')+'</button><button class="ch-b o" data-act="code">'+L('换门码','New door code')+'</button>'+(t.lt&&!t.u?'<button class="ch-b o" data-act="lights">'+L('关灯','Lights off')+'</button>':'')+(a.length?'<button class="ch-b r" data-act="staff">'+L('呼叫巡店员（模拟）','Call roaming staff (simulated)')+'</button>':'')+'</div>'
+ +(t.u?'<div class="ch-code"><label>'+L('模拟门码核销','Simulated code redemption')+'<input id="doorCode" inputmode="numeric" maxlength="6" placeholder="000000"></label><button class="ch-b o" data-act="verify">'+L('用门码开门（模拟）','Use code to open (simulated)')+'</button></div>':'')+'<h2 style="margin-top:14px;font-size:17px">'+L('值守日志','Duty log')+'</h2>'+(S.log.length?'<table class="ch-log">'+S.log.slice(-6).reverse().map(function(x){return '<tr><td>'+x.t+'</td><td>'+L('台 ','T')+x.n+'</td><td>'+esc(x.ev)+'</td></tr>';}).join('')+'</table>':'<p style="font-size:14px">'+L('还没有操作记录。','No actions yet.')+'</p>')
+ +'<div style="margin-top:8px"><button class="ch-b o" data-act="csv">CSV</button><button class="ch-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div></div>'; }
+document.addEventListener('click',function(e){ if(e.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=e.target.closest('[data-act],[data-t]'); if(!b) return; var d=b.dataset, t=S.T.filter(function(x){return x.n===S.sel;})[0];
+ if(d.t){ S.sel=+d.t; }
+ else if(d.act==='ff'){ S.clock+=10; S.T.forEach(function(x){ if(x.door) x.door+=10;if(x.offAt!=null&&S.clock>=x.offAt){x.lt=0;delete x.offAt;} }); }
+ else if(d.act==='ext'){ t.end=Math.max(t.end,S.clock)+30; t.paid+=PRICE/2; log(t.n,L('续时 30 分钟（模拟支付）','Extended 30 min (simulated payment)')); }
+ else if(d.act==='open'){ delete t.offAt;t.u=1; t.end=S.clock+60; t.lt=1; t.cue=1; t.paid=PRICE; t.code=code(t.n); log(t.n,L('开台 1 小时','Started 1 h')); }
+ else if(d.act==='end'){ PX.confirm(L('结束台 '+t.n+'？','End table '+t.n+'?'),L('灯会在 5 分钟后关闭，门码作废。','Lights switch off in 5 min and the door code is voided.'),L('结束','End'),function(){ t.u=0; t.offAt=S.clock+5; t.code=''; log(t.n,L('结束计时','Session ended')); save(); paint(); },true); return; }
+ else if(d.act==='verify'){var v=$('#doorCode').value.trim();if(!t.u||!t.code||v!==t.code){PX.toast(L('门码无效或已使用','Invalid or already-used door code'));return;}t.code='';t.door=1;log(t.n,L('门码已核销开门（模拟）','Code redeemed to open (simulated)'));}
+ else if(d.act==='unlock'){ PX.confirm(L('远程开门？','Remote unlock?'),L('只在确认门外是本单顾客时操作（模拟，不连接门锁）。','Only when you have confirmed the guest at the door (simulated, no lock connected).'),L('开门','Unlock'),function(){ t.door=1; log(t.n,L('远程开门','Remote unlock')); save(); paint(); }); return; }
+ else if(d.act==='code'){ if(!t.u){ PX.toast(L('空台不发门码','No code for a free table')); return; } t.code=code(t.n+S.log.length); log(t.n,L('更换门码','New door code')); }
+ else if(d.act==='lights'){ t.lt=0; log(t.n,L('远程关灯','Lights off')); }
+ else if(d.act==='staff'){ t.door=0; t.cue=1; log(t.n,L('已呼叫巡店员（模拟），门已关、球杆已补','Staff called (simulated); door closed, cue replaced')); PX.toast(L('巡店员已处理（模拟）','Staff handled it (simulated)')); }
+ else if(d.act==='csv'){ PX.csv('cuebox-log.csv',[['time','table','event']].concat(S.log.map(function(x){return [x.t,x.n,x.ev];}))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('球台状态和日志会恢复。','Tables and log will be restored.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ save(); paint(); });
+HD.onLang(paint); paint();
+})();

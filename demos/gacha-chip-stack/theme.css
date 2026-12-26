@@ -1,0 +1,32 @@
+/* ChipStack — green baize card table, clay chips with edge stripes, brass house-limit line */
+html body.px.gc{--ui-ink:#F3EEDD;--ui-bg:#0F3B2C;margin:0;min-height:100vh;background:#0F3B2C;background-image:radial-gradient(ellipse at 50% 0,#1A5A43,#0F3B2C 70%);color:#F3EEDD;font-family:'HD Playfair Display',var(--zh-serif,serif)}
+.gc-wrap{max-width:1200px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.gc-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.gc-h>div{flex:1 1 280px}.gc-h h1{margin:0;font:700 44px/1 'HD Playfair Display',serif;color:#E6C36A}.gc-h p{margin:6px 0 0;font-size:15px;color:#C9D6C9}
+.gc-tabs{display:flex;gap:4px;background:rgba(0,0,0,.25);padding:4px;border-radius:12px}.gc-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:9px;font-size:15px;font-weight:600;color:#C9D6C9}.gc-tabs button[aria-pressed=true]{background:#E6C36A;color:#0F3B2C}
+.gc-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}.gc-main>*{min-width:0}.gc-side{display:flex;flex-direction:column;gap:14px}
+.gc-felt{position:relative;border:10px solid #5B3A1E;border-radius:30px;background:#14533D;box-shadow:inset 0 0 40px rgba(0,0,0,.4);padding:20px 16px 16px;min-height:380px}
+.gc-area{position:relative;height:240px;margin-top:20px;display:flex;justify-content:space-around;align-items:flex-end;border-bottom:2px solid rgba(0,0,0,.3)}.gc-cols{display:flex;justify-content:space-around;gap:8px;margin-top:8px}
+.gc-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.gc-col b{font-size:16px}.gc-col small{font-size:14px;color:#C9D6C9;overflow-wrap:anywhere}
+.gc-tw{flex:1;max-width:72px;display:flex;flex-direction:column-reverse;align-items:stretch;gap:2px;min-height:4px}.gc-tw .gc-c{width:auto;height:auto;min-height:5px;margin:0;border-radius:6px}
+.gc-c{display:inline-block;width:56px;height:12px;border-radius:50%/50%;margin-top:-4px;border:2px dashed rgba(255,255,255,.75);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.gc-c.w{background:#EDE8DA;border-color:#9a9585}.gc-c.r{background:#C0392B}.gc-c.g{background:#2E8B57}.gc-c.b{background:#2D5DA8}.gc-c.k{background:#222}
+.gc-cap{position:absolute;left:0;right:0;border-top:2px dashed #E6C36A;z-index:1}.gc-cap span{position:absolute;right:0;top:-24px;font-size:14px;color:#E6C36A;background:#14533D;padding:0 6px}
+.gc-sum{text-align:center;font-size:16px;margin:12px 0 6px}.gc-sum.bad{color:#FFB4A8;font-weight:700}
+.gc-key{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:14px}.gc-key span{display:flex;align-items:center;gap:6px}.gc-key .gc-c{width:26px;height:10px;margin:0}
+.gc-card{background:#F7F2E3;color:#1F2A24;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}.gc-card h2{margin:0;font:700 19px 'HD Playfair Display',var(--zh-serif,serif);color:#1F2A24}.gc-card h3{margin:6px 0 0;font-size:15px;color:#1F2A24}
+.gc-card label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#55615A}
+.gc-card select,.gc-card input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #CFC6AC;border-radius:9px;background:#fff;color:#1F2A24;min-width:0}
+.gc-amts{display:flex;flex-wrap:wrap;gap:6px}.gc-amts button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:20px;border:1px solid #CFC6AC;font-size:14px}.gc-amts .gc-c{width:22px;height:9px;margin:0}.gc-amts button[aria-pressed=true]{background:#0F3B2C;color:#E6C36A;border-color:#0F3B2C}
+.gc-q{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px}.gc-q span{min-width:0}.gc-q div{display:flex;gap:4px;flex:none}.gc-q button{all:unset;cursor:pointer;padding:4px 10px;border-radius:8px;border:1px solid #CFC6AC;font-size:14px}.gc-q button[aria-pressed=true]{background:#E6C36A;border-color:#B8962F}
+.gc-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gc-row input{flex:1}
+.gc-b{all:unset;cursor:pointer;background:#0F3B2C;color:#E6C36A;padding:8px 14px;border-radius:10px;font-size:15px;font-weight:700}.gc-b.o{background:transparent;color:inherit;border:2px solid currentColor;padding:6px 12px}
+.gc-foot .gc-b.o{color:#E6C36A}
+.gc-b:focus-visible,.gc-lk:focus-visible,.gc-amts button:focus-visible,.gc-q button:focus-visible,.gc-tabs button:focus-visible{outline:2px solid #E6C36A;outline-offset:2px}
+.gc-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:inherit}.gc-lk.on{color:#B3261E;font-weight:700;text-decoration:none}
+.gc-hold{display:flex;gap:8px;align-items:center;font-size:15px}.gc-hold span{flex:1;display:flex;flex-direction:column;min-width:0}.gc-hold small{font-size:14px;color:#55615A}.gc-hold .gc-c{width:30px;margin:0}
+.gc-log{list-style:none;padding:0;margin:0}.gc-log li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #E3DCC6;font-size:15px}.gc-log span{flex:1;min-width:0}.gc-log .gc-c{width:30px;margin:0;flex:none}
+.gc-big{font:700 36px 'HD Playfair Display',serif;margin:0}.gc-card p{margin:0;font-size:15px}
+.gc-err{color:#B3261E;font-size:14px;margin:0}.gc-mut{font-size:14px;color:#55615A}.gc-card .gc-mut{color:#55615A}
+.gc-foot{display:flex;gap:14px;align-items:center}.gc-foot .gc-lk{color:#C9D6C9}
+@media (max-width:900px){.gc-main{grid-template-columns:1fr}}
+@media (max-width:520px){.gc-h h1{font-size:36px}.gc-c{width:40px}.gc-q{flex-direction:column;align-items:flex-start}}

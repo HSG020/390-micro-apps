@@ -1,0 +1,28 @@
+/* Semaphore — harbour signal-mast skeleton: each client is a mast on the quay flying three maritime signal flags (training, meals, sleep) for today — hoisted when checked in, lowered when missed; a lighthouse beam sweeps over clients who missed two days; on the right, the white-label app preview in a phone frame takes the coach's brand colours; a brand checklist sits like a harbour notice board. Sea navy, quay stone, signal red/yellow/blue, lighthouse white */
+body.px.csf{margin:0;min-height:100vh;background:#0F2A40;color:#EAF2F8;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.sf-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.sf-w h1{margin:0;font:800 24px 'HD Inter';color:#F6D35B}
+.sf-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:12px}.sf-g>*{min-width:0}
+.sf-quay{background:linear-gradient(#18405F 0,#18405F 70%,#6E6A62 70%);border-radius:8px;padding:14px 10px 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;overflow:hidden}.sf-quay>*{min-width:0}
+.sf-mast{all:unset;cursor:pointer;text-align:center;font-size:14px;position:relative;padding-top:4px}
+.sf-pole{width:4px;height:120px;background:#D9D4C7;margin:0 auto;position:relative}
+.sf-fl{position:absolute;left:4px;width:34px;height:24px;transition:transform .4s;transform-origin:left center}
+.sf-fl.dn{transform:translateY(80px) scaleX(.4);opacity:.35}
+.sf-mast .nm{margin-top:6px;font-weight:700;color:#fff;word-break:break-word}.sf-mast.on .nm{text-decoration:underline}
+.sf-mast.alert:before{content:"";position:absolute;inset:-6px;border-radius:10px;background:radial-gradient(circle at 50% 10%,rgba(255,245,200,.35),transparent 60%);animation:sf-beam 2s ease-in-out infinite}
+@keyframes sf-beam{50%{opacity:.2}}
+.sf-pn{background:#EAF2F8;color:#0F2A40;border-radius:8px;padding:12px;margin-top:12px;font-size:14px}
+.sf-pn h3{margin:0 0 6px;font:700 17px 'HD Inter'}
+.sf-ph{width:250px;max-width:100%;margin:0 auto;border:10px solid #111;border-radius:30px;overflow:hidden;background:#fff;color:#111;font-size:14px}
+.sf-ph .top{padding:14px;color:var(--fg);background:var(--bg)}.sf-ph .top b{font-size:18px}
+.sf-ph .row{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eee}
+.sf-ph .btn{display:block;margin:12px;padding:10px;text-align:center;border-radius:20px;background:var(--bg);color:var(--fg);font-weight:700}
+.sf-ph .logo{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:900;margin-right:6px}
+.sf-br{background:#F4EFE3;color:#0F2A40;border-radius:8px;padding:12px;margin-top:12px;font-size:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sf-br>*{min-width:0}
+.sf-br input{width:100%;box-sizing:border-box;padding:6px;font:14px 'HD Inter';border:1px solid #A9A08A;border-radius:4px}
+.sf-ck{grid-column:1/-1}.sf-ck div{margin:2px 0}.sf-x{color:#A3261B;font-weight:700}
+.sf-b{all:unset;cursor:pointer;padding:7px 11px;border-radius:6px;background:#F6D35B;color:#0F2A40;font:700 14px 'HD Inter';margin:6px 6px 0 0;display:inline-block}.sf-b.o{background:transparent;color:#0F2A40;border:1px solid #0F2A40}
+@media(max-width:860px){.sf-g{grid-template-columns:minmax(0,1fr)}.sf-quay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.sf-mast.alert:before{animation:none}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

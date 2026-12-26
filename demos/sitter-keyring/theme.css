@@ -1,0 +1,25 @@
+/* KeyLoop — brass keys on a steel ring, hallway hook board, colour tags */
+body.px.kl{margin:0;min-height:100vh;background:#F1EBE1;color:#2D2A26;font-family:'HD Fredoka',var(--zh-sans,sans-serif)}
+.kl-w{max-width:1200px;margin:0 auto;padding:16px 14px 40px}.kl-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.kl-w h1{margin:0;font:600 40px 'HD Fredoka',var(--zh-sans,sans-serif);color:#8A6F2E}.kl-w header span{font-size:15px}
+.kl-g{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px}.kl-g>*{min-width:0}
+.kl-left{display:flex;flex-direction:column;gap:10px;background:#7A5C44;background-image:repeating-linear-gradient(90deg,#0000 0 30px,#00000010 30px 32px);border-radius:16px;padding:14px;color:#FFF7E8}
+.kl-ring{width:100%;max-width:340px;align-self:center}.kl-k.on{filter:drop-shadow(0 0 8px #FFE08A)}
+.kl-tags{display:flex;flex-direction:column;gap:6px}.kl-tags button{display:flex;align-items:center;gap:8px;background:#FFF7E8;border:0;border-radius:10px;padding:8px 10px;font:15px 'HD Fredoka',var(--zh-sans,sans-serif);color:#2D2A26;cursor:pointer;text-align:left}.kl-tags button i{width:14px;height:24px;border-radius:3px;background:var(--c);flex:none}.kl-tags button[aria-selected=true]{outline:3px solid #F2C94C}
+.kl-sum{font-size:15px}.kl-sum b{font-size:22px}
+.kl-form{display:flex;flex-direction:column;gap:6px;background:#00000022;border-radius:12px;padding:10px}.kl-form h2{margin:0;font:600 20px 'HD Fredoka',var(--zh-sans,sans-serif)}
+.kl-form input,.kl-vh select{font:15px 'HD Fredoka',var(--zh-sans,sans-serif);padding:8px;border-radius:8px;border:1px solid #D9CDBB;min-width:0;background:#fff;color:#2D2A26}
+.kl-btns{display:flex;gap:6px;flex-wrap:wrap}
+.kl-b{background:#2D2A26;color:#FFE08A;border:0;border-radius:10px;padding:9px 14px;font:600 15px 'HD Fredoka',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.kl-b.o{background:#FFF7E8;color:#2D2A26;border:1px solid #D9CDBB}.kl-b.sm{min-height:34px;padding:5px 10px;font-size:14px}
+.kl-card{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;align-self:start}
+.kl-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-left:8px solid var(--c);padding-left:10px}.kl-hd h2{margin:0;font:600 26px 'HD Fredoka',var(--zh-sans,sans-serif)}
+.kl-dl{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 12px;margin:0}.kl-dl dt{color:#7A6E60;font-size:14px;padding-top:2px}.kl-dl dd{margin:0}.kl-med{background:#FFF1D6;border-radius:6px;padding:2px 6px;font-weight:600}
+.kl-seg{display:inline-flex;border:1.5px solid #D9CDBB;border-radius:10px;overflow:hidden;flex-wrap:wrap}.kl-seg button{background:#fff;border:0;padding:7px 12px;font:15px 'HD Fredoka',var(--zh-sans,sans-serif);cursor:pointer;color:#2D2A26}.kl-seg button[aria-checked=true]{background:#2D2A26;color:#FFE08A}
+.kl-code{display:inline-flex;gap:6px;align-items:center;margin-left:8px;font-size:15px}.kl-code code{font:16px 'HD JetBrains Mono',monospace;letter-spacing:.2em}
+.kl-vh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.kl-vh h3{margin:0;font-size:18px;flex:1}
+.kl-v{border:1.5px solid #EDE4D6;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}.kl-v.ok{border-color:#6BAA75;background:#F2FAF3}
+.kl-vt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.kl-vt em{font-style:normal;font-size:14px;color:#2F7A3E;font-weight:600}
+.kl-x{margin-left:auto;background:none;border:0;cursor:pointer;font-size:15px;min-width:34px;min-height:34px;color:#7A6E60}
+.kl-ck{display:flex;gap:10px;flex-wrap:wrap}.kl-ck label{display:flex;align-items:center;gap:5px;font-size:15px}
+.kl-empty,.kl-mute{color:#7A6E60;font-size:15px;margin:0;padding:12px;text-align:center}.kl-left .kl-mute{color:#FFF7E8}
+@media (max-width:860px){.kl-g{grid-template-columns:1fr}.kl-dl{grid-template-columns:1fr}}

@@ -1,0 +1,25 @@
+/* SortBin — concrete drop-off pad, the four national bin colours, painted kerb lines */
+html body.px.gb{--ui-ink:#1F2933;--ui-bg:#EEF0EC;margin:0;min-height:100vh;background:#EEF0EC;color:#1F2933;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.gb-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.gb-h h1{margin:0;font:800 44px/1 'HD Barlow Condensed','HD Inter',sans-serif;color:#2F855A;letter-spacing:.5px}.gb-h p{margin:6px 0 0;font-size:15px;color:#52606D}
+.gb-yard{background:repeating-linear-gradient(135deg,#D9DCD5 0 22px,#D2D6CE 22px 44px);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 -8px 0 #E8C547}
+.gb-item{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;max-width:560px;margin:0 auto;width:100%;box-sizing:border-box;box-shadow:0 3px 0 #BFC4BA}
+.gb-item span{font-size:14px;color:#52606D}.gb-item b{font:800 26px 'HD Barlow Condensed','HD Inter',sans-serif}
+.gb-fb{margin:0;font-size:14px;color:#52606D}.gb-fb.ok{color:#22663F}.gb-fb.no{color:#9B2C2C}
+.gb-bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gb-bin{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:12px;min-width:0}.gb-bin:hover{background:rgba(255,255,255,.55)}.gb-bin b{font-size:15px;color:var(--c);background:#fff;border-radius:99px;padding:3px 12px}
+.gb-svg{width:100%;max-width:120px;height:auto}.gb-svg rect{transition:all .3s}
+.gb-hrs{margin:0;text-align:center;font-size:14px;color:#3E4C59}
+.gb-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.gb-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 0 #CDD2C9;min-width:0;display:flex;flex-direction:column;gap:10px}.gb-card h2{margin:0;font:700 20px 'HD Barlow Condensed','HD Inter',sans-serif}.gb-card h3{margin:6px 0 0;font-size:15px}
+.gb-card input,.gb-card select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #C5CBC2;border-radius:8px;background:#fff;color:#1F2933;min-width:0}
+.gb-row{display:flex;gap:8px;flex-wrap:wrap}.gb-row input{flex:1 1 140px}
+.gb-b{all:unset;cursor:pointer;box-sizing:border-box;background:#2F855A;color:#fff;font-size:14px;font-weight:700;padding:9px 14px;border-radius:9px;text-align:center}.gb-b.o{background:#fff;color:#2F855A;box-shadow:inset 0 0 0 2px #2F855A}
+.gb-lk{all:unset;cursor:pointer;font-size:14px;color:#2F855A;text-decoration:underline;align-self:flex-start}
+.gb-res,.gb-miss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.gb-res li{display:flex;gap:10px;align-items:flex-start;border:1px solid #E3E6E0;border-radius:10px;padding:8px 10px;flex-wrap:wrap}.gb-res li>i{width:12px;height:12px;border-radius:3px;margin-top:5px;flex:none}.gb-res div{display:flex;flex-direction:column;flex:1 1 180px;min-width:0}.gb-res b{font-size:15px}.gb-res span{font-size:14px;color:#52606D}.gb-res em{font-style:normal;font-weight:700;font-size:14px}
+.gb-x{all:unset;cursor:pointer;font-size:18px;color:#8A949E}
+.gb-miss li{display:flex;flex-direction:column;font-size:14px;border-bottom:1px dashed #E3E6E0;padding:4px 0}.gb-miss span{color:#52606D}.gb-miss em{font-style:normal;font-weight:700}
+.gb-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gb-kpi div{background:#F2F4F0;border-radius:10px;padding:10px;display:flex;flex-direction:column;min-width:0}.gb-kpi b{font:800 24px 'HD Barlow Condensed',sans-serif;color:#2F855A}.gb-kpi span{font-size:14px;color:#52606D}
+.gb-err{color:#9B2C2C;font-size:14px;margin:0}.gb-empty{font-size:14px;color:#52606D;background:#F2F4F0;border-radius:8px;padding:10px;margin:0}
+.gb-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.gb-main{grid-template-columns:1fr}.gb-bins{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-h h1{font-size:36px}}

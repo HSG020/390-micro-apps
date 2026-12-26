@@ -1,0 +1,27 @@
+/* PageCart — handheld game-console skeleton: the whole tool is a pocket console (bezel, D-pad, A/B, Select/Start) whose pixel screen previews the store page section by section; the D-pad moves a cursor, A edits, Select swaps palette, Start exports; a cartridge label beside it shows the launch checklist. Console grey-violet body, 4-colour pixel screens, Orbitron + JetBrains Mono */
+body.px.ip{margin:0;min-height:100vh;background:#2B2540;color:#EDE9FE;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ip h1,.ip h2,.ip h3{color:#EDE9FE}
+.ip-w{display:flex;gap:30px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:20px 14px 110px}
+.ip-con{width:420px;max-width:100%;background:linear-gradient(160deg,#C9C3D9,#A79FC0);border-radius:22px 22px 70px 22px;padding:22px 22px 30px;box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.15);color:#2B2540;box-sizing:border-box}
+.ip-bz{background:#4B4563;border-radius:12px 12px 36px 12px;padding:16px 22px 22px}.ip-bz .lb{font:700 14px 'HD Orbitron';color:#C9C3D9;letter-spacing:.1em;margin-bottom:6px;display:flex;justify-content:space-between}.ip-bz .lb i{width:10px;height:10px;border-radius:50%;background:#EF4444;box-shadow:0 0 8px #EF4444;display:inline-block}
+.ip-scr{height:330px;overflow:auto;border-radius:4px;padding:10px;font:14px/1.45 'HD JetBrains Mono',monospace;image-rendering:pixelated;box-sizing:border-box}
+.ip-scr .sec{padding:6px;border:2px solid transparent;margin-bottom:6px}.ip-scr .sec.cur{border-color:currentColor;border-style:dashed}
+.ip-scr .cov{height:84px;display:grid;place-items:center;font:700 22px 'HD Orbitron';letter-spacing:.06em;text-align:center}
+.ip-scr .tg{display:inline-block;border:1px solid currentColor;padding:0 5px;margin:0 4px 4px 0}
+.ip-scr .ss{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.ip-scr .ss div{height:44px;display:grid;place-items:center;font-size:14px}
+.ip-brand{font:900 italic 18px 'HD Orbitron';margin:12px 0 18px;color:#3730A3}
+.ip-ctl{display:flex;justify-content:space-between;align-items:center}
+.ip-dp{position:relative;width:120px;height:120px}.ip-dp button{all:unset;cursor:pointer;position:absolute;width:40px;height:40px;background:#2B2540;color:#C9C3D9;display:grid;place-items:center;font-size:16px}.ip-dp .u{left:40px;top:0;border-radius:6px 6px 0 0}.ip-dp .d{left:40px;bottom:0;border-radius:0 0 6px 6px}.ip-dp .l{left:0;top:40px;border-radius:6px 0 0 6px}.ip-dp .r{right:0;top:40px;border-radius:0 6px 6px 0}.ip-dp .c{left:40px;top:40px;width:40px;height:40px;position:absolute;background:#2B2540}
+.ip-ab{display:flex;gap:14px;transform:rotate(-25deg)}.ip-ab button{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;background:#9D174D;color:#FCE7F3;font:800 18px 'HD Orbitron';display:grid;place-items:center;box-shadow:0 4px 0 #500724}.ip-ab button:active{transform:translateY(3px);box-shadow:0 1px 0 #500724}
+.ip-ss{display:flex;justify-content:center;gap:22px;margin-top:20px}.ip-ss button{all:unset;cursor:pointer;text-align:center;font:700 14px 'HD Orbitron';color:#3730A3}.ip-ss button i{display:block;width:52px;height:12px;border-radius:6px;background:#5B5575;margin:0 auto 4px;transform:rotate(-25deg)}
+.ip-cart{width:340px;max-width:100%;background:#4B4563;border-radius:14px 14px 4px 4px;padding:14px;box-sizing:border-box}
+.ip-lbl{background:#F5F3FF;color:#2B2540;border-radius:8px;padding:14px}.ip-lbl h2{font:800 20px 'HD Orbitron';margin:0 0 4px;color:#3730A3}
+.ip-ck{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed #C4B5FD;font-size:15px}.ip-ck b{width:22px}.ip-ck.no{color:#B91C1C}
+.ip-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:8px;background:#3730A3;color:#fff;font-weight:700;font-size:14px}.ip-b.g{background:#fff;color:#3730A3;border:2px solid #3730A3}
+.ip-hint{font-size:14px;color:#C4B5FD;margin-top:12px;line-height:1.6}
+.ip-fm label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}.ip-fm input,.ip-fm textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:15px 'HD Inter';padding:7px}
+small{font-size:14px}
+@media(max-width:480px){.ip-scr{height:280px}.ip-dp{transform:scale(.85)}.ip-ab button{width:50px;height:50px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+.ip-scr:focus-visible{outline:3px solid #F9C22B;outline-offset:4px}

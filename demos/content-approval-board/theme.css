@@ -1,0 +1,27 @@
+/* PinBoard — sticky-note wall skeleton: a cork board split into hand-lettered zones, posts are tilted sticky notes with push pins, and an approver's phone (simulated messenger bot) floats on the right with approve / change buttons. Cork, pastel notes, Caveat hand lettering */
+body.px.pb{margin:0;min-height:100vh;background:#3E2C1E;color:#2A2118;font-family:'HD Inter',var(--zh-sans)}
+.pb-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;color:#F7E9D2}.pb-top h1{font:700 34px 'HD Caveat';margin:0;color:#FDE68A}.pb-top p{margin:0;font-size:14px}.pb-top .sp{flex:1}
+.pb-b{all:unset;cursor:pointer;padding:7px 13px;border-radius:6px;background:#FDE68A;color:#3E2C1E;font-weight:700;font-size:14px}.pb-b.g{background:#F7E9D2}.pb-b.r{background:#FCA5A5}.pb-b.s{padding:4px 9px}
+.pb-lay{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;padding:0 20px 100px;align-items:start}.pb-lay>*{min-width:0}
+.pb-cork{background:#C69C6D radial-gradient(#B48558 1px,transparent 1.5px) 0 0/9px 9px;border:14px solid #7A4E2D;border-radius:6px;box-shadow:inset 0 0 30px rgba(0,0,0,.25);display:grid;grid-template-columns:repeat(6,minmax(170px,1fr));gap:0;overflow-x:auto;min-height:560px}
+.pb-zone{padding:10px 10px 30px;border-right:2px dashed rgba(62,44,30,.35);min-width:0}.pb-zone:last-child{border:0}
+.pb-zone h2{font:700 28px 'HD Caveat';margin:0 0 10px;text-align:center;color:#3E2C1E;transform:rotate(-2deg)}
+.pb-note{position:relative;background:var(--c);padding:18px 12px 12px;margin:0 4px 18px;box-shadow:2px 6px 10px rgba(0,0,0,.25);transform:rotate(var(--r));font-size:14px;cursor:pointer;transition:transform .2s}
+.pb-note.on{transform:rotate(0) scale(1.03);z-index:2}
+@media (hover:hover) and (pointer:fine){.pb-note:hover{transform:rotate(0) scale(1.03);z-index:2}}.pb-note.on{outline:3px solid #3E2C1E}
+.pb-note::before{content:'';position:absolute;top:-6px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8,transparent 50%),var(--pin,#DC2626);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.pb-note b{display:block;font:700 22px/1.05 'HD Caveat';margin-bottom:4px}.pb-note .ch{font-size:14px;opacity:.75}.pb-note .cm{margin-top:6px;font:700 18px 'HD Caveat';color:#B91C1C}
+.pb-ph{position:sticky;top:12px;background:#111;border-radius:36px;padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.pb-scr{background:#DCE8F2;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:600px}
+.pb-ph-h{background:#2B6CB0;color:#fff;padding:12px 14px;font-size:14px}.pb-ph-h b{display:block;font-size:16px}
+.pb-msgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pb-m{background:#fff;border-radius:12px 12px 12px 2px;padding:9px 10px;font-size:14px;max-width:92%;animation:pbin .25s}.pb-m.me{align-self:flex-end;background:#C6F6D5;border-radius:12px 12px 2px 12px}
+@keyframes pbin{from{opacity:0;transform:translateY(6px)}}
+.pb-m .k{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.pb-m .k button{all:unset;cursor:pointer;flex:1;text-align:center;background:#EBF4FF;color:#2B6CB0;border-radius:6px;padding:6px;font-weight:700;font-size:14px}
+.pb-ed{background:#F7E9D2;border-radius:8px;padding:14px;margin-top:16px;font-size:14px}.pb-ed h3{font:700 26px 'HD Caveat';margin:0 0 8px;color:#3E2C1E}
+.pb-f{display:block;margin-bottom:8px}.pb-f input,.pb-f textarea,.pb-f select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #C8B08C;border-radius:6px;font:14px 'HD Inter';background:#fff;color:#2A2118}
+.pb-cnt{font-size:14px}.pb-cnt.bad{color:#B91C1C;font-weight:700}
+small{font-size:14px}
+@media(max-width:1000px){.pb-lay{grid-template-columns:1fr}.pb-ph{position:static;max-width:380px}.pb-cork{grid-template-columns:repeat(6,minmax(200px,1fr))}}
+@media(max-width:640px){.pb-lay{padding:0 10px 100px}.pb-cork{grid-template-columns:1fr;border-width:8px}.pb-zone{border-right:0;border-bottom:2px dashed rgba(62,44,30,.35)}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

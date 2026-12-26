@@ -1,0 +1,28 @@
+/* VaultRow — bank vault: dark steel wall of numbered drawers, brass handles & lamps, cream ledger tray, Cormorant headings */
+body.px.vd{margin:0;min-height:100vh;background:#1B1F24;color:#ECE6D8;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+body.px.vd small{font-size:14px}
+.vd-w{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+.vd-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.vd-w h1{margin:0;font:600 40px 'HD Cormorant Garamond',serif;color:#D4A84B}.vd-w header span{font-size:15px}.vd-w header em{margin-left:auto;font:600 28px 'HD Cormorant Garamond';color:#D4A84B;font-style:normal}
+.vd-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:#2A3038;padding:10px;border-radius:10px;margin:12px 0 16px;box-shadow:inset 0 0 0 2px #3A424C}
+.vd-dr{position:relative;background:linear-gradient(180deg,#59626D,#3E454E);border:1px solid #6C7580;border-radius:6px;color:#ECE6D8;padding:12px 6px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:14px 'HD Inter',var(--zh-sans,sans-serif);transition:transform .25s}
+.vd-dr.on{transform:translateY(6px) scale(1.03);border-color:#D4A84B;box-shadow:0 8px 16px #0008}
+.vd-no{font:14px 'HD JetBrains Mono',monospace;opacity:.75}.vd-ic{font-size:26px}.vd-dr b{font-size:15px}
+.vd-lamp{width:10px;height:10px;border-radius:50%;background:#3A2E14;position:absolute;top:8px;right:8px}.vd-lamp.lit{background:#F4C454;box-shadow:0 0 8px #F4C454}
+.vd-h{position:absolute;bottom:6px;width:36%;height:6px;border-radius:3px;background:linear-gradient(#E9C77A,#A67C2E)}
+.vd-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}.vd-g>*{min-width:0}
+.vd-tray{background:#F4EEDF;color:#2A2420;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;border-top:8px solid #A67C2E}
+.vd-tray h2,.vd-card h2{margin:0;font:600 28px 'HD Cormorant Garamond',var(--zh-sans,serif)}
+.vd-warn{margin:0;background:#FDE7C7;border-left:4px solid #C2410C;padding:8px 10px;font-size:14px}
+.vd-it{display:flex;gap:10px;justify-content:space-between;background:#fff;border:1px solid #E2D7BF;border-radius:8px;padding:10px;font-size:15px}.vd-it span{display:block;font-size:14px;color:#8A6424}.vd-it p{margin:4px 0 0;font-size:14px}
+.vd-x{background:none;border:0;cursor:pointer;font-size:15px;min-width:32px;min-height:32px;align-self:flex-start}
+.vd-empty{color:#6B6155;margin:0}
+.vd-f{display:flex;gap:6px;flex-wrap:wrap}.vd-f>*{flex:1;min-width:110px}
+.vd-f input,.vd-f select{padding:9px;border:1px solid #CDBF9F;border-radius:8px;font:15px 'HD Inter',var(--zh-sans,sans-serif);min-width:0}
+.vd-card{background:#262B32;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#ECE6D8}.vd-card h2{color:#D4A84B}
+.vd-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.vd-card li{display:flex;justify-content:space-between;border-bottom:1px solid #3A424C;padding:6px 0;font-size:15px}
+.vd-b{background:#D4A84B;color:#1B1F24;border:0;border-radius:8px;padding:10px 12px;font:700 14px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.vd-b.o{background:#3A424C;color:#ECE6D8}
+@media (max-width:860px){.vd-wall{grid-template-columns:repeat(3,1fr)}.vd-g{grid-template-columns:1fr}}
+
+/* hero-img */
+@media (min-width:821px){body .hx{position:relative}body .hx .hx-art{width:min(64vw,1200px)}body .hx .hx-copy{position:relative;z-index:3;max-width:min(440px,34vw)}body .hx::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--hx-bg) 0,var(--hx-bg) 32%,transparent 48%)}}
+@media (max-width:820px){body .hx .hx-copy{position:relative;z-index:3}}

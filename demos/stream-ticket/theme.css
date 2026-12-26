@@ -1,0 +1,21 @@
+/* StreamKiosk — ticket vending machine skeleton: a tall enamel machine with a destination board (platforms as station buttons), a fare display showing upload bandwidth needed, a coin-slot-less "print" lever, and a paper ticket that slides out of the slot with the OBS settings. Enamel orange, steel, LCD amber, ticket cream */
+body.px.stt{margin:0;min-height:100vh;background:#2A2724;color:#F3EDE2;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.st-w{max-width:1100px;margin:0 auto;padding:14px 16px 40px}
+.st-m{background:linear-gradient(#E8742E,#C95A1C);border-radius:18px 18px 8px 8px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);color:#1E1A16}
+.st-m h1{margin:0;font:900 26px 'HD Inter';color:#FFF4E0;letter-spacing:.1em}
+.st-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:12px}.st-g>*{min-width:0}
+.st-bd{background:#1E1A16;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st-bd>*{min-width:0}
+.st-p{all:unset;cursor:pointer;background:#3A342E;color:#F3EDE2;border-radius:6px;padding:10px;font:700 15px 'HD Inter';border:2px solid #3A342E}
+.st-p small{display:block;font-weight:400;color:#C9BBA6}.st-p.on{border-color:#FFC24A;background:#4A3A1E}
+.st-lcd{background:#1A1408;color:#FFC24A;font:16px 'HD JetBrains Mono';border-radius:6px;padding:10px;box-shadow:inset 0 0 0 3px #000}
+.st-lcd b{font-size:22px}
+.st-f{background:#FFF4E0;border-radius:6px;padding:10px;margin-top:10px;font-size:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st-f>*{min-width:0}
+.st-f input,.st-f select{width:100%;box-sizing:border-box;padding:6px;font:14px 'HD Inter';border:1px solid #B79A78;border-radius:4px}
+.st-slot{height:14px;background:#000;border-radius:7px;margin:14px 20px 0}
+.st-tk{background:#FBF4DF;color:#2A2216;margin:0 34px;padding:14px;font:14px 'HD JetBrains Mono';border:1px dashed #A48A5C;border-top:none;white-space:pre-wrap;animation:st-out .5s ease-out;overflow-x:auto}
+@keyframes st-out{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.st-wn{color:#9E1F14;font-weight:700}.st-ok{color:#1E6B3A;font-weight:700}
+.st-b{all:unset;cursor:pointer;padding:10px 14px;border-radius:8px;background:#1E1A16;color:#FFC24A;font:800 15px 'HD Inter';margin:10px 6px 0 0;display:inline-block}.st-b.o{background:transparent;color:#FFF4E0;border:1px solid #FFF4E0;font-weight:700;font-size:14px}
+@media(max-width:820px){.st-g,.st-f{grid-template-columns:minmax(0,1fr)}.st-tk{margin:0 10px}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

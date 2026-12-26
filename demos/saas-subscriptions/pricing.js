@@ -1,0 +1,20 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=(z,e)=>HD.L(z,e);
+const PN=p=>L({starter:'入门版',pro:'专业版',team:'团队版'}[p.id],p.name),TAG={starter:['个人与自由职业者','For individuals'],pro:['成长中的小团队','For growing teams'],team:['需要权限与合规的团队','For teams that need control']};
+let iv='month',pick=null;const usd=v=>'$'+v;
+if(DB.prices)DB.prices.forEach(z=>{const p=PLANS.find(x=>x.id===z.id);if(p){p.m=z.m;p.y=z.y}});
+function draw(){$('#g').innerHTML=PLANS.map((p,i)=>`<article class="p ${i==1?'hot':''}">${i==1?`<span class="pop">${L('最受欢迎','Most popular')}</span>`:''}<h3><i style="background:${p.c}"></i>${PN(p)}</h3><p class="tg">${L(...TAG[p.id])}</p><div class="pr"><b>${usd(iv==='year'?Math.round(p.y/12):p.m)}</b><small>/${L('月','mo')}${iv==='year'?L('，按年计费',' billed yearly'):''}</small></div><button class="ui-btn ${i==1?'':'secondary'} block lg" type="button" data-buy="${p.id}">${L(`开始使用${PN(p)}`,`Start ${p.name}`)}</button><ul>${p.f.map(f=>`<li>${f}</li>`).join('')}</ul></article>`).join('');
+ $$('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy))}
+$$('.tog button').forEach(b=>b.onclick=()=>{iv=b.dataset.i;$$('.tog button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+let resetForm=$('#fb').innerHTML;
+function buy(id){pick=PLANS.find(p=>p.id===id);$('#mt').textContent=L(`订阅${PN(pick)}`,`Subscribe to ${pick.name}`);$('#sl').textContent=PN(pick)+' · '+(iv==='year'?L('年付','annual'):L('月付','monthly'));$('#sa').textContent=usd(iv==='year'?pick.y:pick.m)+(iv==='year'?L('/年','/yr'):L('/月','/mo'));$('#err').textContent='';$$('#f .ui-input').forEach(i=>i.removeAttribute('aria-invalid'));$('#m').classList.add('on');setTimeout(()=>$('#nm').focus(),60)}
+const close=()=>{$('#m').classList.remove('on');if(close.done){$('#fb').innerHTML=resetForm;$('.ui-dialog-f').hidden=false;close.done=false}};
+$('#mx').onclick=$('#mc').onclick=close;$('#m').onclick=e=>{if(e.target.id==='m')close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#f').onsubmit=e=>{e.preventDefault();const nm=$('#nm'),co=$('#co'),em=$('#em'),cc=$('#cc'),err=$('#err');[nm,co,em,cc].forEach(i=>i.removeAttribute('aria-invalid'));
+ const bad=[!nm.value.trim()&&[nm,L('请填写姓名','Enter your name')],!co.value.trim()&&[co,L('请填写公司','Enter your company')],!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)&&[em,L('请填写有效邮箱','Enter a valid work email')]].filter(Boolean);
+ if(bad.length){bad.forEach(([i])=>i.setAttribute('aria-invalid','true'));err.textContent=bad[0][1];bad[0][0].focus();return}
+ if(cc.value.replace(/\s/g,'')!=='4242424242424242'){cc.setAttribute('aria-invalid','true');err.textContent=L('卡被拒绝（测试模式只接受 4242…）','Card declined (test mode only accepts 4242…)');return}
+ const pay=$('#pay');pay.classList.add('is-loading');pay.disabled=true;
+ setTimeout(()=>{const id='sub_'+(2000+DB.subs.length),C=co.value.trim(),N=nm.value.trim(),E=em.value.trim();DB.subs.push({id,customer:N,company:C,email:E,plan:pick.id,interval:iv,status:'active',start:Date.now(),seats:pick.id==='team'?10:1,country:'US',canceledAt:null});DB.inv.unshift({id:'in_'+Math.floor(Math.random()*9e5+1e5),sub:id,customer:N,amount:iv==='year'?pick.y:pick.m,date:Date.now(),status:'paid',attempts:1});DB.events.unshift({t:Date.now(),m:{z:`${C} 通过结账订阅了${PN(pick)}`,e:`${C} subscribed to ${pick.name} via checkout`}});saveDB();
+  pay.classList.remove('is-loading');pay.disabled=false;close.done=true;$('.ui-dialog-f').hidden=true;
+  $('#fb').innerHTML=`<div class="ok"><span class="ck">✓</span><h3>${L('付款成功','Payment successful')}</h3><p>${L(`<b data-noi18n>${HD.esc(C)}</b> 已开通<b>${PN(pick)}</b>，收据已发送到 <span data-noi18n>${HD.esc(E)}</span>（模拟）。`,`<b data-noi18n>${HD.esc(C)}</b> is now on <b>${pick.name}</b>. Receipt sent to <span data-noi18n>${HD.esc(E)}</span> (simulated).`)}</p><a class="ui-btn block lg" href="index.html#customers">${L('在管理后台查看','See it in the admin dashboard')} →</a></div>`},900)};
+draw();try{HD.onLang(()=>{draw();if(pick&&$('#m').classList.contains('on')&&!close.done)buy(pick.id)})}catch(e){}

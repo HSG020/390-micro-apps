@@ -1,0 +1,25 @@
+/* ReviewCast — TV weather-forecast skeleton: a broadcast lower-third header, a huge "today" panel with an animated weather icon and temperature-like star average, a 7-day forecast strip (one tile per day), then a scrolling "storm warnings" lane of unreplied low reviews with a reply teleprompter. Sky gradient, Bricolage Grotesque + Inter */
+body.px.rfc{margin:0;min-height:100vh;background:linear-gradient(#2F6FD0,#7DB6F0 45%,#EAF3FC 45%);color:#0F2440;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.rf-w{max-width:1140px;margin:0 auto;padding:14px 16px 40px}
+.rf-lt{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}.rf-lt b{background:#E8392B;color:#fff;font:800 18px 'HD Bricolage Grotesque';padding:6px 14px;letter-spacing:.04em}.rf-lt span{background:#0F2440;color:#fff;padding:6px 14px;font-size:15px;display:flex;align-items:center}
+.rf-td{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:18px 0;color:#fff}
+.rf-ic{font-size:120px;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25));animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.rf-td h1{margin:0;font:800 64px 'HD Bricolage Grotesque';color:#fff}.rf-td h1 small{font-size:22px;font-weight:600}.rf-td p{margin:4px 0;font-size:17px;color:#EAF3FC}
+.rf-7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.rf-d{background:rgba(255,255,255,.92);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 6px 16px rgba(15,36,64,.15)}.rf-d.on{border-color:#E8392B}
+.rf-d .w{font-size:34px}.rf-d .a{font:800 20px 'HD Bricolage Grotesque'}.rf-d small{display:block;color:#4A6280}
+.rf-g{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-top:18px}
+.rf-p{background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(15,36,64,.1)}.rf-p h2{margin:0 0 8px;font:800 19px 'HD Bricolage Grotesque';color:#0F2440}
+.rf-rv{border-left:5px solid #9FB6CF;padding:8px 10px;margin:8px 0;background:#F5F9FD;border-radius:0 8px 8px 0;cursor:pointer;font-size:15px}.rf-rv.st{border-color:#E8392B;background:#FFF1EF}.rf-rv.on{outline:2px solid #0F2440}.rf-rv.ok{opacity:.6}
+.rf-rv .h{display:flex;justify-content:space-between;gap:8px;font-weight:700}.rf-rv .s{color:#E8A317;letter-spacing:1px}
+.rf-tp{background:#0F2440;color:#fff;border-radius:10px;padding:12px}.rf-tp textarea{width:100%;box-sizing:border-box;font:17px/1.55 'HD Inter',sans-serif;background:#0F2440;color:#fff;border:1px solid #3E5A80;border-radius:8px;padding:10px}
+.rf-ck{font-size:14px;margin-top:6px;line-height:1.7}.rf-ck .y{color:#7CE3A1}.rf-ck .n{color:#FF9C92}
+.rf-b{all:unset;cursor:pointer;padding:8px 13px;border-radius:8px;background:#E8392B;color:#fff;font-weight:700;font-size:14px}.rf-b.o{background:#fff;color:#0F2440;border:1px solid #0F2440}.rf-b.l{background:transparent;color:#fff;border:1px solid #fff}
+.rf-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.rf-f{all:unset;cursor:pointer;font-size:14px;padding:4px 10px;border-radius:12px;border:1px solid #9FB6CF}.rf-f.on{background:#0F2440;color:#fff}
+small{font-size:14px}
+@media(max-width:820px){.rf-g{grid-template-columns:1fr}.rf-7{grid-template-columns:repeat(4,1fr)}.rf-td h1{font-size:44px}.rf-ic{font-size:80px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard focus for existing interactive cards. */
+.rf-rv[data-r]:focus-visible,.rf-d[data-day]:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}

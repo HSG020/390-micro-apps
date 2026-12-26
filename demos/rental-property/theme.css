@@ -1,0 +1,26 @@
+/* KeyHook — walnut key cabinet with brass hooks and cardboard key tags */
+body.px.kh{margin:0;min-height:100vh;background:#ECE6DC;color:#2A231D;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.kh-w{max-width:1220px;margin:0 auto;padding:16px 14px 40px}.kh-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.kh-w h1{margin:0;font:600 34px 'HD Lora',var(--zh-serif,serif);color:#6B3F1F}.kh-w header>span{font-size:15px;color:#6E6458}.kh-day{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:15px}
+.kh-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.kh-sum>div{background:#fff;border-radius:10px;padding:10px 12px}.kh-sum span{display:block;font-size:14px;color:#6E6458}.kh-sum b{font:700 22px 'HD JetBrains Mono',monospace}.kh-sum .bad b{color:#A93226}
+.kh-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}.kh-g>*{min-width:0}
+.kh-cab{background:linear-gradient(90deg,#5A3820,#7A5030 50%,#5A3820);border-radius:12px;padding:18px;box-shadow:inset 0 0 0 6px #4A2E19}
+.kh-hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+.kh-hook{position:relative;display:flex;flex-direction:column;align-items:center;background:none;border:0;cursor:pointer;padding:0 0 4px;min-height:190px;font:inherit;color:#2A231D}
+.kh-pin{width:14px;height:14px;border-radius:50%;background:#D7B26A;box-shadow:0 2px 0 #8C6A2E}.kh-ring{width:26px;height:26px;border:3px solid #CFCFCF;border-radius:50%;margin-top:-4px}
+.kh-key{width:10px;height:44px;background:#C9A24B;border-radius:5px 5px 2px 2px;margin-top:-4px;box-shadow:6px 30px 0 -3px #C9A24B}
+.kh-tag{margin-top:6px;width:100%;max-width:150px;background:#F3E7CE;border-radius:4px;padding:8px 6px;font-size:14px;text-align:center;border-top:4px solid #2E7D4F;overflow-wrap:anywhere}.kh-tag b{display:block;font:700 18px 'HD JetBrains Mono',monospace}.kh-tag small{display:block;font-size:14px;color:#6E6458}
+.kh-tag.due{border-top-color:#C88A1A}.kh-tag.late{border-top-color:#C0392B;background:#F7DCD5}.kh-tag.vac{border-top-color:#8A8178;background:#DED6CA;color:#5A5148}
+.kh-hook.sel .kh-tag{outline:3px solid #F2D27A}.kh-hook:focus-visible .kh-tag{outline:3px solid #fff}
+.kh-card{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.kh-card h2{margin:0;font:600 21px 'HD Lora',var(--zh-serif,serif)}
+.kh-card label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#6E6458}.kh-card input,.kh-card select{font:15px 'HD JetBrains Mono',monospace;padding:7px 9px;border:1px solid #D8CDBE;border-radius:8px;min-width:0;background:#fff;color:#2A231D}
+.kh-meters,.kh-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.kh-meters label,.kh-row label{flex:1 1 110px}
+.kh-bill{width:100%;border-collapse:collapse;font-size:15px}.kh-bill td{padding:6px 2px;border-bottom:1px dashed #E2D8C9}.kh-bill td:last-child{text-align:right;font-family:'HD JetBrains Mono',monospace}.kh-bill .t td{font-weight:700;border-bottom:0}
+.kh-tone{display:flex;gap:6px}.kh-chip{background:#F5EFE6;border:1px solid #D8CDBE;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;color:#2A231D}.kh-chip.on{background:#6B3F1F;color:#fff;border-color:#6B3F1F}
+.kh-note{margin:0;background:#FBF7F0;border-left:4px solid #C9A24B;padding:9px 11px;font:15px/1.6 'HD Lora',var(--zh-serif,serif)}
+.kh-ok{margin:0;background:#E3F1E6;color:#256B34;border-radius:8px;padding:7px 10px;font-size:15px}.kh-err{margin:0;background:#FBE1DC;color:#8E2A1D;border-radius:8px;padding:7px 10px;font-size:14px}
+.kh-out{border-top:1px solid #EEE5D8;padding-top:8px;font-size:15px}.kh-out summary{cursor:pointer;font-weight:600}.kh-out>*{margin-top:8px}.kh-out p{margin:8px 0}
+.kh-btns{display:flex;gap:6px;flex-wrap:wrap}.kh-b{background:#6B3F1F;color:#fff;border:0;border-radius:8px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.kh-b.o{background:#fff;color:#2A231D;border:1px solid #D8CDBE}
+@media (max-width:860px){.kh-g{grid-template-columns:1fr}.kh-day{margin-left:0}.kh-hooks{gap:14px 8px}.kh-cab{padding:12px}}
+
+.kh-tag.unread{border-top-color:#5276A8;background:#E3ECF9}

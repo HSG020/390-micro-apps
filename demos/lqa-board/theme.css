@@ -1,0 +1,27 @@
+/* LQA Board — gamified kanban skeleton: game HUD (level, XP bar, combo) across the top, four columns of bug cards with severity gems, quest log on the side. Charcoal + crimson + gold, Bebas Neue */
+body.px.lq{margin:0;min-height:100vh;background:#17151A radial-gradient(ellipse at top,#2A1F2A,transparent 60%);color:#EDE6DA;font-family:'HD Inter',var(--zh-sans)}
+.lq-hud{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:14px 20px;background:linear-gradient(#231C24,#1B171D);border-bottom:2px solid #E11D48}
+.lq-hud h1{font:400 34px/1 'HD Bebas Neue';letter-spacing:.06em;margin:0;color:#FBBF24;text-shadow:0 2px 0 #7F1D1D}
+.lq-lv{display:flex;align-items:center;gap:10px;font:400 22px 'HD Bebas Neue';letter-spacing:.05em}.lq-lv b{width:44px;height:44px;border-radius:50%;background:#E11D48;display:grid;place-items:center;font-size:24px;color:#fff;box-shadow:0 0 0 3px #FBBF24}
+.lq-xp{width:220px;height:14px;background:#0E0C10;border:2px solid #FBBF24;border-radius:8px;overflow:hidden}.lq-xp i{display:block;height:100%;background:repeating-linear-gradient(45deg,#FBBF24 0 8px,#F59E0B 8px 16px);transition:width .5s}
+.lq-cb{font:400 22px 'HD Bebas Neue';color:#F472B6}.lq-sp{flex:1}
+.lq-b{all:unset;cursor:pointer;font:400 18px 'HD Bebas Neue';letter-spacing:.06em;padding:8px 14px;border-radius:6px;background:#E11D48;color:#fff;box-shadow:0 3px 0 #7F1D1D}.lq-b:active{transform:translateY(3px);box-shadow:none}.lq-b.g{background:#2E2732;box-shadow:0 3px 0 #0E0C10}.lq-b.s{font-size:15px;padding:4px 9px}
+.lq-main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;padding:16px 20px 100px}.lq-main>*{min-width:0}
+.lq-board{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;overflow-x:auto;align-items:start}
+.lq-col{background:#211C24;border:1px solid #3A3140;border-radius:10px;padding:10px;min-height:300px}.lq-col h2{color:#EDE6DA;font:400 22px 'HD Bebas Neue';letter-spacing:.06em;margin:0 0 10px;display:flex;justify-content:space-between}
+.lq-card{background:#2C2530;border-radius:8px;padding:10px;margin-bottom:10px;border-left:5px solid var(--sv);font-size:14px;animation:lqpop .25s}
+@keyframes lqpop{from{transform:scale(.9);opacity:0}}
+.lq-card .h{display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap}.lq-gem{width:12px;height:12px;transform:rotate(45deg);background:var(--sv);flex:none}
+.lq-card code{background:#17151A;padding:1px 5px;border-radius:4px;color:#FBBF24;font-size:14px}.lq-card .tx{margin:6px 0;color:#CFC6BA;word-break:break-word}
+.lq-card .ac{display:flex;gap:6px;flex-wrap:wrap}
+.lq-side{background:#211C24;border:1px solid #3A3140;border-radius:10px;padding:14px;font-size:14px;align-self:start}.lq-side h3{font:400 22px 'HD Bebas Neue';letter-spacing:.06em;margin:0 0 8px;color:#FBBF24}
+.lq-q{padding:6px 0;border-bottom:1px dashed #3A3140}.lq-q.d{color:#86EFAC}
+.lq-flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.lq-flt button{all:unset;cursor:pointer;padding:5px 10px;border-radius:14px;background:#2E2732;font-size:14px}.lq-flt button.on{background:#FBBF24;color:#17151A;font-weight:700}
+.lq-pop{position:fixed;left:50%;top:90px;transform:translateX(-50%);font:400 40px 'HD Bebas Neue';color:#FBBF24;text-shadow:0 3px 0 #7F1D1D;pointer-events:none;animation:lqup 1s forwards;z-index:30}
+@keyframes lqup{to{transform:translate(-50%,-50px);opacity:0}}
+.lq-empty{color:#8F8595;font-size:14px;text-align:center;padding:20px 6px}
+.lq-ed textarea{width:100%;box-sizing:border-box;font:15px var(--ui-font);padding:8px;min-height:80px}
+small{font-size:14px}
+@media(max-width:1000px){.lq-main{grid-template-columns:1fr}.lq-board{grid-template-columns:repeat(4,minmax(240px,1fr))}}
+@media(max-width:640px){.lq-xp{width:140px}.lq-hud{padding:12px}.lq-main{padding:12px 12px 90px}.lq-board{grid-template-columns:1fr;overflow:visible}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

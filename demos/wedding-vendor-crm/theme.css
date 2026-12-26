@@ -1,0 +1,31 @@
+/* InviteBox — lacquer red invitation box, gold foil 囍 cards, ivory inside pages */
+html body.px.wv{--ui-ink:#3B1518;--ui-bg:#F8F1E7;margin:0;min-height:100vh;background:#F8F1E7;color:#3B1518;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.wv-wrap{max-width:1240px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:14px}
+.wv-h{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.wv-h>div{flex:1 1 300px}.wv-h h1{margin:0;font:700 44px/1 'HD Cormorant Garamond','HD Lora',serif;color:#A8202B}.wv-h p{margin:6px 0 0;font-size:15px;color:#6E4A47}
+.wv-nav{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px;flex-wrap:wrap}.wv-nav button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;color:#6E4A47}.wv-nav button[aria-pressed=true]{background:#A8202B;color:#F6D58E}
+.wv-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wv-kpi div{background:#fff;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}.wv-kpi b{font:700 26px 'HD Cormorant Garamond',serif;color:#A8202B}.wv-kpi span{font-size:14px;color:#6E4A47}
+.wv-box{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:linear-gradient(#B3262F,#8E1A23);border-radius:14px;padding:12px;box-shadow:inset 0 0 0 4px #D9A84A,0 8px 0 #5E1016}
+.wv-slot{background:#7A151D;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:inset 0 3px 8px #0005}.wv-slot h3{margin:0;font-size:14px;color:#F6D58E;letter-spacing:.5px}
+.wv-none{margin:0;font-size:14px;color:#E9C3B4;text-align:center;padding:10px 0}
+.wv-inv{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wv-front{all:unset;cursor:pointer;box-sizing:border-box;position:relative;background:linear-gradient(135deg,#C8343D,#A8202B);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:3px;color:#FCEBD0;box-shadow:inset 0 0 0 2px #D9A84A;min-width:0}.wv-front b{font-size:15px;color:#F6D58E;overflow-wrap:anywhere}.wv-front small{font-size:14px}
+.wv-inv.sel .wv-front{box-shadow:inset 0 0 0 2px #D9A84A,0 0 0 3px #F6D58E}.wv-inv.cf .wv-front{box-shadow:inset 0 0 0 2px #D9A84A,0 0 0 3px #FF6B6B}
+.wv-xi{font:700 22px var(--zh-serif,serif);color:#F6D58E;line-height:1}.wv-xi.big{font-size:56px;color:#A8202B;align-self:center}
+.wv-seal{font-style:normal;align-self:flex-start;background:#FFE3E0;color:#A8202B;font-size:14px;font-weight:800;border-radius:4px;padding:1px 6px;transform:rotate(-4deg)}
+.wv-mv{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}.wv-mv .wv-lk{color:#F6D58E;font-size:14px}
+.wv-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#FFFDF7;border-radius:12px;box-shadow:0 0 0 6px #A8202B,0 10px 24px #0002;overflow:hidden}
+.wv-pg{padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}.wv-pg.l{border-right:2px dashed #E5CFA8;text-align:left}.wv-pg h2{margin:0;font:700 30px 'HD Cormorant Garamond',serif;color:#A8202B;text-align:center}.wv-pg h3{margin:6px 0 0;font-size:16px;color:#A8202B}.wv-pg p{margin:0;font-size:14px}.wv-pg>p:not(.wv-err){text-align:center}.wv-cd{font-weight:800;font-size:16px!important;color:#3B1518}
+.wv-pg label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;flex-wrap:wrap}.wv-pg select,.wv-new input,.wv-new select{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #E5CFA8;border-radius:8px;box-sizing:border-box;min-width:0;max-width:100%}
+.wv-shots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.wv-shots label{font-weight:400}
+.wv-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wv-pk button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px;border-radius:8px;background:#FBF3E4;font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:2px}.wv-pk small{font-size:14px;font-weight:400}.wv-pk button[aria-pressed=true]{background:#A8202B;color:#F6D58E}
+.wv-adds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.wv-adds label{font-weight:400}
+.wv-q{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.wv-q li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;padding:6px 0;border-bottom:1px dashed #E5CFA8}.wv-q li span{flex:1 1 140px}.wv-q b{font-size:16px}.wv-q em{font-style:normal;font-size:14px;color:#6E4A47}.wv-q em.ok{color:#2E7D4F;font-weight:800}.wv-q li.late{background:#FFF0EE}
+.wv-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.wv-new .wv-row label{flex:1 1 140px}
+.wv-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.wv-card h2{margin:0;font:700 24px 'HD Cormorant Garamond',serif;color:#A8202B}.wv-new label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.wv-cal{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.wv-cal li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}.wv-cal b{font:700 22px 'HD Cormorant Garamond',serif;color:#A8202B;width:30px}.wv-cal span{color:#6E4A47}.wv-cal em{font-style:normal;margin-left:auto;font-weight:800}.wv-cal em.bad{color:#C62828}.wv-cal em.ok{color:#2E7D4F}
+.wv-b{all:unset;cursor:pointer;box-sizing:border-box;background:#A8202B;color:#F6D58E;font-size:14px;font-weight:700;padding:8px 14px;border-radius:9px;text-align:center;align-self:flex-start}.wv-b.o{background:#fff;color:#A8202B;box-shadow:inset 0 0 0 2px #A8202B}
+.wv-lk{all:unset;cursor:pointer;font-size:14px;color:#A8202B;text-decoration:underline}
+.wv-err{margin:0;font-size:14px;color:#C62828;font-weight:700}.wv-note{margin:0;font-size:14px;color:#6E4A47}.wv-empty{margin:0;font-size:14px;background:#fff;border-radius:12px;padding:16px;text-align:center}
+.wv-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:1000px){.wv-box{grid-template-columns:repeat(2,minmax(0,1fr))}.wv-open{grid-template-columns:1fr}.wv-pg.l{border-right:0;border-bottom:2px dashed #E5CFA8}}
+@media(max-width:520px){.wv-box{grid-template-columns:1fr}.wv-kpi{grid-template-columns:1fr}.wv-pk,.wv-adds{grid-template-columns:1fr}.wv-h h1{font-size:36px}}

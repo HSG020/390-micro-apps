@@ -1,0 +1,28 @@
+/* FlapMenu — split-flap departures-board skeleton: a black board with yellow split-flap characters; each row is a dish "departing" to three delivery channels with per-channel price and status (ON TIME = synced, BOARDING = pending, DELAYED = drift, CANCELLED = sold out); a control strip under the board edits the master menu. Black/amber, Space Mono + Inter */
+body.px.mfl{margin:0;min-height:100vh;background:#0B0B0C;color:#EDE6D3;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.mf-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.mf-h{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;border-bottom:3px solid #F5B70A;padding-bottom:8px}.mf-h h1{margin:0;font:700 30px 'HD Space Mono';color:#F5B70A;letter-spacing:.06em}.mf-h .c{font:700 22px 'HD Space Mono';color:#EDE6D3}
+.mf-bd{margin-top:12px;background:#151517;border-radius:6px;padding:8px;overflow-x:auto}
+.mf-tb{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:860px}
+.mf-tb th{font:700 14px 'HD Space Mono';color:#9B9583;text-align:left;padding:4px 8px;letter-spacing:.08em}
+.mf-tb td{padding:0 4px;vertical-align:middle}.mf-tb tr.r{cursor:pointer}.mf-tb tr.r.on td{background:#26221A}
+.fl{display:inline-flex;gap:2px}.fl i{font:700 18px/30px 'HD Space Mono';font-style:normal;width:17px;height:30px;text-align:center;background:linear-gradient(#232326 50%,#1B1B1D 50%);color:#F5E7B5;border-radius:2px;position:relative}
+.fl i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.fl.y i{color:#F5B70A}.fl.g i{color:#5BD17A}.fl.r i{color:#FF6B5B}.fl.b i{color:#7FB8FF}
+.fl.go i{animation:flip .45s steps(3) both}.fl.go i:nth-child(2n){animation-delay:.06s}.fl.go i:nth-child(3n){animation-delay:.12s}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+.mf-zh{font:600 16px var(--zh-sans,sans-serif);color:#F5E7B5}
+.mf-ct{margin-top:14px;display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.mf-p{background:#18181A;border:1px solid #2B2B2F;border-radius:6px;padding:12px}.mf-p h2{font:700 16px 'HD Space Mono';color:#F5B70A;margin:0 0 8px;letter-spacing:.06em}
+.mf-p label{display:block;font-size:14px;color:#B7B09C;margin:6px 0}.mf-p input,.mf-p select{background:#0B0B0C;color:#EDE6D3;border:1px solid #3A3A3F;border-radius:4px;padding:6px 8px;font:15px 'HD Space Mono';width:110px}
+.mf-b{all:unset;cursor:pointer;padding:8px 14px;background:#F5B70A;color:#0B0B0C;font:700 14px 'HD Space Mono';border-radius:4px;letter-spacing:.04em}.mf-b.o{background:transparent;color:#F5B70A;border:1px solid #F5B70A}
+.mf-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.mf-lg{font-size:14px;color:#B7B09C;line-height:1.7}
+.mf-er{color:#FF6B5B;font-size:14px;min-height:18px}
+.mf-ev{font:14px/1.6 'HD Space Mono';color:#B7B09C;max-height:170px;overflow:auto}
+small{font-size:14px}
+@media(max-width:800px){.mf-ct{grid-template-columns:1fr}.mf-h h1{font-size:24px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard business controls */
+.mf-select{border:0;background:transparent;color:inherit;text-align:left;padding:4px 0;font:inherit;cursor:pointer;min-height:36px}.mf-select:focus-visible{outline:3px solid #FACC15;outline-offset:3px}

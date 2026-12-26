@@ -1,0 +1,57 @@
+/* MeepleShelf (redo of MeepleHouse) — a board-game café front desk built around the game cabinet. The cabinet shows
+   box spines on shelves (out = empty slot with a table tag); the floor plan shows tables (free / seated / booked).
+   Seat a walk-in or a booking on a table (bookings conflict-checked by 2-hour overlap), lend a game from the cabinet to
+   a table, and on return run a parts check (missing pieces get logged and flag the box). Checkout bills ¥25 per person
+   per hour (started hour rounds up). CSV. Café, games and bills are fictional; payments simulated. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$,H=36e5,RATE=25;
+var GAMES=[['g1',LL('卡坦岛','Catan'),'#C8553D',4],['g2',LL('璀璨宝石','Splendor'),'#2E6E8E',4],['g3',LL('阿瓦隆','Avalon'),'#4B3F72',10],['g4',LL('车票之旅','Ticket to Ride'),'#B8862B',5],['g5',LL('狼人杀','Werewolf'),'#2F2F2F',12],['g6',LL('卡卡颂','Carcassonne'),'#5E8C31',5],['g7',LL('UNO','UNO'),'#D7263D',10],['g8',LL('拼布艺术','Patchwork'),'#A0522D',2],['g9',LL('花砖物语','Azul'),'#1F7A8C',4]];
+var TABLES=[['t1',2,12,12],['t2',4,40,12],['t3',4,68,12],['t4',6,20,58],['t5',6,56,58],['t6',8,84,52]];
+function seed(){ var n=Date.now(); return {view:'desk',sel:'t2',tb:{t2:{n:3,since:n-1.4*H,game:'g2',who:LL('散客','Walk-in')},t4:{n:5,since:n-0.5*H,game:'g3',who:LL('周六读书会','Book club')}},
+ bk:[{id:'k1',tb:'t6',at:n+1*H,n:7,who:LL('陈先生','Mr Chen')},{id:'k2',tb:'t3',at:n+3*H,n:4,who:LL('林小姐','Ms Lin')}],flag:{g4:LL('少 2 张车票卡','2 train cards missing')},bills:[],err:null,chk:null}; }
+var st=PX.store('meepleshelf',seed,1),S=st.s; function save(){ st.save(); }
+var ERR={n:LL('人数 1–8，且不能超过桌子座位数。','Party size 1–8 and no more than the table seats.'),b:LL('名字 1–12 个字，时间填 HH:MM。','Name 1–12 characters; time as HH:MM.'),o:LL('和这张桌的已有预约重叠（2 小时内）。','Overlaps an existing booking at this table (within 2 hours).'),s:LL('先选一张空桌。','Select a free table first.')};
+function errP(c){ return S.err&&c.indexOf(S.err)>=0?'<p class="ms-err" role="alert">'+T(ERR[S.err])+'</p>':''; }
+function G(id){ return GAMES.filter(function(g){ return g[0]===id; })[0]; }
+function TB(id){ return TABLES.filter(function(t){ return t[0]===id; })[0]; }
+function outAt(gid){ for(var k in S.tb) if(S.tb[k].game===gid) return k; return null; }
+function hrs(o){ return Math.max(1,Math.ceil((Date.now()-o.since)/H)); }
+function hm(t){ return new Date(t).toTimeString().slice(0,5); }
+function nextBk(tid){ return S.bk.filter(function(b){ return b.tb===tid; }).sort(function(a,b){ return a.at-b.at; })[0]; }
+function cabinet(){ var rows=[GAMES.slice(0,5),GAMES.slice(5)];
+ return '<div class="ms-cab">'+rows.map(function(r){ return '<div class="ms-shelf">'+r.map(function(g){ var o=outAt(g[0]),fl=S.flag[g[0]]; return o?'<div class="ms-gap" title="'+L('借出到 ','Out at ')+o.toUpperCase()+'"><span>'+o.toUpperCase()+'</span></div>':'<button class="ms-box'+(fl?' fl':'')+'" style="--c:'+g[2]+'" data-lend="'+g[0]+'"><span>'+esc(T(g[1]))+'</span>'+(fl?'<i>!</i>':'')+'</button>'; }).join('')+'</div>'; }).join('')+'</div><p class="ms-mut">'+L('点书脊把游戏借给当前选中的桌；“!” 表示缺件。','Tap a spine to lend it to the selected table; “!” means missing pieces.')+'</p>'; }
+function floor(){ return '<div class="ms-floor">'+TABLES.map(function(t){ var o=S.tb[t[0]],b=nextBk(t[0]),soon=b&&b.at-Date.now()<2*H; return '<button class="ms-tb s'+t[1]+(o?' busy':soon?' bk':'')+(S.sel===t[0]?' on':'')+'" style="left:'+t[2]+'%;top:'+t[3]+'%" data-sel="'+t[0]+'"><b>'+t[0].toUpperCase()+'</b><small>'+(o?o.n+'/'+t[1]+' · '+hrs(o)+'h':soon?L('预约 ','Booked ')+hm(b.at):t[1]+L(' 座',' seats'))+'</small>'+(o&&o.game?'<i style="background:'+G(o.game)[2]+'"></i>':'')+'</button>'; }).join('')+'</div>'; }
+function panel(){ var t=TB(S.sel),o=S.tb[S.sel],b=nextBk(S.sel);
+ if(S.chk) { var g=G(S.chk.g); return '<section class="ms-card"><h2>'+L('归还清点 · ','Parts check · ')+esc(T(g[1]))+'</h2><p class="ms-mut">'+L('对照盒内清单逐项确认。','Check the contents list item by item.')+'</p>'+[LL('版图/卡牌齐全','Boards and cards complete'),LL('棋子数量对得上','All pieces counted'),LL('说明书在盒内','Rulebook in the box')].map(function(x,i){ return '<label class="ms-ck"><input type="checkbox" data-pc="'+i+'"'+(S.chk.ok[i]?' checked':'')+'> '+T(x)+'</label>'; }).join('')+'<label class="ms-f">'+L('缺件说明（如有）','Missing pieces (if any)')+'<input id="cM" maxlength="40" value="'+esc(S.chk.m||'')+'"></label><div class="ms-row"><button class="ms-b" data-act="ret">'+L('确认归还上架','Return to shelf')+'</button><button class="ms-lk" data-act="nochk">'+L('返回','Back')+'</button></div></section>'; }
+ return '<section class="ms-card"><h2>'+S.sel.toUpperCase()+' · '+t[1]+L(' 座',' seats')+'</h2>'+(o?'<p>'+esc(T(o.who))+' · '+o.n+L(' 人',' people')+' · '+L('入座 ','since ')+hm(o.since)+'</p><p>'+L('在玩：','Playing: ')+(o.game?esc(T(G(o.game)[1]))+' <button class="ms-lk" data-act="back">'+L('归还','Return')+'</button>':L('无（点柜子里的游戏借出）','nothing — tap a game in the cabinet'))+'</p><div class="ms-bill"><span>'+o.n+L(' 人 × ',' × ')+hrs(o)+L(' 小时 × ¥',' h × ¥')+RATE+'</span><b>¥'+o.n*hrs(o)*RATE+'</b></div><button class="ms-b" data-act="pay"'+(o.game?' disabled':'')+'>'+(o.game?L('先归还游戏再结账','Return the game before checkout'):L('结账（模拟）','Check out (simulated)'))+'</button>'
+ :'<form id="msW" class="ms-row" novalidate><label class="ms-f">'+L('散客人数','Walk-in party')+'<input id="wN" inputmode="numeric" value="2"></label><button class="ms-b">'+L('入座','Seat')+'</button></form>'+(b?'<p class="ms-mut">'+L('下一个预约：','Next booking: ')+esc(T(b.who))+' '+hm(b.at)+' · '+b.n+L(' 人',' people')+' <button class="ms-lk" data-seatbk="'+b.id+'">'+L('到店入座','Arrived — seat')+'</button></p>':''))+errP(['n','s'])+'</section>'; }
+function desk(){ return '<div class="ms-main"><section class="ms-card"><h2>'+L('游戏柜','Game cabinet')+'</h2>'+cabinet()+'<h2>'+L('大厅','Floor')+'</h2>'+floor()+'</section><aside class="ms-side">'+panel()+'</aside></div>'; }
+function book(){ return '<div class="ms-main"><section class="ms-card"><h2>'+L('今日预约','Today’s bookings')+'</h2>'+(S.bk.length?'<ul class="ms-list">'+S.bk.slice().sort(function(a,b){ return a.at-b.at; }).map(function(b){ return '<li><b>'+hm(b.at)+'</b><span>'+b.tb.toUpperCase()+' · '+esc(T(b.who))+' · '+b.n+L(' 人',' people')+'</span><button class="ms-lk" data-delbk="'+b.id+'">'+L('取消','Cancel')+'</button></li>'; }).join('')+'</ul>':'<p class="ms-mut">'+L('今天没有预约。','No bookings today.')+'</p>')
+ +'<h2>'+L('结账记录','Bills')+'</h2>'+(S.bills.length?'<ul class="ms-list">'+S.bills.map(function(x){ return '<li><b>'+x.tb.toUpperCase()+'</b><span>'+x.n+L(' 人 × ',' × ')+x.h+'h</span><b>¥'+x.a+'</b></li>'; }).join('')+'</ul>':'<p class="ms-mut">'+L('还没有结账。','No bills yet.')+'</p>')+'<h2>'+L('缺件登记','Missing parts')+'</h2>'+(Object.keys(S.flag).length?'<ul class="ms-list">'+Object.keys(S.flag).map(function(g){ return '<li><span>'+esc(T(G(g)[1]))+' · '+esc(T(S.flag[g]))+'</span><button class="ms-lk" data-fix="'+g+'">'+L('已补齐','Fixed')+'</button></li>'; }).join('')+'</ul>':'<p class="ms-mut">'+L('所有游戏完整。','All games complete.')+'</p>')+'</section>'
+ +'<form id="msB" class="ms-card" novalidate><h2>'+L('新预约','New booking')+'</h2><label class="ms-f">'+L('名字','Name')+'<input id="bW" maxlength="20"></label><label class="ms-f">'+L('时间','Time')+'<input id="bT" placeholder="19:30"></label><label class="ms-f">'+L('人数','Party')+'<input id="bN" inputmode="numeric" value="4"></label><label class="ms-f">'+L('桌','Table')+'<select id="bTb">'+TABLES.map(function(t){ return '<option value="'+t[0]+'">'+t[0].toUpperCase()+' · '+t[1]+L(' 座',' seats')+'</option>'; }).join('')+'</select></label><button class="ms-b">'+L('预约','Book')+'</button>'+errP(['b','o','n'])+'</form></div>'; }
+function paint(){ var tabs=[['desk',L('前台','Desk')],['book',L('预约与账单','Bookings & bills')]];
+ $('#app').innerHTML=PX.ribbon(L('桌游店、游戏与账单均为虚构；支付为模拟','Café, games and bills are fictional; payments simulated'))+'<div class="ms-wrap"><header class="ms-h"><div><h1>MeepleShelf</h1><p>'+L('游戏柜和桌位放在一张图上，借出、清点、计时一起管','Cabinet and tables on one screen — lend, check and bill together')+'</p></div><nav class="ms-tabs">'+tabs.map(function(t){ return '<button aria-pressed="'+(S.view===t[0])+'" data-view="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</nav></header>'
+ +(S.view==='book'?book():desk())+'<div class="ms-foot"><button class="ms-b o" data-act="csv">'+L('导出 CSV','Export CSV')+'</button><button class="ms-lk" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div>'; }
+document.addEventListener('change',function(e){ var c=e.target.closest('[data-pc]'); if(c&&S.chk){ S.chk.ok[+c.dataset.pc]=c.checked; save(); } });
+document.addEventListener('input',function(e){ if(e.target.id==='cM'&&S.chk) S.chk.m=e.target.value; });
+document.addEventListener('submit',function(e){ e.preventDefault(); S.err=null; var f=e.target.id;
+ if(f==='msW'){ var n=$('#wN').value.trim(); if(!/^\d$/.test(n)||+n<1||+n>TB(S.sel)[1]) S.err='n'; else { S.tb[S.sel]={n:+n,since:Date.now(),game:null,who:LL('散客','Walk-in')}; PX.toast(L('已入座，开始计时','Seated — timer started')); } }
+ if(f==='msB'){ var w=$('#bW').value.trim(),tm=$('#bT').value.trim(),bn=$('#bN').value.trim(),tb=$('#bTb').value,m=/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(tm);
+  if(!w||Array.from(w).length>12||!m) S.err='b'; else if(!/^\d$/.test(bn)||+bn<1||+bn>TB(tb)[1]) S.err='n'; else { var d=new Date(); d.setHours(+m[1],+m[2],0,0); var at=d.getTime(); if(S.bk.some(function(b){ return b.tb===tb&&Math.abs(b.at-at)<2*H; })) S.err='o'; else { S.bk.push({id:PX.uid('k'),tb:tb,at:at,n:+bn,who:LL(w,w)}); PX.toast(L('预约成功','Booked')); } } }
+ save(); paint(); });
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var t=ev.target.closest('[data-view],[data-act],[data-sel],[data-lend],[data-seatbk],[data-delbk],[data-fix]'); if(!t||t.disabled) return; var d=t.dataset,o=S.tb[S.sel]; S.err=null;
+ if(d.view) S.view=d.view; else if(d.sel){ S.sel=d.sel; S.chk=null; }
+ else if(d.lend){ if(!o) S.err='s'; else { if(o.game) return; o.game=d.lend; PX.toast(L('已借出','Lent out')); } }
+ else if(d.seatbk){ var b=S.bk.filter(function(x){ return x.id===d.seatbk; })[0]; S.tb[b.tb]={n:b.n,since:Date.now(),game:null,who:b.who}; S.bk=S.bk.filter(function(x){ return x!==b; }); }
+ else if(d.delbk) S.bk=S.bk.filter(function(x){ return x.id!==d.delbk; });
+ else if(d.fix) delete S.flag[d.fix];
+ else if(d.act==='back') S.chk={g:o.game,ok:[false,false,false],m:''};
+ else if(d.act==='nochk') S.chk=null;
+ else if(d.act==='ret'){ var m=(S.chk.m||'').trim(); if(m||!S.chk.ok.every(Boolean)) S.flag[S.chk.g]=m?LL(m,m):LL('清点未通过','Check not passed'); o.game=null; S.chk=null; PX.toast(L('已上架','Back on the shelf')); }
+ else if(d.act==='pay'){ var h=hrs(o); S.bills.unshift({tb:S.sel,n:o.n,h:h,a:o.n*h*RATE}); delete S.tb[S.sel]; PX.toast(L('已结账（模拟）','Checked out (simulated)')); }
+ else if(d.act==='csv'){ PX.csv('meepleshelf.csv',[[L('桌','Table'),L('人数','Party'),L('小时','Hours'),L('金额','Amount')]].concat(S.bills.map(function(x){ return [x.tb.toUpperCase(),x.n,x.h,x.a]; }),[[''],[L('游戏','Game'),L('状态','Status'),L('缺件','Missing')]],GAMES.map(function(g){ var oa=outAt(g[0]); return [T(g[1]),oa?L('借出 ','out ')+oa.toUpperCase():L('在柜','on shelf'),S.flag[g[0]]?T(S.flag[g[0]]):'']; }))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('桌位、预约、账单和游戏柜回到示例。','Tables, bookings, bills and cabinet return to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ else return; save(); paint(); });
+HD.onLang(function(){ S=st.s; paint(); }); paint();
+})();

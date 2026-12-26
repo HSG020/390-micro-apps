@@ -1,0 +1,38 @@
+/* LanternString — a ritual plan for spending a holiday alone, drawn as a string of paper lanterns across a night sky. Pick the holiday (Spring Festival, Mid-Autumn, birthday, Christmas); each lantern is one small ritual (cook one proper dish, call someone, a walk at dusk, write next year's wish…). Light a lantern when done; add, reorder or remove your own; a "tonight" timeline orders them by time; copy a short note to share. Progress, CSV export, restore demo. Fictional sample; stays on this device. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$;
+var HOL={cny:[LL('春节','Spring Festival'),'#D62828'],moon:[LL('中秋','Mid-Autumn'),'#F4A300'],bday:[LL('生日','Birthday'),'#E0569B'],xmas:[LL('圣诞','Christmas'),'#2E8B57']};
+var BASE={cny:[['10:00',LL('贴一副小春联','Put up a small couplet')],['12:00',LL('认真做一道家乡菜','Cook one hometown dish properly')],['16:00',LL('给一个人打视频电话','Video-call someone')],['18:30',LL('天黑前出门走 20 分钟','A 20-minute walk before dark')],['21:00',LL('写下明年的三个愿望','Write three wishes for next year')],['23:50',LL('倒数时泡一杯热茶','A hot tea for the countdown')]],
+ moon:[['15:00',LL('买一块喜欢的月饼','Buy one mooncake you like')],['18:00',LL('做一顿简单晚饭','Make a simple dinner')],['20:00',LL('关灯看月亮 10 分钟','Lights off, watch the moon 10 min')],['21:00',LL('给家里发一张月亮照片','Send home a moon photo')]],
+ bday:[['09:00',LL('早餐加一个蛋','An extra egg for breakfast')],['14:00',LL('给自己买一束花','Buy yourself flowers')],['19:00',LL('点一根蜡烛许愿','Light a candle and wish')],['22:00',LL('写一封给明年自己的信','Letter to next-year me')]],
+ xmas:[['16:00',LL('挂一串小灯','Hang a string of lights')],['18:00',LL('烤点东西','Bake something')],['20:00',LL('看一部老电影','Watch an old film')],['22:00',LL('给三个人发祝福','Send wishes to three people')]]};
+function mk(h){ return BASE[h].map(function(x,i){ return {id:h+i,t:x[0],n:x[1],lit:0}; }); }
+function seed(){ return {h:'cny',lists:{cny:(function(){ var a=mk('cny'); a[0].lit=1; a[1].lit=1; return a; })(),moon:mk('moon'),bday:mk('bday'),xmas:mk('xmas')}}; }
+var st=PX.store('lanternstring',seed,1),S=st.s; function save(){ st.save(); }
+function list(){ return S.lists[S.h]; }
+function sky(){ var a=list(),n=a.length,col=HOL[S.h][1],w=Math.max(640,n*110),h='<svg viewBox="0 0 '+w+' 260" class="ln-sky" role="group" aria-label="'+L('灯笼串','Lantern string')+'"><path d="M0 40 Q'+(w/2)+' 120 '+w+' 40" stroke="#C9B48A" stroke-width="2" fill="none"/>';
+ a.forEach(function(x,i){ var cx=(i+.5)*w/n,cy=40+80*(1-Math.pow((cx-w/2)/(w/2),2)); h+='<g class="ln-l'+(x.lit?' lit':'')+'" data-tog="'+x.id+'" tabindex="0" role="button" aria-pressed="'+!!x.lit+'" aria-label="'+esc(T(x.n))+'"><line x1="'+cx+'" y1="'+(cy-6)+'" x2="'+cx+'" y2="'+(cy+12)+'" stroke="#C9B48A"/><rect x="'+(cx-10)+'" y="'+(cy+10)+'" width="20" height="6" fill="#8A6A2E"/><ellipse cx="'+cx+'" cy="'+(cy+46)+'" rx="30" ry="34" fill="'+(x.lit?col:'#3A3550')+'"/><path d="M'+(cx-14)+' '+(cy+16)+' Q'+(cx-24)+' '+(cy+46)+' '+(cx-14)+' '+(cy+76)+' M'+cx+' '+(cy+12)+' V'+(cy+80)+' M'+(cx+14)+' '+(cy+16)+' Q'+(cx+24)+' '+(cy+46)+' '+(cx+14)+' '+(cy+76)+'" stroke="#0003" fill="none"/><rect x="'+(cx-10)+'" y="'+(cy+78)+'" width="20" height="6" fill="#8A6A2E"/><line x1="'+cx+'" y1="'+(cy+84)+'" x2="'+cx+'" y2="'+(cy+104)+'" stroke="'+(x.lit?col:'#55507A')+'" stroke-width="3"/><text x="'+cx+'" y="'+(cy+52)+'" text-anchor="middle" font-size="16" fill="'+(x.lit?'#fff':'#9A95B8')+'">'+x.t+'</text></g>'; });
+ return h+'</svg>'; }
+function paint(){ var a=list(),lit=a.filter(function(x){return x.lit;}).length,ord=a.slice().sort(function(x,y){return x.t<y.t?-1:1;});
+ $('#app').innerHTML=PX.ribbon(L('示例仪式为虚构；只存在本机','Sample rituals are fictional; stored on this device'))
+ +'<div class="ln-w" style="--acc:'+HOL[S.h][1]+'"><header><h1>LanternString</h1><span>'+L('一个人过节，也挂一串灯','Spending the holiday alone? String up the lanterns anyway')+'</span></header>'
+ +'<nav class="ln-tabs">'+Object.keys(HOL).map(function(k){ return '<button data-h="'+k+'" class="'+(S.h===k?'on':'')+'">'+T(HOL[k][0])+'</button>'; }).join('')+'</nav>'
+ +'<section class="ln-scroll">'+sky()+'</section><p class="ln-prog">'+L('已点亮 '+lit+' / '+a.length+' 盏','Lit '+lit+' of '+a.length)+(lit===a.length&&a.length?' · '+L('全部点亮，节日快乐！','All lit — happy holiday!'):'')+'</p>'
+ +'<div class="ln-g"><div class="ln-card"><h2>'+L('今晚的顺序','Tonight’s order')+'</h2><ol class="ln-tl">'+(ord.length?ord.map(function(x){ var i=a.indexOf(x); return '<li class="'+(x.lit?'done':'')+'"><time>'+x.t+'</time><button class="ln-txt" data-tog="'+x.id+'">'+esc(T(x.n))+'</button><span class="ln-ops"><button data-up="'+i+'" aria-label="'+L('左移','Move left')+'">←</button><button data-dn="'+i+'" aria-label="'+L('右移','Move right')+'">→</button><button data-del="'+x.id+'" aria-label="'+L('删除','Remove')+'">✕</button></span></li>'; }).join(''):'<li class="ln-mute">'+L('还没有灯笼，加一盏吧','No lanterns yet; add one')+'</li>')+'</ol></div>'
+ +'<form id="add" class="ln-card"><h2>'+L('加一盏','Add a lantern')+'</h2><input name="n" maxlength="24" placeholder="'+L('一个小仪式，例如：煮一碗汤圆','A small ritual, e.g. make sweet dumplings')+'"><div class="ln-row"><input name="t" type="time" value="20:00" aria-label="'+L('时间','Time')+'"><button class="ln-b">'+L('挂上','Hang it')+'</button></div><div class="ln-row"><button type="button" class="ln-b o" data-act="share">'+L('复制分享文字','Copy a share note')+'</button><button type="button" class="ln-b o" data-act="csv">'+L('导出 CSV','Export CSV')+'</button><button type="button" class="ln-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></form></div></div>'; }
+function tog(id){ var x=list().filter(function(y){return y.id===id;})[0]; if(!x) return; x.lit=x.lit?0:1; if(x.lit) PX.toast(L('点亮了一盏','One more lantern lit')); save(); paint(); }
+document.addEventListener('keydown',function(e){ var g=e.target.closest&&e.target.closest('g[data-tog]'); if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); tog(g.dataset.tog); } });
+document.addEventListener('submit',function(e){ if(e.target.id!=='add') return; e.preventDefault(); var f=e.target,n=f.n.value.trim(); if(!n){ PX.toast(L('写一个小仪式','Write a small ritual')); return; } if(list().length>=10){ PX.toast(L('一串最多 10 盏','Up to 10 lanterns per string')); return; } list().push({id:PX.uid('l'),t:f.t.value||'20:00',n:n,lit:0}); save(); paint(); });
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=ev.target.closest('[data-tog],[data-h],[data-up],[data-dn],[data-del],[data-act]'); if(!b) return; var d=b.dataset,a=list();
+ if(d.tog){ tog(d.tog); return; }
+ if(d.h) S.h=d.h;
+ else if(d.up!==undefined){ var i=+d.up; if(i>0){ var t=a[i]; a[i]=a[i-1]; a[i-1]=t; } }
+ else if(d.dn!==undefined){ var j=+d.dn; if(j<a.length-1){ var u=a[j]; a[j]=a[j+1]; a[j+1]=u; } }
+ else if(d.del){ S.lists[S.h]=a.filter(function(x){return x.id!==d.del;}); }
+ else if(d.act==='share'){ var txt=L('我今年一个人过'+T(HOL[S.h][0])+'，挂了 '+a.length+' 盏小灯：','Spending '+T(HOL[S.h][0])+' solo with '+a.length+' little lanterns: ')+a.map(function(x){return (x.lit?'✓ ':'○ ')+T(x.n);}).join(L('；','; ')); PX.copy(txt,function(){ PX.toast(L('已复制，不会自动发送','Copied; nothing is sent')); }); return; }
+ else if(d.act==='csv'){ PX.csv('lanternstring.csv',[[L('节日','Holiday'),L('时间','Time'),L('仪式','Ritual'),L('已点亮','Lit')]].concat(a.map(function(x){ return [T(HOL[S.h][0]),x.t,T(x.n),x.lit?'Y':'']; }))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('所有灯笼串恢复为示例。','All strings return to the sample.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ save(); paint(); });
+HD.onLang(function(){ paint(); }); paint();
+})();

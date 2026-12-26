@@ -1,0 +1,20 @@
+/* ColdCheck — clinical ice blue, glass thermometer, logbook grid */
+html body.px.wq{--ui-ink:#1B2A3A;--ui-bg:#EEF5FA;margin:0;min-height:100vh;background:#EEF5FA;color:#1B2A3A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.wq-wrap{max-width:1100px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.wq-h h1{margin:0;font:700 44px/1 'HD Space Grotesk',sans-serif;color:#1D7FB5}.wq-h p{margin:6px 0 0;font-size:15px;color:#4A5D70;max-width:800px}
+.wq-tabs{display:flex;gap:8px;flex-wrap:wrap}.wq-tab{font:inherit;font-size:15px;font-weight:600;cursor:pointer;border:2px solid #B9D3E6;background:#fff;border-radius:10px;padding:8px 14px;color:#1B2A3A}.wq-tab.on{background:#1D7FB5;border-color:#1D7FB5;color:#fff}
+.wq-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.wq-kpi div{background:#fff;border-radius:12px;padding:12px;border-left:5px solid #1D7FB5;display:flex;flex-direction:column;min-width:0}.wq-kpi b{font:700 24px 'HD Space Grotesk',sans-serif}.wq-kpi span{font-size:14px;color:#4A5D70}.wq-kpi .bad{border-color:#D62828}.wq-kpi .bad b{color:#D62828}.wq-kpi .warn{border-color:#E9A23B}
+.wq-main{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;align-items:start}
+.wq-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.wq-card h2{margin:0;font:700 19px 'HD Space Grotesk',sans-serif}
+.wq-th{align-items:center}.wq-svg{width:180px;max-width:100%;height:auto}.wq-tk{font:600 22px 'HD Space Grotesk',sans-serif;fill:#334}.wq-tk.g{fill:#2D7A3E}
+.wq-merc{transition:y .6s,height .6s}.wq-merc.rise{animation:wqr .8s ease-out 1}@keyframes wqr{from{opacity:.4}to{opacity:1}}@media(prefers-reduced-motion:reduce){.wq-merc,.wq-merc.rise{transition:none;animation:none}}
+.wq-form{display:flex;flex-direction:column;gap:8px}.wq-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}.wq-form input,.wq-form select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid #CFE0EC;border-radius:8px;min-width:0;width:100%;box-sizing:border-box;background:#fff}.wq-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wq-b{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#1D7FB5;color:#fff}.wq-b.o{background:#fff;color:#1B2A3A;border:2px solid #1B2A3A}.wq-row{display:flex;gap:8px}
+.wq-lk{font:inherit;font-size:14px;background:none;border:0;color:#0F5A86;text-decoration:underline;cursor:pointer}
+.wq-err{margin:0;color:#B00020;font-size:14px}.wq-note,.wq-empty{margin:0;font-size:14px;color:#4A5D70}
+.wq-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wq-day{display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:center;min-width:0}.wq-day b{font-size:14px}.wq-day.cur b{color:#1D7FB5}
+.wq-c{font-size:14px;font-weight:600;border-radius:6px;padding:6px 0;background:#F2F5F8;color:#7A8896}.wq-c.ok{background:#D8F0DE;color:#1F5F2E}.wq-c.bad{background:#D62828;color:#fff}.wq-c.fix{background:#F8D7D7;color:#8A1C1C}.wq-c.miss{background:#FFF1D6;color:#8A5A00;outline:2px dashed #E9A23B}
+.wq-leg{margin:0;font-size:14px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.wq-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px}.wq-leg .ok{background:#D8F0DE}.wq-leg .bad{background:#D62828}.wq-leg .fix{background:#F8D7D7}.wq-leg .miss{background:#FFF1D6;outline:2px dashed #E9A23B}
+.wq-list{list-style:none;margin:0;padding:0}.wq-list li{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:14px;padding:8px 0;border-bottom:1px solid #E6EEF4}.wq-list em{color:#D62828;font-style:normal;font-weight:700}.wq-list small{margin-left:auto;color:#4A5D70;font-size:14px}
+.wq-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.wq-main{grid-template-columns:1fr}.wq-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wq-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}

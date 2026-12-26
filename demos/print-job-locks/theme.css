@@ -1,0 +1,24 @@
+/* LockGate — canal engineering drawing: slate water, oak lock gates, brass boat */
+body.px.pl{margin:0;min-height:100vh;background:#E9ECEA;color:#1F2A2E;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.pl-w{max-width:1300px;margin:0 auto;padding:16px 14px 40px}.pl-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.pl-w h1{margin:0;font:600 36px 'HD Cormorant Garamond',var(--zh-serif,serif);color:#24414B}.pl-w header>span{font-size:15px;color:#5C6A6E}
+.pl-flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.pl-chip{background:#fff;border:1px solid #C6CFCF;border-radius:999px;padding:6px 12px;font:14px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;color:#1F2A2E}.pl-chip.on{background:#24414B;color:#fff;border-color:#24414B}
+.pl-g{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}.pl-g>*{min-width:0}
+.pl-list{display:flex;flex-direction:column;gap:10px}
+.pl-job{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent;font-family:'HD Inter',var(--zh-sans,sans-serif)}.pl-job.sel{border-color:#B08A3E}.pl-job:focus-visible{outline:3px solid #24414B}
+.pl-hd{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.pl-hd b{font-size:17px}.pl-hd span{font-size:14px;color:#5C6A6E}
+.pl-canal{display:flex;align-items:stretch;height:58px;background:#D4C9B0;border-radius:6px;padding:6px 0;overflow:hidden}
+.pl-pool{flex:1 1 0;min-width:10px;background:#B9C4C4;position:relative;margin:6px 0}.pl-pool.wet{background:linear-gradient(#5F8C9B,#3E6A79)}.pl-pool.sea{flex:.6 1 0}
+.pl-boat{position:absolute;left:50%;top:50%;width:26px;height:14px;transform:translate(-50%,-50%);background:#C9A14A;border-radius:2px 2px 12px 12px;box-shadow:0 -6px 0 -3px #7A5B22}
+.pl-gate{flex:0 0 74px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,#7A5B3A 0 6px,#6A4D30 6px 12px);color:#fff;font-size:14px;text-align:center;line-height:1.15;padding:2px;border-radius:3px;position:relative}
+.pl-gate span{position:relative;z-index:1}.pl-gate.open{background:transparent;color:#24414B;border-left:4px solid #7A5B3A;border-right:4px solid #7A5B3A}.pl-gate.open::before{content:'';position:absolute;inset:6px 0;background:linear-gradient(#5F8C9B,#3E6A79);opacity:.35}
+.pl-gate.risk{outline:3px solid #E07A1F;outline-offset:-3px}
+.pl-why{margin:0;font-size:15px;color:#24414B}.pl-why.ok{color:#2E7D4F;font-weight:600}.pl-why em{font-style:normal;color:#B4540F;font-weight:600}
+.pl-side{background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}.pl-side h2{margin:0;font:600 24px 'HD Cormorant Garamond',var(--zh-serif,serif)}.pl-side h3{margin:4px 0 0;font-size:15px}.pl-side hr{width:100%;border:0;border-top:1px solid #DCE2E2}
+.pl-side input{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:7px 9px;border:1px solid #C6CFCF;border-radius:6px;min-width:0}
+.pl-gates{display:flex;flex-direction:column;gap:4px}.pl-sw{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}.pl-sw input{width:18px;height:18px}
+.pl-pf{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px}.pl-pf .ok{color:#2E7D4F}.pl-pf .rej{color:#A3361E}.pl-pf .wait{color:#8A6A12}
+.pl-mut{margin:0;font-size:14px;color:#5C6A6E}.pl-row{display:flex;gap:6px}.pl-row>*{flex:1 1 0}
+.pl-btns{display:flex;gap:6px;flex-wrap:wrap}.pl-b{background:#24414B;color:#fff;border:0;border-radius:6px;padding:8px 12px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.pl-b.o{background:#fff;color:#1F2A2E;border:1px solid #C6CFCF}.pl-b.x{background:#fff;color:#A3361E;border:1px solid #E3C4BB}.pl-b:disabled{opacity:.45;cursor:default}
+.pl-err{margin:0;background:#FBE4DC;color:#8A2A15;border-radius:6px;padding:7px 9px;font-size:14px}.pl-empty{background:#fff;border-radius:10px;padding:24px;text-align:center;font-size:15px;color:#5C6A6E}
+@media (max-width:900px){.pl-g{grid-template-columns:1fr}.pl-canal{height:auto;flex-wrap:nowrap}.pl-gate{flex:0 0 54px;font-size:14px;min-height:56px}.pl-pool{min-width:6px}}

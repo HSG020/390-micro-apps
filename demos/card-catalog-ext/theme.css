@@ -1,0 +1,28 @@
+/* CardCat — library card-catalog skeleton: an oak cabinet of small drawers (one per lead list / tag) with brass label holders, index cards with typewriter text for each captured lead, a mock browser window on the left with the extension's popup pinned to its toolbar, and a "manifest" call slip. Oak, brass, index-card cream, typewriter ink */
+body.px.cce{margin:0;min-height:100vh;background:#EFE6D2;color:#2B2117;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ce-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.ce-w h1{margin:0;font:800 24px 'HD Inter';color:#5A3A1A}
+.ce-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:12px}.ce-g>*{min-width:0}
+.ce-br{background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(60,40,10,.18);overflow:hidden;position:relative}
+.ce-tb{display:flex;gap:6px;align-items:center;background:#E8E8EA;padding:8px;font-size:14px}
+.ce-tb .url{flex:1;min-width:0;background:#fff;border-radius:14px;padding:4px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'HD JetBrains Mono'}
+.ce-ic{all:unset;cursor:pointer;width:30px;height:30px;border-radius:6px;background:#5A3A1A;color:#F3E2B8;display:grid;place-items:center;font-weight:800}
+.ce-tabs{display:flex;gap:4px;padding:6px 8px 0;background:#D6D6DA;overflow-x:auto}.ce-tab{all:unset;cursor:pointer;padding:5px 10px;border-radius:6px 6px 0 0;background:#C4C4CA;font-size:14px;white-space:nowrap}.ce-tab.on{background:#E8E8EA}
+.ce-pg{padding:14px;font-size:14px;min-height:260px}
+.ce-pg .person{border:1px solid #ddd;border-radius:6px;padding:8px;margin:6px 0}.ce-pg .person.hit{outline:2px dashed #C9821E}
+.ce-pop{position:absolute;right:8px;top:46px;width:min(300px,90%);background:#FFFDF6;border:1px solid #C9B48A;border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.25);padding:10px;font-size:14px;z-index:2}
+.ce-pop input{width:100%;box-sizing:border-box;padding:5px;font:14px 'HD JetBrains Mono';border:1px solid #C9B48A;border-radius:4px;margin-top:3px}
+.ce-cab{background:linear-gradient(#A8763E,#7E5326);border-radius:8px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;box-shadow:inset 0 0 0 5px #5A3A1A}.ce-cab>*{min-width:0}
+.ce-dr{all:unset;cursor:pointer;background:linear-gradient(#C08A4E,#9A6631);border-radius:4px;padding:10px 6px;text-align:center;font-size:14px;color:#2B2117;box-shadow:inset 0 -3px 0 #6B4520}
+.ce-dr .lb{display:inline-block;background:#F3E2B8;border:2px solid #C9A24A;padding:1px 8px;font-family:'HD JetBrains Mono'}.ce-dr.on{outline:3px solid #2B2117}
+.ce-cards{margin-top:12px;display:grid;gap:8px}
+.ce-cd{background:#FFFCF0;border-radius:3px;padding:10px 12px;font:14px 'HD JetBrains Mono';box-shadow:0 2px 4px rgba(0,0,0,.12);background-image:linear-gradient(transparent 22px,#E7C9C0 23px);background-size:100% 24px;border-top:3px solid #C0392B;word-break:break-word}
+.ce-mf{background:#fff;border-radius:6px;padding:12px;margin-top:14px;font-size:14px}
+.ce-mf pre{background:#2B2117;color:#F3E2B8;padding:10px;border-radius:4px;overflow-x:auto;font:14px 'HD JetBrains Mono'}
+.ce-warn{color:#9E1F14;font-weight:700}
+.ce-b{all:unset;cursor:pointer;padding:7px 11px;border-radius:6px;background:#5A3A1A;color:#F3E2B8;font:700 14px 'HD Inter';margin:6px 6px 0 0;display:inline-block}.ce-b.o{background:transparent;color:#5A3A1A;border:1px solid #5A3A1A}
+@media(max-width:860px){.ce-g{grid-template-columns:minmax(0,1fr)}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+.ce-pg h4{display:inline;margin:0;font-size:14px}.ce-pg a{color:#2B5C9E}.ce-cd{white-space:pre-wrap}

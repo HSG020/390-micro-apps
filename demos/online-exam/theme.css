@@ -1,0 +1,24 @@
+/* BubbleSheet — optical answer sheet: salmon-pink grid, pencil-grey bubbles */
+body.px.bs{margin:0;min-height:100vh;background:#F4F1EA;color:#25262A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.bs-w{max-width:1180px;margin:0 auto;padding:16px 14px 40px}.bs-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.bs-w h1{margin:0;font:700 32px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#C2410C}.bs-w header>span{font-size:15px;color:#666}
+.bs-pick{background:#fff;border-radius:12px;padding:16px;max-width:560px;display:flex;flex-direction:column;gap:10px}.bs-pick h2{margin:0;font-size:20px}
+.bs-pp{display:flex;flex-direction:column;gap:2px;border:2px solid #E4DCCB;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px}.bs-pp.on{border-color:#C2410C;background:#FFF6EE}.bs-pp input{position:absolute;opacity:0}.bs-pp span{color:#666;font-size:14px}
+.bs-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}.bs-g>*{min-width:0}
+.bs-q{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}.bs-q h2{margin:0;font-size:21px;line-height:1.4}.bs-q h3{margin:0;font-size:17px}
+.bs-top{display:flex;justify-content:space-between;font-size:15px;color:#666}.bs-clock b{font:700 20px 'HD JetBrains Mono',monospace;color:#25262A}.bs-clock.low b{color:#C0262D}
+.bs-opts{display:flex;flex-direction:column;gap:8px}.bs-opt{display:flex;gap:10px;align-items:center;text-align:left;background:#FAF8F3;border:2px solid #E4DCCB;border-radius:10px;padding:10px 12px;font:15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;color:#25262A}
+.bs-opt i{font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid #E3A08A;display:grid;place-items:center;font-size:14px;color:#C2410C;flex:none}.bs-opt.on{border-color:#25262A}.bs-opt.on i{background:#3A3B40;border-color:#3A3B40;color:#fff}
+.bs-nav{display:flex;gap:6px;flex-wrap:wrap}
+.bs-sheet{background:#FFF9F4;border:2px solid #E3A08A;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}.bs-sh{font:700 15px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#C2410C;letter-spacing:.1em;border-bottom:2px solid #E3A08A;padding-bottom:5px}
+.bs-row{display:flex;gap:8px;align-items:center;padding:3px 4px;border-radius:6px}.bs-row.cur{background:#FDE9DD}
+.bs-qn{width:44px;background:none;border:0;font:600 15px 'HD JetBrains Mono',monospace;color:#C2410C;cursor:pointer;text-align:left}
+.bs-bub{width:34px;height:22px;border-radius:50%;border:1.5px solid #E3A08A;background:#fff;color:#D07A5F;font:600 14px 'HD JetBrains Mono',monospace;cursor:pointer;padding:0;line-height:1}
+.bs-bub.on{background:#3A3B40;border-color:#3A3B40;color:#3A3B40}.bs-bub.key{box-shadow:0 0 0 3px #2F9E5B}.bs-bub:disabled{cursor:default}
+.bs-mk{margin-left:auto;font-weight:700;font-size:16px}.bs-row.r .bs-mk{color:#2F9E5B}.bs-row.w .bs-mk{color:#C0262D}
+.bs-score{display:flex;gap:12px;align-items:baseline}.bs-score b{font:700 56px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#C2410C}.bs-score span{font-size:16px}
+.bs-rev{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px}.bs-rev li{display:flex;flex-direction:column;gap:2px}.bs-rev .ok{color:#2F7A4A}.bs-rev em{color:#666;font-size:14px}
+.bs-hw{background:#fff;border-radius:12px;padding:12px;margin-top:14px}.bs-hw h3{margin:0 0 6px;font-size:16px}.bs-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px}.bs-hist li{display:flex;gap:10px;align-items:center}.bs-hist small{font-size:14px;color:#C0262D}
+.bs-note{margin:0;font-size:14px;color:#666}
+.bs-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.bs-b{background:#C2410C;color:#fff;border:0;border-radius:8px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.bs-b.big{min-height:44px}.bs-b.o{background:#fff;color:#25262A;border:1px solid #D9D0BE}.bs-b:disabled{opacity:.4;cursor:not-allowed}
+@media (max-width:860px){.bs-g{grid-template-columns:1fr}}

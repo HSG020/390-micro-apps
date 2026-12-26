@@ -1,0 +1,25 @@
+/* PieceBoard — jigsaw-map skeleton (the last unused form): every hobby project is a chunky jigsaw piece on a cork board, coloured by category, its fill showing progress; pieces untouched for 30+ days lift and glow so "out of sight" projects resurface; a big wooden die picks what to do tonight from a chosen category and energy level; the wishlist sits as loose pieces in the box lid. Cork, pastel category colours, die wood */
+body.px.hbp{margin:0;min-height:100vh;background:#E9D8B8;color:#3A2A1A;font-family:'HD Inter',var(--zh-sans,sans-serif);background-image:radial-gradient(#D8C29A 1px,transparent 1.5px);background-size:12px 12px}
+.hp-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.hp-w h1{margin:0;font:800 24px 'HD Inter';color:#3A2A1A}
+.hp-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:12px}.hp-g>*{min-width:0}
+.hp-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:18px;background:rgba(255,255,255,.35);border-radius:10px}.hp-board>*{min-width:0}
+.hp-pc{all:unset;cursor:pointer;position:relative;background:var(--c);border-radius:10px;padding:16px 10px 12px;font-size:14px;min-height:96px;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .3s}
+.hp-pc:before,.hp-pc:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--c)}
+.hp-pc:before{top:-10px;left:calc(50% - 11px)}.hp-pc:after{right:-10px;top:calc(50% - 11px)}
+.hp-pc .bar{height:8px;background:rgba(0,0,0,.12);border-radius:4px;margin-top:8px;overflow:hidden}.hp-pc .bar i{display:block;height:100%;background:#3A2A1A}
+.hp-pc .nm{font-weight:800;word-break:break-word}.hp-pc.on{outline:3px solid #3A2A1A}
+.hp-pc.old{transform:translateY(-6px) rotate(-2deg);box-shadow:0 0 0 3px #FFF6C8,0 10px 18px rgba(0,0,0,.25)}
+.hp-pc.done{opacity:.55}
+.hp-side{display:flex;flex-direction:column;gap:12px}
+.hp-c{background:#FFFBF2;border-radius:8px;padding:12px;font-size:14px}
+.hp-c h3{margin:0 0 6px;font:700 17px 'HD Inter'}
+.hp-c select,.hp-c input{width:100%;box-sizing:border-box;padding:6px;font:14px 'HD Inter';border:1px solid #C9B48A;border-radius:4px;margin-top:4px}
+.hp-die{width:70px;height:70px;border-radius:14px;background:linear-gradient(135deg,#E3B97A,#B8843E);display:grid;place-items:center;font:900 30px 'HD JetBrains Mono';color:#3A2A1A;margin:8px auto;box-shadow:0 6px 0 #8A5E26;transition:transform .5s}
+.hp-die.roll{transform:rotate(360deg)}
+.hp-pick{background:#3A2A1A;color:#FFF6C8;border-radius:6px;padding:8px;text-align:center}
+.hp-b{all:unset;cursor:pointer;padding:7px 11px;border-radius:6px;background:#3A2A1A;color:#FFF6C8;font:700 14px 'HD Inter';margin:6px 6px 0 0;display:inline-block}.hp-b.o{background:transparent;color:#3A2A1A;border:1px solid #3A2A1A}
+@media(max-width:860px){.hp-g{grid-template-columns:minmax(0,1fr)}.hp-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.hp-die,.hp-pc{transition:none}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

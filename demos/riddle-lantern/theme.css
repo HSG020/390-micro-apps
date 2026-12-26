@@ -1,0 +1,29 @@
+/* LanternQuiz — night courtyard, red silk lanterns, gold tassels */
+html body.px.dz{--ui-ink:#F7E9D7;--ui-bg:#1E1430;margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#3A2350,#1E1430 70%);color:#F7E9D7;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.dz-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.dz-h h1{margin:0;font:800 44px/1 'HD Fraunces',var(--zh-serif,serif);color:#F2B134}.dz-h p{margin:6px 0 0;font-size:15px;color:#D9C8B4;max-width:720px}
+.dz-night{position:relative;padding:18px 8px 10px;border-radius:16px;background:rgba(255,255,255,.04)}
+.dz-str{position:absolute;left:0;right:0;top:20px;height:30px;border-top:3px solid #8C6B52;border-radius:50%/0 0 100% 100%}
+.dz-row{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 8px}
+.dz-lan{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.dz-lan svg{width:100%;max-width:90px;height:auto;transform-origin:50% 0;animation:dzSw 4s ease-in-out infinite}.dz-lan:nth-child(2n) svg{animation-delay:-2s}@media(prefers-reduced-motion:reduce){.dz-lan svg{animation:none}}
+@keyframes dzSw{50%{transform:rotate(3deg)}}
+.dz-body{fill:#C8102E;stroke:#7A0A1C;stroke-width:2}.dz-lan.lit .dz-body{fill:#F6C445;filter:drop-shadow(0 0 10px #FFD36B)}.dz-lan.on .dz-body{stroke:#fff;stroke-width:4}
+.dz-num{font:800 22px 'HD Fraunces',serif;fill:#FFF3D6}.dz-lan.lit .dz-num{fill:#7A4A00}.dz-lan small{font-size:14px;color:#F2B134;text-align:center}
+.dz-done{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;font-size:15px}.dz-done b{font:800 22px 'HD Fraunces',serif;color:#F2B134}
+.dz-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.dz-card{background:#FFF7EA;color:#3A2418;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.dz-card h2{margin:0;font:700 18px 'HD Fraunces',var(--zh-serif,serif);color:#3A2418;overflow-wrap:anywhere}
+.dz-play{border-top:8px solid #C8102E}.dz-q{margin:0;font:700 22px/1.5 var(--zh-serif,'HD Fraunces',serif);overflow-wrap:anywhere}.dz-q.dim{font:400 16px/1.5 'HD Inter',sans-serif;color:#6E5246}
+.dz-hint{margin:0;font-size:15px;background:#FFE8B0;border-radius:8px;padding:8px 10px}
+.dz-guess{display:flex;gap:8px;flex-wrap:wrap}.dz-guess input{flex:1 1 160px}
+.dz-card input{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #E2CDB1;border-radius:8px;min-width:0;box-sizing:border-box;background:#fff;color:#3A2418}
+.dz-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dz-b{all:unset;cursor:pointer;box-sizing:border-box;background:#C8102E;color:#fff;font-size:14px;font-weight:700;padding:10px 14px;border-radius:9px;text-align:center}.dz-b.o{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}.dz-b[aria-disabled=true]{opacity:.5}
+.dz-lk{all:unset;cursor:pointer;font-size:14px;color:#C8102E;text-decoration:underline}.dz-foot .dz-lk{color:#F2B134}.dz-foot .dz-b.o{background:transparent;color:#F2B134;box-shadow:inset 0 0 0 2px #F2B134}
+.dz-teams{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.dz-teams li{display:flex;gap:10px;align-items:center;font-size:15px;padding:8px 10px;border-radius:8px;background:#F5E7D1}.dz-teams li.on{background:#FFE08A;box-shadow:inset 4px 0 0 #C8102E}.dz-teams b{flex:1;min-width:0;overflow-wrap:anywhere}.dz-teams em{font:800 22px 'HD Fraunces',serif;font-style:normal;color:#C8102E}
+.dz-x{all:unset;cursor:pointer;font-size:18px;color:#B3261E;padding:0 4px}
+.dz-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.dz-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}.dz-form .w,.dz-form .dz-b{grid-column:1/-1}.dz-form input{width:100%}
+.dz-own{list-style:none;margin:0;padding:0}.dz-own li{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid #EFDFC8}.dz-own span{flex:1;min-width:0;overflow-wrap:anywhere}
+.dz-note{margin:0;font-size:14px;color:#6E5246}.dz-err{margin:0;font-size:14px;color:#B3261E}.dz-empty{margin:0;font-size:14px;color:#6E5246;background:#F5E7D1;border-radius:8px;padding:12px}
+.dz-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.dz-main{grid-template-columns:1fr}.dz-row{grid-template-columns:repeat(4,minmax(0,1fr))}.dz-str{display:none}}
+@media(max-width:600px){.dz-h h1{font-size:34px}.dz-form{grid-template-columns:1fr}.dz-q{font-size:19px}}

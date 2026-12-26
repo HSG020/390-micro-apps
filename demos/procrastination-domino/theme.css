@@ -1,0 +1,34 @@
+/* DominoGo — green baize games table, ivory dominoes with black pips standing in a row, toppled ones tilt onto the next */
+html body.px.dm{--ui-ink:#F4F1E6;--ui-bg:#1F4B3A;margin:0;min-height:100vh;background:#1F4B3A;color:#F4F1E6;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.dm-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.dm-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.dm-h>div{flex:1 1 260px}.dm-h h1{margin:0;font:800 44px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#FFF7DE}.dm-h p{margin:6px 0 0;font-size:15px;color:#CFE0D6}
+.dm-tabs{display:flex;gap:4px;background:#163829;border-radius:10px;padding:4px}.dm-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:15px;font-weight:700;color:#CFE0D6}.dm-tabs button[aria-pressed=true]{background:#FFF7DE;color:#1F4B3A}
+.dm-main{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start}.dm-main>*{min-width:0}
+.dm-list{display:flex;flex-direction:column;gap:8px}
+.dm-tc{all:unset;cursor:pointer;background:#163829;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;border:2px solid transparent}.dm-tc.on{border-color:#F2C14E}.dm-tc b{font-size:16px}.dm-tc small{font-size:14px;color:#CFE0D6}
+.dm-due{font-style:normal;font-size:14px;color:#CFE0D6}.dm-due.hot{color:#FFB4A8;font-weight:700}
+.dm-table{background:radial-gradient(ellipse at 50% 30%,#2D6A50,#1A4232);border:10px solid #5C3A21;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 30px #0006}
+.dm-table h2{margin:0;font-size:20px}.dm-table h2 small{font-size:14px;color:#CFE0D6;font-weight:400}
+.dm-row{display:flex;gap:14px;flex-wrap:wrap;padding:10px 4px 4px;align-items:flex-end}
+.dm-tile{width:86px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dm-face{width:44px;height:84px;background:#FFF9EA;border-radius:6px;box-shadow:3px 4px 0 #0005;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;transform-origin:bottom right;transition:transform .5s;position:relative}
+.dm-face::after{content:'';position:absolute;left:6px;right:6px;top:50%;height:2px;background:#1F2421}
+.dm-pip{font:800 18px 'HD Space Grotesk',sans-serif;color:#1F2421}
+.dm-tile.down .dm-face{transform:rotate(58deg);opacity:.7}.dm-tile.next .dm-face{box-shadow:0 0 0 3px #F2C14E,3px 4px 0 #0005}
+.dm-tile small{font-size:14px;text-align:center;line-height:1.3;overflow-wrap:anywhere}.dm-tile.down small{text-decoration:line-through;color:#CFE0D6}
+@media (prefers-reduced-motion:reduce){.dm-face{transition:none}}
+.dm-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dm-why{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}.dm-why button{all:unset;cursor:pointer;font-size:14px;padding:4px 12px;border-radius:14px;border:1px solid #6E9C86;color:#F4F1E6}.dm-why button[aria-pressed=true]{background:#F2C14E;color:#1F2421;border-color:#F2C14E}
+.dm-tip{margin:0;font-size:15px;background:#163829;padding:8px 12px;border-radius:8px}.dm-warn{margin:0;font-size:14px;color:#1F2421;background:#FFD6CC;padding:8px 12px;border-radius:8px}.dm-win{margin:0;font-size:16px;font-weight:700;color:#F2C14E}
+.dm-card{background:#163829;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}.dm-card h2{margin:0;font-size:18px}
+.dm-fr{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.dm-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#CFE0D6;min-width:0}.dm-f input,.dm-f textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #4E7E68;border-radius:8px;background:#0F2A1F;color:#F4F1E6;min-width:0}
+.dm-kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dm-kpi div{background:#0F2A1F;border-radius:10px;padding:12px;text-align:center}.dm-kpi b{display:block;font:800 30px 'HD Space Grotesk',sans-serif;color:#F2C14E}.dm-kpi small{font-size:14px;color:#CFE0D6}
+.dm-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.dm-bars li{display:grid;grid-template-columns:60px 1fr 40px;gap:10px;align-items:center;font-size:15px}.dm-bars i{display:block;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#FFF9EA 0 10px,#1F2421 10px 12px)}
+.dm-b{all:unset;cursor:pointer;background:#F2C14E;color:#1F2421;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:800;align-self:flex-start}.dm-b.o{background:transparent;color:#F2C14E;border:2px solid #F2C14E;padding:7px 14px}
+.dm-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#F7E3A8}
+.dm-b:focus-visible,.dm-lk:focus-visible,.dm-tc:focus-visible,.dm-why button:focus-visible,.dm-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dm-err{color:#FFB4A8;font-size:14px;margin:0}.dm-mut{font-size:14px;color:#CFE0D6;margin:0}.dm-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.dm-main{grid-template-columns:1fr}}
+@media (max-width:520px){.dm-fr{grid-template-columns:1fr}.dm-tile{width:72px}}
+.dm-face{transform-origin:bottom center}.dm-tile.down .dm-face{transform:rotate(32deg) translateX(6px)}

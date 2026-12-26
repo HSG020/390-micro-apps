@@ -1,0 +1,30 @@
+/* Seismo — seismograph drum inside a browser window: cream graph paper with pink grid, black ink traces, red spikes and a dashed threshold line; extension chrome around it */
+body.px.sz{margin:0;min-height:100vh;background:#2B2D31;color:#1E1E1E;font-family:'HD Space Grotesk',var(--zh-sans,sans-serif)}
+.sz-w{max-width:1300px;margin:0 auto;padding:12px 14px 40px}
+.sz-chrome{display:flex;align-items:center;gap:10px;background:#3A3D42;color:#D6D8DC;border-radius:10px 10px 0 0;padding:8px 12px;font-size:14px}
+.sz-dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:#FF5F57}.sz-dots i+i{background:#FEBC2E}.sz-dots i+i+i{background:#28C840}
+.sz-url{flex:1;background:#2B2D31;border-radius:14px;padding:4px 12px;font-family:'HD JetBrains Mono';overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sz-ext{background:#C62828;color:#fff;border-radius:6px;padding:3px 8px;font-weight:700;position:relative}.sz-ext b{position:absolute;top:-8px;right:-8px;background:#FFD54F;color:#000;border-radius:9px;padding:0 5px;font-size:14px}
+.sz-g{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;background:#F5F0E1}.sz-g>*{min-width:0}
+.sz-drum{padding:12px 14px;background:#FBF7EA linear-gradient(#F2C6C6 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,#F2C6C6 1px,transparent 1px) 0 0/18px 100%;background-blend-mode:multiply;border-right:4px solid #444}
+.sz-drum header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.sz-drum h1{margin:0;font:700 28px 'HD Space Grotesk';color:#B71C1C;letter-spacing:-.02em}.sz-drum header span{font-size:14px;flex:1}
+.sz-chan{background:rgba(255,255,255,.55);border:1px solid #D7C9B0;border-radius:4px;margin-bottom:10px;padding:8px 10px}.sz-chan.paused{opacity:.55}
+.sz-lab{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.sz-lab b{font-size:16px}.sz-lab small{font-size:14px;color:#555;flex:1;min-width:200px}.sz-lab code{font-family:'HD JetBrains Mono';background:#EEE5D0;padding:0 3px}
+.sz-svg{display:block;width:100%;height:96px}
+.sz-ln{fill:none;stroke:#1E1E1E;stroke-width:1.6}.sz-ln.off{stroke:#999;stroke-dasharray:4 4}
+.sz-th{stroke:#C62828;stroke-dasharray:6 5;stroke-width:1}
+.sz-sp{cursor:pointer}.sz-sp circle{fill:#fff;stroke:#1E1E1E;stroke-width:1.5}.sz-sp.over circle{fill:#C62828;stroke:#7F0000}.sz-sp.over text{fill:#fff}.sz-sp.ack circle{fill:#9E9E9E;stroke:#616161}.sz-sp text{font:700 9px 'HD JetBrains Mono';fill:#1E1E1E;pointer-events:none}
+.sz-sp:focus{outline:none}.sz-sp:focus circle{stroke:#1565C0;stroke-width:3}
+.sz-mini{border:1px solid #B9A98A;background:#fff;border-radius:4px;padding:3px 8px;font:14px 'HD Space Grotesk';cursor:pointer;margin-left:4px;min-height:32px}
+.sz-side{padding:12px;display:flex;flex-direction:column;gap:10px;background:#ECE4CF}
+.sz-diff{background:#fff;border-radius:6px;padding:10px;border:1px solid #D7C9B0}.sz-diff b{display:block;font-size:16px}.sz-diff small{font-size:14px;color:#666}
+.sz-dt{margin:8px 0;font-size:15px;line-height:1.6;background:#FAFAF5;padding:8px;border-radius:4px}.sz-dt del{background:#FFCDD2;color:#B71C1C}.sz-dt ins{background:#C8E6C9;color:#1B5E20;text-decoration:none}
+.sz-add{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:6px;padding:10px;border:1px solid #D7C9B0;font-size:14px}
+.sz-add input,.sz-add select{padding:7px;border:1px solid #C9B999;border-radius:4px;font:15px 'HD Space Grotesk';min-width:0}
+.sz-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sz-row>*{flex:1}
+.sz-ck{display:flex;gap:6px;align-items:center}
+.sz-b{padding:8px 12px;border:0;border-radius:6px;background:#B71C1C;color:#fff;font:700 14px 'HD Space Grotesk';cursor:pointer;min-height:40px}.sz-b.o{background:#3A3D42}
+.sz-man{background:#fff;border-radius:6px;padding:8px 10px;font-size:14px;border:1px solid #D7C9B0}.sz-man pre{font:14px/1.4 'HD JetBrains Mono';white-space:pre-wrap;word-break:break-all;margin:6px 0 0}
+.sz-empty{font-size:15px;background:rgba(255,255,255,.7);padding:20px;border-radius:6px}
+@media (max-width:900px){.sz-g{grid-template-columns:1fr}.sz-drum{border-right:0;border-bottom:4px solid #444}}
+.sz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.sz-chip{font:700 14px 'HD JetBrains Mono';border:1px solid #1E1E1E;background:#fff;border-radius:12px;padding:3px 9px;cursor:pointer}.sz-chip.over{background:#C62828;color:#fff;border-color:#7F0000}.sz-chip.ack{background:#BDBDBD;color:#333;border-color:#888}.sz-chip.on{outline:3px solid #1565C0}

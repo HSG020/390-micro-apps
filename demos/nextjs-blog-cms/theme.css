@@ -1,0 +1,25 @@
+/* Inkwell — olive typewriter, cream paper, newsprint galley proof */
+body.px.iw{margin:0;min-height:100vh;background:#DCD6C8;color:#23211C;font-family:'HD Lora',var(--zh-serif,serif)}
+.iw-w{max-width:1280px;margin:0 auto;padding:16px 14px 40px}.iw-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.iw-w h1{margin:0;font:400 40px 'HD Special Elite',var(--zh-serif,serif);color:#4E5B31}.iw-w header span{font-size:15px}
+.iw-g{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1.2fr) minmax(0,1fr);gap:14px}.iw-g>*{min-width:0}
+.iw-spike{display:flex;flex-direction:column;gap:8px}.iw-spike h2,.iw-proof h2{margin:0;font:400 22px 'HD Special Elite',var(--zh-serif,serif)}.iw-proof h2 small{font-size:14px;background:#4E5B31;color:#fff;padding:2px 8px;border-radius:99px;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.iw-grp h3{margin:4px 0;font:600 14px 'HD Inter',var(--zh-sans,sans-serif);color:#5A5648;text-transform:uppercase}
+.iw-slip{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;background:#FBF8EF;border:0;border-left:4px solid #B9B29E;padding:8px;margin-bottom:4px;cursor:pointer;font:15px 'HD Lora',var(--zh-serif,serif);color:#23211C;box-shadow:0 1px 0 #0002}.iw-slip small{font-size:14px;color:#6B6658;font-family:'HD JetBrains Mono',monospace;word-break:break-all}.iw-slip.on{border-left-color:#A0362B;background:#fff}
+.iw-machine{background:#4E5B31;border-radius:18px 18px 28px 28px;padding:0 16px 16px;box-shadow:0 8px 0 #2F371D}
+.iw-paper{background:#FFFDF6;margin:0 18px;padding:16px;transform:translateY(-6px);box-shadow:0 2px 6px #0003;display:flex;flex-direction:column;gap:8px;background-image:repeating-linear-gradient(#0000 0 29px,#E8E2D2 29px 30px)}
+.iw-ti{font:400 22px 'HD Special Elite',var(--zh-serif,serif);border:0;border-bottom:2px solid #23211C;background:none;padding:4px 0;min-width:0}
+.iw-paper textarea{font:16px/30px 'HD Special Elite','HD JetBrains Mono',var(--zh-serif,monospace);border:0;background:none;min-height:240px;resize:vertical}
+.iw-keys{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.iw-keys i{width:26px;height:26px;border-radius:50%;background:#23211C;color:#EDE6D3;font:normal 14px/26px 'HD Inter',sans-serif;text-align:center;box-shadow:0 3px 0 #000}
+.iw-save{font:14px 'HD JetBrains Mono',monospace;color:#4E5B31;margin:8px 0}
+.iw-meta{background:#FBF8EF;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:15px}.iw-meta label{display:flex;flex-direction:column;gap:3px;font:600 14px 'HD Inter',var(--zh-sans,sans-serif)}
+.iw-meta input,.iw-meta textarea{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:7px;border:1.5px solid #CFC8B5;border-radius:6px;min-width:0;font-weight:400}
+.iw-bar{position:relative;height:10px;background:#E8E2D2;border-radius:5px}.iw-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.iw-bar i.ok{background:#4E5B31}.iw-bar i.lo{background:#D4A23A}.iw-bar i.hi{background:#A0362B}.iw-bar span{position:absolute;top:-3px;bottom:-3px;width:2px;background:#23211C}
+.iw-ok{color:#4E5B31;font-size:14px}.iw-warn,.iw-err{color:#A0362B;font-size:14px;margin:0}
+.iw-pub{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin-top:4px}
+.iw-b{background:#A0362B;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.iw-b.o{background:#EDE6D3;color:#23211C;border:1px solid #CFC8B5}.iw-btns{display:flex;flex-wrap:wrap;gap:6px}
+.iw-proof{background:#F4F0E4;padding:16px;border:1px solid #CFC8B5;box-shadow:4px 4px 0 #B9B29E;display:flex;flex-direction:column;gap:8px;align-self:start}
+.iw-proof article,.iw-reader{column-rule:1px solid #CFC8B5;font-size:16px;line-height:1.6}.iw-proof article h1{font:400 28px 'HD Special Elite',var(--zh-serif,serif);margin:0 0 8px;border-bottom:3px double #23211C}
+.iw-proof article a,.iw-reader a{color:#A0362B}.iw-mute{color:#6B6658;font-size:15px}
+@media (max-width:1100px){.iw-g{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.iw-proof{grid-column:1/-1}}
+@media (max-width:760px){.iw-g{grid-template-columns:1fr}.iw-paper{margin:0 4px}.iw-machine{padding:0 8px 12px}}

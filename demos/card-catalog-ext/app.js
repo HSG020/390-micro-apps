@@ -1,0 +1,42 @@
+/* CardCat — a Chrome Manifest V3 lead-capture extension, previewed as a library card catalogue: a mock browser shows three fictional public pages (team page, event speakers, partner directory); click the extension icon to open its popup, adjust the capture rule (CSS selectors for name / role / company / link — the matched blocks are outlined), choose a drawer (list) and capture the current page only (activeTab, on click — no background crawling); new leads become index cards, duplicates by profile link are skipped; the manifest call slip shows the minimal permissions (activeTab, scripting, storage) and warns if you add <all_urls> host access; export leads CSV and manifest.json. Pages, people and the extension are simulated. */
+(function(){
+'use strict';
+var L=PX.L,esc=PX.esc,$=PX.$;
+var PG=[{u:'https://northwind.example/team',t:L('团队页','Team page'),h:[['Ana Ruiz','Head of Growth','Northwind','/in/ana-ruiz'],['Ben Ota','CTO','Northwind','/in/ben-ota'],['Cleo Park','Ops Lead','Northwind','/in/cleo-park']]},
+ {u:'https://saas-summit.example/speakers',t:L('活动讲者','Speakers'),h:[['Dev Mehta','Founder','Loomly','/in/dev-mehta'],['Ana Ruiz','Head of Growth','Northwind','/in/ana-ruiz'],['Eli Stone','VP Sales','Brightcart','/in/eli-stone']]},
+ {u:'https://partners.example/directory',t:L('伙伴目录','Directory'),h:[['Fay Lin','Partner Manager','Orbit CRM','/in/fay-lin'],['Gus Hale','Agency Owner','Hale Studio','/in/gus-hale']]}];
+function seed(){ return {pg:0,pop:0,rule:{card:'.person',name:'h4',role:'.role',co:'.co',link:'a'},dr:'growth',drs:{growth:[],events:[],partners:[]},all:0}; }
+var st=PX.store('cardcat',seed,1),S=st.s; function save(){ st.save(); }
+function DN(k){ return {growth:L('增长','Growth'),events:L('活动','Events'),partners:L('伙伴','Partners')}[k]||k; }
+function valid(){ var r=S.rule; return ['card','name','role','co','link'].every(function(k){ return /^[.#]?[a-z][\w-]*$/i.test(r[k]||''); }); }
+function profile(value){return /^https?:/.test(value)?value:'https://profiles.example.invalid'+value;}
+function mockPage(){return PG[S.pg].h.map(function(x){return '<div class="person"><h4 data-noi18n>'+esc(x[0])+'</h4> · <span class="role" data-noi18n>'+esc(x[1])+'</span> · <span class="co" data-noi18n>'+esc(x[2])+'</span> <a href="'+esc(profile(x[3]))+'" data-noi18n>'+esc(x[3])+'</a></div>';}).join('');}
+function extract(){if(!valid())return [];var root=document.createElement('div');root.innerHTML=mockPage();var r=S.rule,out=[];Array.from(root.querySelectorAll(r.card)).forEach(function(c){var fields=['name','role','co','link'].map(function(k){return c.querySelector(r[k]);});if(fields.some(function(x){return !x;}))return;var href=fields[3].getAttribute('href');if(!href||!fields[0].textContent.trim())return;out.push([fields[0].textContent.trim(),fields[1].textContent.trim(),fields[2].textContent.trim(),new URL(href,PG[S.pg].u).href,PG[S.pg].u]);});return out;}
+function matches(){return extract().length>0;}
+
+function manifest(){ var m={manifest_version:3,name:'CardCat Lead Capture',version:'1.0.0',action:{default_popup:'popup.html'},permissions:['activeTab','scripting','storage']}; if(S.all) m.host_permissions=['<all_urls>']; return m; }
+function paint(){ var p=PG[S.pg], hit=matches(), cards=S.drs[S.dr];
+ $('#app').innerHTML=PX.ribbon(L('网页、人物与扩展均为模拟；只在用户点击时读取当前页','Pages, people and the extension are simulated; it reads only the current page, on click'))+'<div class="ce-w"><h1>CardCat</h1><div style="font-size:14px">'+L('Chrome MV3 线索抓取扩展 · 卡片目录','Chrome MV3 lead-capture extension · card catalogue')+'</div>'
+ +'<div class="ce-g"><div class="ce-br"><div class="ce-tabs">'+PG.map(function(x,i){return '<button class="ce-tab'+(i===S.pg?' on':'')+'" data-pg="'+i+'">'+x.t+'</button>';}).join('')+'</div><div class="ce-tb"><span class="url" data-noi18n>'+p.u+'</span><button class="ce-ic" data-act="pop" aria-label="'+L('打开扩展','Open extension')+'">C</button></div>'
+  +'<div class="ce-pg">'+mockPage().replace(/class="person"/g,'class="person'+(S.pop&&hit?' hit':'')+'"')+'</div>'
+  +(S.pop?'<div class="ce-pop"><b>CardCat</b> · '+L('本页匹配 ','Matches on page: ')+extract().length+[['card',L('卡片选择器','Card selector')],['name',L('姓名','Name')],['role',L('职位','Role')],['co',L('公司','Company')],['link',L('链接','Link')]].map(function(f){return '<label>'+f[1]+'<input data-r="'+f[0]+'" value="'+esc(S.rule[f[0]])+'"></label>';}).join('')
+   +'<label>'+L('放入抽屉','Drawer')+'<select id="dr" style="width:100%;padding:5px;font:14px inherit">'+Object.keys(S.drs).map(function(k){return '<option value="'+k+'"'+(k===S.dr?' selected':'')+'>'+DN(k)+'</option>';}).join('')+'</select></label><button class="ce-b" data-act="cap">'+L('抓取本页','Capture this page')+'</button><button class="ce-b o" data-act="pop">'+L('关闭','Close')+'</button></div>':'')+'</div>'
+ +'<div><div class="ce-cab">'+Object.keys(S.drs).map(function(k){return '<button class="ce-dr'+(k===S.dr?' on':'')+'" data-dr="'+k+'"><span class="lb">'+DN(k)+'</span><div>'+S.drs[k].length+L(' 张',' cards')+'</div></button>';}).join('')+'</div>'
+  +'<div class="ce-cards">'+(cards.length?cards.map(function(x,i){return '<div class="ce-cd" data-noi18n>'+esc(x[0])+'\n'+esc(x[1])+' @ '+esc(x[2])+'\n'+esc(profile(x[3]))+' <button class="ce-b o" data-del="'+i+'" style="font-family:inherit">×</button></div>';}).join(''):'<div class="ce-cd">'+L('这个抽屉是空的。打开扩展抓取一页。','This drawer is empty. Open the extension and capture a page.')+'</div>')+'</div></div></div>'
+ +'<div class="ce-mf"><b>manifest.json</b> <label style="margin-left:10px"><input type="checkbox" id="all"'+(S.all?' checked':'')+'> '+esc(L('申请所有网站访问 <all_urls>','Request access to all sites <all_urls>'))+'</label>'+(S.all?'<div class="ce-warn">⚠ '+L('不需要：activeTab 已足够。全站权限会让商店审核更严、用户安装时看到“读取所有网站数据”。','Not needed: activeTab is enough. All-site access means stricter store review and a “read all your data on all websites” install warning.')+'</div>':'')+'<pre data-noi18n>'+esc(JSON.stringify(manifest(),null,2))+'</pre>'
+ +'<button class="ce-b" data-act="csv">'+L('线索 CSV','Leads CSV')+'</button><button class="ce-b o" data-act="mf">manifest.json</button><button class="ce-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div>'; }
+document.addEventListener('change',function(e){ var d=e.target.dataset; if(d.r){ S.rule[d.r]=e.target.value.trim(); if(!valid()) PX.toast(L('选择器格式不对：只支持 .class、#id 或标签名','Bad selector: use .class, #id or a tag name')); save(); paint(); } if(e.target.id==='dr'){ S.dr=e.target.value; save(); paint(); } if(e.target.id==='all'){ S.all=e.target.checked?1:0; save(); paint(); } });
+document.addEventListener('click',function(e){ if(e.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=e.target.closest('[data-act],[data-pg],[data-dr],[data-del]'); if(!b) return; var d=b.dataset;
+ if(d.pg!=null){ S.pg=+d.pg; }
+ else if(d.dr) S.dr=d.dr;
+ else if(d.del!=null){ S.drs[S.dr].splice(+d.del,1); }
+ else if(d.act==='pop') S.pop=S.pop?0:1;
+ else if(d.act==='cap'){ if(!valid()){ PX.toast(L('先修正选择器','Fix the selectors first')); return; } if(!matches()){ PX.toast(L('本页没有匹配到卡片，检查选择器（提示：.person 与 h4）','No matches on this page — check selectors (hint: .person and h4)')); return; }
+  var have={}; Object.keys(S.drs).forEach(function(k){ S.drs[k].forEach(function(x){ have[profile(x[3])]=1; }); }); var add=0,dup=0; extract().forEach(function(x){ if(have[x[3]]) dup++; else { S.drs[S.dr].push(x.slice()); have[profile(x[3])]=1; add++; } });
+  PX.toast(L('新增 '+add+' 张卡片，跳过重复 '+dup,'Added '+add+' card(s), skipped '+dup+' duplicate(s)')); }
+ else if(d.act==='csv'){ var rows=[]; Object.keys(S.drs).forEach(function(k){ S.drs[k].forEach(function(x){ rows.push([k,x[0],x[1],x[2],profile(x[3]),x[4]||L('旧记录未保留来源','Source unavailable for legacy record')]); }); }); if(!rows.length){ PX.toast(L('还没有线索','No leads yet')); return; } PX.csv('cardcat-leads.csv',[['drawer','name','role','company','profile','source_page']].concat(rows)); return; }
+ else if(d.act==='mf'){ HD.download('manifest.json',JSON.stringify(manifest(),null,2),'application/json'); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('抽屉清空，规则恢复。','Drawers are emptied and rules restored.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ save(); paint(); });
+HD.onLang(function(){ PG[0].t=L('团队页','Team page');PG[1].t=L('活动讲者','Speakers');PG[2].t=L('伙伴目录','Directory'); paint(); }); paint();
+})();

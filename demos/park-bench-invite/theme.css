@@ -1,0 +1,26 @@
+/* BenchPost — sunny park map: grass greens, pond blue, sand paths, wooden benches; soft paper cards with rounded corners */
+body.px.bn{margin:0;min-height:100vh;background:#F3F7EC;color:#24361F;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+body.px.bn small{font-size:14px}
+.bn-w{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+.bn-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}.bn-w h1{margin:0;font:600 34px 'HD Fredoka';color:#2F7A3A}.bn-w header span{font-size:15px}
+.bn-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}.bn-g>*{min-width:0}.bn-g aside{display:flex;flex-direction:column;gap:12px}
+.bn-park{background:#fff;border-radius:20px;padding:12px;box-shadow:0 8px 24px #2F7A3A22}
+.bn-map{width:100%;height:auto;display:block;border-radius:12px}
+.bn-b rect{fill:#A0703F}.bn-b line{stroke:#6E4A26;stroke-width:1}.bn-b{cursor:pointer}.bn-b.taken rect{fill:#E07A3E}.bn-b.mine rect{fill:#3E7ACB}.bn-b.sel rect{stroke:#fff;stroke-width:1}
+.bn-p{fill:#E07A3E;stroke:#fff;stroke-width:.8}.bn-b.mine .bn-p{fill:#3E7ACB}.bn-b:focus{outline:none}.bn-b:focus rect{stroke:#24361F;stroke-width:1}
+.bn-b.taken .bn-p,.bn-b.mine .bn-p{animation:bnb 2.6s ease-in-out infinite}@keyframes bnb{50%{transform:translateY(-1px)}}@media (prefers-reduced-motion:reduce){.bn-p{animation:none!important}}
+.bn-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:8px}.bn-leg span:before{content:'';display:inline-block;width:14px;height:6px;border-radius:2px;margin-right:5px;vertical-align:middle;background:#A0703F}.bn-leg .taken:before{background:#E07A3E}.bn-leg .mine:before{background:#3E7ACB}
+.bn-card{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:15px;box-shadow:0 4px 14px #2F7A3A18}.bn-card h2{margin:0;font:600 20px 'HD Fredoka',var(--zh-sans,sans-serif);color:#2F7A3A}.bn-card p{margin:0}
+.bn-mute{color:#5E7258;font-size:14px}
+.bn-acts{display:flex;gap:10px;flex-wrap:wrap}.bn-acts label{display:flex;gap:4px;align-items:center;background:#F3F7EC;border-radius:20px;padding:5px 10px}
+.bn-row{display:flex;gap:6px;flex-wrap:wrap}.bn-row>select,.bn-row>input{flex:1;min-width:70px}
+.bn-card input[type=time],.bn-card select,.bn-card input[name=note]{padding:8px;border:1px solid #CFE0C4;border-radius:10px;font:15px 'HD Inter',var(--zh-sans,sans-serif);min-width:0}
+.bn-safe{border:2px dashed #E07A3E;border-radius:12px;padding:8px 12px;display:grid;gap:4px}.bn-safe legend{font-weight:700;color:#B4521E;padding:0 4px}.bn-safe label{display:flex;gap:6px;align-items:center}
+.bn-meet{background:#FFF6E9;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.bn-pl{text-align:left;background:#F3F7EC;border:0;border-radius:10px;padding:8px 10px;cursor:pointer;font:14px 'HD Inter',var(--zh-sans,sans-serif);color:inherit}
+.bn-b{background:#2F7A3A;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px 'HD Inter',sans-serif;cursor:pointer;min-height:42px}.bn-b.o{background:#E8F1DF;color:#24361F}
+@media (max-width:860px){.bn-g{grid-template-columns:1fr}}
+
+/* hero-img */
+@media (min-width:821px){body .hx{position:relative}body .hx .hx-art{width:min(56vw,1200px)}body .hx .hx-copy{position:relative;z-index:3;max-width:min(440px,34vw)}body .hx::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--hx-bg) 0,var(--hx-bg) 40%,transparent 58%)}}
+@media (max-width:820px){body .hx .hx-copy{position:relative;z-index:3}}

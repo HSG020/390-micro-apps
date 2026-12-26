@@ -1,0 +1,29 @@
+/* DoorTag — oak doors in a carpeted corridor, brass knobs, colour-coded hanger tags */
+html body.px.mh{--ui-ink:#2A2420;--ui-bg:#F3EEE6;margin:0;min-height:100vh;background:#F3EEE6;color:#2A2420;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.mh-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.mh-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.mh-h h1{margin:0;font:800 44px/1 'HD Fraunces',serif;color:#7A4B2A}.mh-h p{margin:6px 0 0;font-size:15px;color:#6B5E54;max-width:640px}
+.mh-clk{display:flex;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:8px 12px;border:1px solid #E0D5C6}.mh-clk b{font:700 24px 'HD Space Mono',monospace;margin-right:4px}
+.mh-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mh-kpi div{background:#fff;border-radius:10px;padding:12px;border:1px solid #E0D5C6;display:flex;flex-direction:column;min-width:0}.mh-kpi b{font:800 26px 'HD Fraunces',serif}.mh-kpi b.bad{color:#B3261E}.mh-kpi span{font-size:14px;color:#6B5E54}
+.mh-hall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px 16px 14px;background:linear-gradient(#E8DFD2 0 78%,#8C6B52 78% 80%,#5E4A3C 80%);border-radius:14px}
+.mh-door{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mh-frame{position:relative;background:linear-gradient(90deg,#A8723F,#C08A55 50%,#A8723F);border:8px solid #6E4A2B;border-bottom:0;border-radius:6px 6px 0 0;min-height:300px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.mh-plate{background:#E9D9A8;color:#4A3A1C;font-size:14px;font-weight:700;padding:4px 10px;border-radius:4px;box-shadow:inset 0 0 0 2px #B89A4E;text-align:center}
+.mh-knob{position:absolute;right:12px;top:52%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF1B8,#C9A227 60%,#7D6210)}
+.mh-tag{position:relative;width:78%;background:#fff;border-radius:10px 10px 14px 14px;padding:26px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.2);border-top:8px solid #2E7D4F}
+.mh-hole{position:absolute;top:6px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#C08A55;box-shadow:inset 0 0 0 3px #fff}
+.mh-tag b{font:800 20px 'HD Fraunces',serif;color:#2E7D4F}.mh-tag small{font-size:14px;color:#6B5E54;overflow-wrap:anywhere}.mh-cd{color:#A15C00!important;font-weight:700}
+.mh-door.wait .mh-tag{border-top-color:#D98E04}.mh-door.wait .mh-tag b{color:#A15C00}.mh-door.busy .mh-tag{border-top-color:#B3261E}.mh-door.busy .mh-tag b{color:#B3261E}.mh-door.rel .mh-tag{border-top-color:#7A7F86}.mh-door.rel .mh-tag b{color:#5A5F66}
+.mh-tl{position:relative;height:14px;background:#fff;border-radius:7px;overflow:hidden}.mh-tl i{position:absolute;top:0;bottom:0;background:#9BB8D3}.mh-tl i.ci{background:#B3261E}.mh-tl i.rl{background:repeating-linear-gradient(45deg,#C8CCD0 0 4px,#fff 4px 8px)}.mh-tl b{position:absolute;top:0;bottom:0;width:2px;background:#2A2420}
+.mh-b{all:unset;cursor:pointer;box-sizing:border-box;background:#7A4B2A;color:#fff;font-size:14px;font-weight:700;padding:8px 12px;border-radius:8px;text-align:center}.mh-b.o{background:#fff;color:#7A4B2A;box-shadow:inset 0 0 0 2px #7A4B2A}
+.mh-lk{all:unset;cursor:pointer;font-size:14px;color:#7A4B2A;text-decoration:underline}
+.mh-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.mh-card{background:#fff;border-radius:12px;padding:16px;border:1px solid #E0D5C6;display:flex;flex-direction:column;gap:10px;min-width:0}.mh-card h2{margin:0;font:700 18px 'HD Fraunces',serif}
+.mh-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.mh-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}.mh-form .w,.mh-form .mh-b{grid-column:1/-1}
+.mh-form input,.mh-form select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #D6C8B6;border-radius:8px;min-width:0;width:100%;box-sizing:border-box;background:#fff;color:#2A2420}
+.mh-list{list-style:none;margin:0;padding:0}.mh-list li{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid #F0EAE1}.mh-ti{flex:1;min-width:0;overflow-wrap:anywhere}.mh-list em{font-style:normal;color:#6B5E54}
+.mh-dot{width:10px;height:10px;border-radius:50%;background:#9BB8D3;flex:none}.mh-dot.ci{background:#B3261E}.mh-dot.rl{background:#A0A4A8}
+.mh-x{all:unset;cursor:pointer;font-size:18px;color:#B3261E;padding:0 6px}
+.mh-note{margin:0;font-size:14px;color:#6B5E54}.mh-err{margin:0;font-size:14px;color:#B3261E}.mh-empty{margin:0;font-size:14px;color:#6B5E54;background:#F7F3EC;border-radius:8px;padding:12px}
+.mh-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.mh-hall{grid-template-columns:1fr 1fr}.mh-main{grid-template-columns:1fr}.mh-kpi{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.mh-h h1{font-size:34px}.mh-form{grid-template-columns:1fr 1fr}.mh-hall{padding:12px 10px}.mh-tag{width:100%;box-sizing:border-box}.mh-frame{min-height:260px;padding:10px 6px}}

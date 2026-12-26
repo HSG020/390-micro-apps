@@ -1,0 +1,28 @@
+/* Escapement — watch-movement skeleton: the RFP's requirements are gears laid out on a guilloché plate; a gear turns (and its teeth mesh into the mainspring) once it is linked to an approved answer from the firm's library; jewels mark items needing partner sign-off; the balance wheel ticks down to the deadline; the answer library is a slim drawer of brass-edged cards. Rhodium silver, ruby jewels, blued steel, gold */
+body.px.rfm{margin:0;min-height:100vh;background:#1D2430;color:#E9EDF2;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.rf-w{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.rf-w h1{margin:0;font:800 24px 'HD Inter';color:#D9C27A}
+.rf-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:12px}.rf-g>*{min-width:0}
+.rf-plate{background:repeating-radial-gradient(circle at 50% 50%,#C9CED6 0 2px,#B7BDC6 2px 4px);border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;box-shadow:inset 0 0 0 6px #8C939D,0 12px 30px rgba(0,0,0,.45)}.rf-plate>*{min-width:0}
+.rf-gear{all:unset;cursor:pointer;text-align:center;color:#1D2430;font-size:14px}
+.rf-gear .gw{width:84px;height:84px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#1D2430 0 12px,transparent 13px),repeating-conic-gradient(var(--c) 0 10deg,transparent 10deg 20deg);display:grid;place-items:center;position:relative}
+.rf-gear .gw:after{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle,#1D2430 0 8px,var(--c) 9px)}
+.rf-gear.ok .gw{animation:rf-spin 6s linear infinite}@keyframes rf-spin{to{transform:rotate(360deg)}}
+.rf-gear .jw{display:inline-block;width:12px;height:12px;border-radius:50%;background:#C0182E;box-shadow:0 0 6px #FF4060;vertical-align:middle;margin-left:4px}
+.rf-gear.on .nm{outline:2px solid #1D2430;border-radius:3px}
+.rf-gear .nm{margin-top:6px;font-weight:700;word-break:break-word}
+.rf-pn{background:#F4F1E8;color:#1D2430;border-radius:8px;padding:12px;font-size:14px}
+.rf-pn h3{margin:0 0 6px;font:700 17px 'HD Inter'}
+.rf-pn select,.rf-pn textarea{width:100%;box-sizing:border-box;padding:6px;font:14px 'HD Inter';border:1px solid #A9A08A;border-radius:4px;margin-top:4px}
+.rf-pn textarea{min-height:110px}
+.rf-dr{background:#2A3342;border-radius:6px;padding:10px;margin-top:12px;font-size:14px;max-height:220px;overflow:auto}
+.rf-lc{border-left:4px solid #D9C27A;background:#1D2430;padding:6px 8px;margin:6px 0}
+.rf-bw{display:flex;gap:14px;align-items:center;background:#2A3342;border-radius:8px;padding:10px;margin-top:12px;font-size:14px;flex-wrap:wrap}
+.rf-bal{width:46px;height:46px;border-radius:50%;border:3px solid #6E9BD8;position:relative;animation:rf-tick 1s steps(2) infinite}.rf-bal:after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:#6E9BD8}@keyframes rf-tick{50%{transform:rotate(40deg)}}
+.rf-ck{font:800 22px 'HD JetBrains Mono';color:#D9C27A}
+.rf-warn{color:#9E1F14;font-weight:700}
+.rf-b{all:unset;cursor:pointer;padding:7px 11px;border-radius:6px;background:#D9C27A;color:#1D2430;font:700 14px 'HD Inter';margin:6px 6px 0 0;display:inline-block}.rf-b.o{background:transparent;color:#D9C27A;border:1px solid #D9C27A}.rf-pn .rf-b.o{color:#1D2430;border-color:#1D2430}
+@media(max-width:860px){.rf-g{grid-template-columns:minmax(0,1fr)}.rf-plate{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.rf-gear.ok .gw,.rf-bal{animation:none}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

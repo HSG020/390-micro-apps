@@ -1,0 +1,32 @@
+/* SpikeShelf — shared-kitchen pine shelf with string-hung manila tags, a steel receipt spike, thermal-paper slips */
+html body.px.sp{--ui-ink:#2D2A26;--ui-bg:#EFE9DF;margin:0;min-height:100vh;background:#EFE9DF;color:#2D2A26;font-family:'HD Work Sans',var(--zh-sans,sans-serif)}
+.sp-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.sp-h{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}.sp-h>div:first-child{flex:1 1 260px}.sp-h h1{margin:0;font:800 42px/1 'HD Work Sans',sans-serif;color:#8A5A2B}.sp-h p{margin:6px 0 0;font-size:15px;color:#6B6358}
+.sp-me{display:flex;gap:4px;align-items:center;font-size:14px;color:#6B6358}.sp-me button{all:unset;cursor:pointer;border-radius:50%;padding:2px;border:2px solid transparent}.sp-me button[aria-pressed=true]{border-color:#2D2A26}
+.sp-av{display:inline-flex;width:28px;height:28px;border-radius:50%;color:#fff;font-style:normal;font-size:14px;font-weight:700;align-items:center;justify-content:center;flex:none}
+.sp-tabs{display:flex;gap:4px}.sp-tabs button{all:unset;cursor:pointer;padding:8px 16px;font-size:15px;font-weight:700;border-radius:8px;background:#fff}.sp-tabs button[aria-pressed=true]{background:#2D2A26;color:#fff}
+.sp-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}.sp-main>*{min-width:0}.sp-side{display:flex;flex-direction:column;gap:14px}
+.sp-card{background:#FFFDF8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 #D8CDBB}.sp-card h2{margin:0;font-size:18px}
+.sp-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px 14px;padding-top:18px;border-top:12px solid #C89B65;box-shadow:inset 0 3px 0 #A97C48}
+.sp-tag{position:relative;background:var(--c);padding:22px 12px 10px;clip-path:polygon(18% 0,82% 0,100% 14%,100% 100%,0 100%,0 14%);display:flex;flex-direction:column;gap:6px;min-height:130px}
+.sp-tag::before{content:'';position:absolute;top:-18px;left:50%;width:1px;height:26px;background:#6B6358}
+.sp-hole{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#FFFDF8;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.sp-tag small{font-size:14px;font-weight:700;color:rgba(0,0,0,.6)}.sp-tag p{margin:0;font-size:15px;flex:1}.sp-tr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp-done summary{cursor:pointer;font-size:14px;color:#6B6358}.sp-done p{font-size:14px;margin:6px 0;color:#6B6358}
+.sp-kinds{display:flex;gap:6px;flex-wrap:wrap}.sp-kinds button{all:unset;cursor:pointer;font-size:14px;padding:5px 12px;border-radius:14px;background:var(--c,#F1ECE3);border:2px solid transparent}.sp-kinds button[aria-pressed=true]{border-color:#2D2A26;font-weight:700}
+.sp-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#6B6358}.sp-f input,.sp-f select,.sp-row input{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #CDBFA8;border-radius:9px;background:#fff;color:#2D2A26;min-width:0}
+.sp-row{display:flex;gap:8px}.sp-row input{flex:1}
+.sp-rule{border-bottom:1px dashed #D8CDBB;padding:6px 0;display:flex;flex-direction:column;gap:2px}.sp-rule p{margin:0;font-size:15px}.sp-rule small{font-size:14px;color:#6B6358}.sp-rule.pass p::before{content:'✔ ';color:#5E9E5A}.sp-rule div{display:flex;gap:10px}
+.sp-spike{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:20px 0 30px;background:radial-gradient(ellipse at 50% 100%,#9AA0A6 0 60px,transparent 61px) bottom/100% 26px no-repeat}
+.sp-pin{position:absolute;top:0;bottom:16px;left:50%;width:4px;transform:translateX(-50%);background:linear-gradient(90deg,#8C9399,#E3E6E9,#8C9399);border-radius:2px 2px 0 0}
+.sp-rc{position:relative;width:min(320px,92%);background:#fff;padding:12px 14px;margin-top:-4px;transform:rotate(var(--r));box-shadow:0 2px 4px rgba(0,0,0,.12);display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-family:'HD IBM Plex Mono',monospace;border-top:2px dashed #E3DCCF}
+.sp-rc b{font-size:15px}.sp-rc span{font-size:16px;font-weight:700}.sp-rc small{grid-column:1/-1;font-size:14px;color:#6B6358}.sp-rc .sp-lk{grid-column:1/-1;justify-self:start}
+.sp-bals{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sp-bals div{display:flex;gap:6px;align-items:center;font-size:15px}.sp-bals span{flex:1}.sp-bals .pos{color:#3E7D3A}.sp-bals .neg{color:#B3261E}
+.sp-tr2{list-style:none;padding:0;margin:0}.sp-tr2 li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed #D8CDBB;font-size:15px}
+.sp-b{all:unset;cursor:pointer;background:#2D2A26;color:#fff;padding:8px 16px;border-radius:9px;font-size:15px;font-weight:700;align-self:flex-start}.sp-b.o{background:#fff;color:#2D2A26;border:2px solid #2D2A26;padding:6px 14px}
+.sp-b:focus-visible,.sp-lk:focus-visible,.sp-kinds button:focus-visible,.sp-tabs button:focus-visible,.sp-me button:focus-visible{outline:2px solid #3D8EB9;outline-offset:2px}
+.sp-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#2F5D80}.sp-lk.on{font-weight:700;color:#8A5A2B}
+.sp-err{color:#B3261E;font-size:14px;margin:0}.sp-mut{font-size:14px;color:#6B6358;margin:0}
+.sp-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.sp-main{grid-template-columns:1fr}}
+@media (max-width:520px){.sp-h h1{font-size:34px}.sp-rail{grid-template-columns:1fr 1fr;gap:20px 10px}}

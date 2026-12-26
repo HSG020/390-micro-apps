@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../../assets/hd.js" data-demo="lead-gen-landing"></script><script src="i18n.js"></script><title>Leads — Brightline Solar (Demo)</title><style>
+body{margin:0;font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;background:#f8fafc;color:#0f1d2b}.top{background:#0f1d2b;color:#fff;padding:18px 32px;display:flex;justify-content:space-between;align-items:center}.top a{color:#fcd34d}
+main{padding:28px 32px}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}.c{background:#fff;border:1px solid #e8edf2;border-radius:14px;padding:16px 18px}.c small{color:#64748b;font-size:13px}.c b{display:block;font-size:26px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e8edf2}th{background:#f1f5f9;text-align:left;font-size:13px;text-transform:uppercase;color:#64748b;padding:10px 12px}td{padding:11px 12px;border-top:1px solid #f1f5f9}
+.p{font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px}.New{background:#fef3c7;color:#92400e}.Contacted{background:#dbeafe;color:#1e40af}.Booked{background:#dcfce7;color:#166534}.note{color:#64748b;font-size:13px;margin-top:12px}
+@media(max-width:900px){main{padding:16px;overflow-x:auto}.k{grid-template-columns:1fr 1fr!important}table{display:block;overflow-x:auto;font-size:13px}.c b{font-size:22px}body{overflow-x:hidden}}
+/* batch3-lead */
+/* b3-floor */
+.c small,th,.p,.note,td{font-size:13px!important}
+.top a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:14px}
+@media(max-width:640px){.c small,th,.p,.note,td,.c b{font-size:14px!important}.k{grid-template-columns:1fr 1fr!important}}
+
+</style><style id="hd-mobile">@media(max-width:640px){.hero h1{font-size:1.7rem}.pkgs,.grid,.stats{grid-template-columns:1fr!important}table{display:block;overflow-x:auto}.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column}}</style>
+</head><body><div class="top"><b>☀ Brightline · Lead inbox (Demo)</b><a href="index.html">← Back to landing page</a></div><main>
+<div class="k" id="k"></div><table><thead><tr><th>Ref</th><th>Received</th><th>Name</th><th>Email</th><th>Phone</th><th>ZIP</th><th>Bill</th><th>Owner</th><th>Source</th><th>Status</th></tr></thead><tbody id="t"></tbody></table>
+<p class="note">In a live build each submission is also sent to email / CRM (HubSpot, Zoho, Google Sheets) via webhook. In this demo, leads are stored in the browser and sample rows are fictional.</p></main>
+<script>
+const S=[['Grace','Holloway','85016',210,'google'],['Omar','Reyes','78704',160,'facebook'],['Hannah','Pike','92103',320,'google'],['Victor','Lam','85251',140,'direct'],['Erin','Walsh','73301',260,'newsletter'],['Sam','Okafor','92008',190,'facebook']].map(([f,l,z,b,s],i)=>({ref:'BL-'+(48210+i*137),at:new Date(Date.now()-(i+1)*5.3e6*(i+1)).toISOString(),first:f,last:l,email:(f[0]+l).toLowerCase()+'@example.com',phone:'(555) 01'+(i+2)+'-'+(4100+i*311),zip:z,bill:b,owner:true,source:s,status:['Contacted','New','Booked','Contacted','New','Booked'][i]}));
+const all=[...JSON.parse(localStorage.getItem('bl-leads')||'[]').map(x=>({...x,status:'New'})),...S];
+document.getElementById('k').innerHTML=[['Leads this week',all.length],['New (uncontacted)',all.filter(x=>x.status==='New').length],['Assessments booked',all.filter(x=>x.status==='Booked').length],['Avg. monthly bill','$'+Math.round(all.reduce((a,x)=>a+x.bill,0)/all.length)]].map(([a,b])=>`<div class="c"><small>${a}</small><b>${b}</b></div>`).join('');
+document.getElementById('t').innerHTML=all.map(x=>`<tr><td><b data-noi18n>${x.ref}</b></td><td data-noi18n>${new Date(x.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td data-noi18n>${x.first} ${x.last}</td><td>${x.email}</td><td>${x.phone}</td><td>${x.zip}</td><td>$${x.bill}</td><td>${x.owner?'Yes':'No'}</td><td>${x.source}</td><td><span class="p ${x.status}">${x.status}</span></td></tr>`).join('');
+</script></body></html>

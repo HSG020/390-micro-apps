@@ -1,0 +1,22 @@
+/* CoatCheck — theatre cloakroom skeleton: a long counter with a rail of numbered brass coat tags (each a paid member's pass, with days left), a cloakroom ticket stub for each join request, the bot as the attendant's chat window, and a velvet rope that only drops when the stub is paid. Velvet burgundy, brass, cream ticket, coat-hanger black */
+body.px.ccp{margin:0;min-height:100vh;background:#3A0F1A;color:#F6EBDD;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.cc-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.cc-w h1{margin:0;font:800 24px 'HD Inter';color:#E8C77A}
+.cc-rail{margin-top:14px;padding:18px 14px 12px;background:linear-gradient(#5A1A28,#3A0F1A);border-top:6px solid #C9A24A;border-radius:6px;display:flex;gap:12px;overflow-x:auto}
+.cc-tag{all:unset;cursor:pointer;flex:0 0 96px;text-align:center;font-size:14px;position:relative;padding-top:18px}
+.cc-tag:before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:#C9A24A}
+.cc-tag .t{background:radial-gradient(circle at 50% 14px,#3A0F1A 6px,#E8C77A 7px);border-radius:10px 10px 40px 40px;color:#3A0F1A;padding:22px 6px 10px;font:800 18px 'HD JetBrains Mono';box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.cc-tag.on .t{outline:3px solid #fff}.cc-tag.exp .t{filter:grayscale(1) brightness(.7)}
+.cc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}.cc-g>*{min-width:0}
+.cc-stubs{display:flex;flex-direction:column;gap:8px}
+.cc-st{background:#F6EBDD;color:#3A0F1A;border-radius:4px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-left:8px dashed #3A0F1A}
+.cc-st b{font:800 16px 'HD JetBrains Mono'}
+.cc-chat{background:#17212B;color:#E6EDF3;border-radius:8px;padding:12px;font-size:14px;min-height:200px}
+.cc-chat h3{margin:0 0 8px;font:700 16px 'HD Inter';color:#E6EDF3}
+.cc-msg{background:#24323F;border-radius:8px;padding:8px 10px;margin:6px 0;max-width:92%;white-space:pre-wrap}.cc-msg.me{background:#2B5278;margin-left:auto}
+.cc-set{background:#F6EBDD;color:#3A0F1A;border-radius:6px;padding:12px;margin-top:14px;font-size:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.cc-set>*{min-width:0}
+.cc-set input,.cc-set select{width:100%;box-sizing:border-box;padding:6px;font:14px 'HD Inter';border:1px solid #A88B5A;border-radius:4px}
+.cc-b{all:unset;cursor:pointer;padding:7px 11px;border-radius:6px;background:#E8C77A;color:#3A0F1A;font:700 14px 'HD Inter';margin:4px 6px 0 0;display:inline-block}.cc-b.o{background:transparent;color:#E8C77A;border:1px solid #E8C77A}.cc-st .cc-b.o,.cc-set .cc-b.o{color:#3A0F1A;border-color:#3A0F1A}
+@media(max-width:860px){.cc-g{grid-template-columns:minmax(0,1fr)}.cc-set{grid-template-columns:repeat(2,minmax(0,1fr))}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

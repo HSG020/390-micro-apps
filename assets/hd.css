@@ -1,0 +1,96 @@
+/* 汇点 AI · shared demo chrome — light, matches showcase v5 + demo-ui.css */
+:root{
+  --hd-ink:#151515; --hd-mute:#6E6A63; --hd-line:rgba(21,21,21,.12);
+  --hd-surface:rgba(255,255,255,.92); --hd-bg:#F3F1EC; --hd-acc:#1D6B50;
+  --hd-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+}
+.hd-bar{
+  position:fixed;z-index:2147483000;display:flex;gap:2px;align-items:center;
+  font:550 13px/1 var(--hd-font);color:var(--hd-ink);
+  background:var(--hd-surface);padding:4px;border-radius:999px;
+  border:1px solid var(--hd-line);
+  box-shadow:0 1px 2px rgba(21,21,21,.05),0 8px 24px rgba(21,21,21,.10);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+}
+.hd-bl{left:16px;bottom:16px}.hd-br{right:16px;bottom:16px}
+.hd-tl{left:16px;top:16px}.hd-tr{right:16px;top:16px}
+.hd-bc{left:50%;transform:translateX(-50%);bottom:16px}
+.hd-bar a,.hd-bar button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;color:var(--hd-ink);white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+@media (hover:hover) and (pointer:fine){.hd-bar a:hover,.hd-bar button:hover{background:rgba(21,21,21,.06)}}
+.hd-bar a:focus-visible,.hd-bar button:focus-visible{outline:2px solid var(--hd-acc);outline-offset:2px}
+.hd-back{color:var(--hd-mute)!important}
+@media (hover:hover) and (pointer:fine){.hd-back:hover{color:var(--hd-ink)!important}}
+.hd-lang{display:inline-flex;padding:2px;border-radius:999px;background:rgba(21,21,21,.05)}
+.hd-lang button{height:28px;padding:0 10px;font-size:12px;color:var(--hd-mute)}
+.hd-lang button.on{background:#fff;color:var(--hd-ink);font-weight:650;box-shadow:0 1px 2px rgba(21,21,21,.12)}
+.hd-what{background:var(--hd-ink)!important;color:#fff!important;font-weight:600!important}
+@media (hover:hover) and (pointer:fine){.hd-what:hover{background:#000!important}}
+.hd-what::before{content:"";width:6px;height:6px;border-radius:50%;background:#7FC4A4}
+.hd-sep{width:1px;height:18px;background:var(--hd-line);margin:0 2px}
+
+.hd-toast{
+  position:fixed;left:50%;bottom:76px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  z-index:2147483001;background:var(--hd-ink);color:#fff;padding:12px 18px;border-radius:12px;
+  font:550 14px/1.45 var(--hd-font);
+  box-shadow:0 12px 32px rgba(21,21,21,.22);transition:opacity .22s,transform .22s cubic-bezier(.2,.7,.1,1);
+  max-width:min(92vw,520px);text-align:center;
+}
+.hd-toast.on{opacity:1;transform:translate(-50%,0)}
+
+.hd-scrim{position:fixed;inset:0;z-index:2147483001;background:rgba(21,21,21,.28);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.hd-scrim.on{opacity:1;visibility:visible}
+.hd-panel{
+  position:fixed;top:0;right:0;height:100%;width:min(480px,100vw);z-index:2147483002;
+  background:var(--hd-bg);color:var(--hd-ink);
+  border-left:1px solid var(--hd-line);
+  box-shadow:-24px 0 64px rgba(21,21,21,.14);
+  transform:translateX(104%);transition:transform .42s cubic-bezier(.2,.7,.1,1);
+  display:flex;flex-direction:column;font:15px/1.65 var(--hd-font);
+}
+.hd-panel.on{transform:none}
+.hd-panel:not(.on){visibility:hidden;pointer-events:none;width:0!important;min-width:0!important;border:0!important;padding:0!important;overflow:hidden!important;box-shadow:none!important}
+
+.hd-phead{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--hd-line)}
+.hd-phead b{font-size:18px;line-height:1.3;flex:1;font-weight:650;letter-spacing:-.02em}
+.hd-tag{font-size:11px;font-weight:650;padding:4px 8px;border-radius:6px;letter-spacing:.06em;color:var(--hd-acc);background:#E3EFE9}
+.hd-x{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;font-size:22px;line-height:1;color:var(--hd-mute);border-radius:8px}
+@media (hover:hover) and (pointer:fine){.hd-x:hover{background:rgba(21,21,21,.06);color:var(--hd-ink)}}
+.hd-x:focus-visible{outline:2px solid var(--hd-acc)}
+.hd-pbody{padding:8px 24px 20px;overflow:auto;flex:1}
+.hd-pbody h4{margin:22px 0 8px;font-size:11px;font-weight:650;color:var(--hd-mute);letter-spacing:.08em;text-transform:uppercase}
+.hd-pbody p{margin:4px 0;color:#3C3A36}
+.hd-pbody ul,.hd-pbody ol{margin:4px 0;padding-left:20px;color:#3C3A36}
+.hd-pbody li{margin:5px 0}
+.hd-lead{font-size:17px!important;color:var(--hd-ink)!important;line-height:1.55!important;margin-top:14px!important;letter-spacing:-.005em}
+.hd-note{
+  margin-top:22px!important;font-size:13px;color:#3C3A36!important;line-height:1.6;
+  background:#fff;border:1px solid var(--hd-line);border-radius:10px;padding:12px 14px;
+}
+.hd-pfoot{padding:16px 24px;border-top:1px solid var(--hd-line)}
+.hd-go{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;height:48px;
+  background:var(--hd-ink);color:#fff;border-radius:999px;font-weight:600;transition:background .15s;
+}
+@media (hover:hover) and (pointer:fine){.hd-go:hover{background:var(--hd-acc)}}
+.hd-go:focus-visible{outline:2px solid var(--hd-acc);outline-offset:2px}/* mobile: compact bar, never hides the last line of content */
+@media (max-width:640px){
+  .hd-bl{left:10px;bottom:10px}.hd-br{right:10px;bottom:10px}
+  .hd-bar{font-size:13px}
+  .hd-bar a,.hd-bar button{height:36px;padding:0 11px}
+  .hd-back .hd-lbl{display:none}
+  .hd-lang button{height:32px;padding:0 9px}
+  body.hd-has-bar{padding-bottom:64px}
+  body.hd-has-bar.has-tabbar{padding-bottom:132px}
+  body.has-tabbar .hd-bar{bottom:76px}
+  .hd-panel{width:100vw;border-left:0}
+  .hd-phead,.hd-pbody,.hd-pfoot{padding-left:18px;padding-right:18px}
+  .hd-toast{bottom:64px}
+  body.has-tabbar .hd-toast{bottom:130px}}
+@media (prefers-reduced-motion:reduce){
+  .hd-panel,.hd-toast,.hd-bar a,.hd-bar button,.hd-go,.hd-scrim{transition:none!important}}
+@media print{.hd-bar,.hd-panel,.hd-toast,.hd-scrim{display:none!important}}/* hide the floating demo bar while an overlay (sheet / drawer / modal) is open so it never covers actions */
+.hd-bar{transition:opacity .2s,transform .2s}
+body.hd-hide .hd-bar,body.cart-open .hd-bar,body.dr-open .hd-bar,body.ui-nav-open .hd-bar,body:has(.ui-modal.on) .hd-bar{opacity:0;pointer-events:none;transform:translateY(8px)}

@@ -1,0 +1,26 @@
+/* SandHour — dusk lilac room, brass hourglass, warm sand, incense smoke */
+body.px.hg{margin:0;min-height:100vh;background:linear-gradient(#2B2537,#3B3148);color:#F1EAE0;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.hg-w{max-width:1000px;margin:0 auto;padding:16px 14px 40px}.hg-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.hg-w h1{margin:0;font:500 38px 'HD Cormorant Garamond','HD Lora',var(--zh-serif,serif);color:#E8C47A}.hg-w header>span{font-size:15px;color:#BDB2C8}
+.hg-stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center;background:rgba(255,255,255,.05);border-radius:16px;padding:20px}
+.hg-vis{display:flex;justify-content:center;align-items:flex-end;gap:30px}.hg-glass{width:150px;height:auto}
+.hg-cap{stroke:#B8935A;stroke-width:8;stroke-linecap:round}.hg-shape{fill:rgba(255,255,255,.08);stroke:#D9CBB4;stroke-width:2}.hg-sand{fill:#E8C47A}.hg-stream{stroke:#E8C47A;stroke-width:2;stroke-dasharray:3 3;animation:hg-fl .4s linear infinite}
+@keyframes hg-fl{to{stroke-dashoffset:-6}}
+.hg-inc{position:relative;display:flex;flex-direction:column;align-items:center;width:40px;height:230px;justify-content:flex-end}
+.hg-stick{width:4px;background:#7A4E2D;position:relative;transition:height 1s linear}.hg-stick b{position:absolute;top:-3px;left:-1px;width:6px;height:6px;border-radius:50%;background:#FF8A3D;box-shadow:0 0 8px #FF8A3D}
+.hg-holder{width:36px;height:10px;border-radius:5px;background:#B8935A}
+.hg-smoke{position:absolute;bottom:100%;left:50%;width:2px;height:0}.hg-smoke i{position:absolute;bottom:-160px;left:-6px;width:14px;height:14px;border-radius:50%;background:rgba(230,225,240,.35);opacity:0}
+.hg-smoke.on i{animation:hg-sm 3.6s ease-out infinite}.hg-smoke.on i:nth-child(2){animation-delay:1.2s}.hg-smoke.on i:nth-child(3){animation-delay:2.4s}
+@keyframes hg-sm{0%{transform:translate(0,0) scale(.6);opacity:.6}100%{transform:translate(14px,-70px) scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hg-smoke.on i,.hg-stream{animation:none}.hg-stick{transition:none}}
+.hg-info{display:flex;flex-direction:column;gap:12px}.hg-info h2{margin:0;font:500 26px 'HD Cormorant Garamond','HD Lora',var(--zh-serif,serif)}
+.hg-info label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:#BDB2C8}.hg-info input:not([type]){font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:9px 11px;border-radius:10px;border:1px solid #5A4E6B;background:#231E2E;color:#F1EAE0}
+.hg-pick{display:flex;gap:6px;flex-wrap:wrap}.hg-chip{background:transparent;color:#F1EAE0;border:1px solid #5A4E6B;border-radius:999px;padding:7px 13px;font-size:15px;cursor:pointer}.hg-chip.on{background:#E8C47A;color:#2B2537;border-color:#E8C47A}
+.hg-rit{font-size:15px;color:#E8C47A}.hg-int{margin:0;font:18px 'HD Lora',var(--zh-serif,serif);color:#E3D9EC}.hg-clock{font:600 56px 'HD JetBrains Mono',monospace;letter-spacing:.02em}
+.hg-fast{flex-direction:row!important;align-items:center;gap:6px!important}
+.hg-err{margin:0;background:#4A2A33;color:#FFC2C9;border-radius:8px;padding:7px 10px;font-size:14px}
+.hg-log{margin-top:16px;background:rgba(255,255,255,.05);border-radius:16px;padding:16px}.hg-log h2{margin:0 0 10px;font-size:17px;font-weight:500}.hg-log h2 b{font:600 22px 'HD JetBrains Mono',monospace;color:#E8C47A}
+.hg-log ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.hg-log li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:15px}.hg-d{color:#E8C47A;min-width:44px}.hg-log em{flex-basis:100%;color:#BDB2C8;font-size:14px;padding-left:54px}
+.hg-empty{margin:0;color:#BDB2C8;font-size:15px}
+.hg-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.hg-b{background:#E8C47A;color:#2B2537;border:0;border-radius:10px;padding:9px 15px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.hg-b.o{background:transparent;color:#F1EAE0;border:1px solid #5A4E6B}
+@media (max-width:760px){.hg-stage{grid-template-columns:1fr;padding:14px}.hg-glass{width:120px}.hg-clock{font-size:44px}.hg-log em{padding-left:0}}

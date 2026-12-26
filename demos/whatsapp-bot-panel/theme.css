@@ -1,0 +1,28 @@
+/* FlowRail — metro map: white board, green main line, grey branch, phone on the right */
+body.px.fr{margin:0;min-height:100vh;background:#F2F4F3;color:#1B2420;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.fr-w{max-width:1300px;margin:0 auto;padding:16px 14px 40px}.fr-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.fr-w h1{margin:0;font:700 34px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#128C4A}.fr-w header>span{font-size:15px;color:#5A6862}
+.fr-g{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}.fr-g>*{min-width:0}
+.fr-left{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.fr-left h2{margin:4px 0 0;font-size:17px}
+.fr-map{position:relative;height:230px;background:#FAFBFA;border:1px solid #E1E6E3;border-radius:10px}
+.fr-line{position:absolute;background:#25A55F;border-radius:6px}.fr-line.main{left:6%;right:8%;top:30%;height:10px;margin-top:-5px}.fr-line.br{left:48%;width:10px;margin-left:-5px;top:30%;height:48%;background:#9AA5A0}
+.fr-loop{position:absolute;left:52%;top:52%;font-size:14px;color:#5A6862;background:#fff;padding:0 4px}
+.fr-st{all:unset;cursor:pointer;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+.fr-st i{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #25A55F;box-sizing:border-box}.fr-st.alt i{border-color:#9AA5A0}.fr-st.past i{background:#25A55F}
+.fr-st.on i{width:30px;height:30px;background:#FFD23F;border-color:#1B2420;box-shadow:0 0 0 6px rgba(255,210,63,.4)}
+.fr-st span{font-size:14px;font-weight:600;white-space:nowrap;background:#fff;padding:0 4px;border-radius:4px;transform:translateY(16px);position:absolute;top:22px}.fr-st:focus-visible i{outline:3px solid #1B2420;outline-offset:3px}
+.fr-ed{background:#F1FAF4;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}.fr-ed h3{margin:0;font-size:15px}.fr-ed textarea{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:8px;border:1px solid #CFD8D3;border-radius:8px}
+.fr-mut{margin:0;font-size:14px;color:#5A6862}.fr-err{margin:0;background:#FDE3DF;color:#8E2414;border-radius:6px;padding:6px 9px;font-size:14px}
+.fr-t{width:100%;border-collapse:collapse;font-size:15px}.fr-t th,.fr-t td{text-align:left;padding:6px;border-bottom:1px solid #E9EDEB}.fr-t th{font-size:14px;color:#5A6862}
+.fr-phone{background:#ECE5DD;border-radius:28px;border:8px solid #1B2420;display:flex;flex-direction:column;height:640px;overflow:hidden}
+.fr-ph{background:#075E54;color:#fff;padding:12px 14px;display:flex;flex-direction:column}.fr-ph b{font-size:16px}.fr-ph small{font-size:14px;opacity:.85}
+.fr-log{list-style:none;margin:0;padding:10px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.fr-log li{max-width:82%;padding:7px 10px;border-radius:10px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.fr-log li.b{background:#fff;align-self:flex-start}.fr-log li.u{background:#D9FDD3;align-self:flex-end}.fr-log li.e{background:#FFF0E0}.fr-log .fr-empty{max-width:100%;align-self:center;color:#5A6862;background:transparent}
+.fr-qr{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 6px}.fr-q{background:#fff;border:1px solid #25A55F;color:#0F6E3B;border-radius:999px;padding:5px 12px;font:600 14px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer}
+.fr-in{display:flex;gap:6px;padding:8px;background:#F0F0F0;margin:0}.fr-in input{flex:1;min-width:0;font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:8px 12px;border:0;border-radius:999px}
+.fr-new{margin:6px 8px 8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fr-btns{display:flex;gap:6px;flex-wrap:wrap}.fr-b{background:#128C4A;color:#fff;border:0;border-radius:8px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.fr-b.o{background:#fff;color:#1B2420;border:1px solid #CFD8D3}
+.fr-q:focus-visible,.fr-b:focus-visible{outline:3px solid #1B2420;outline-offset:2px}
+@media (max-width:980px){.fr-g{grid-template-columns:1fr}.fr-phone{height:560px}}
+@media (max-width:600px){.fr-map{height:260px}.fr-st span{font-size:14px;writing-mode:vertical-rl;transform:translateY(10px);padding:2px 0}.fr-t{font-size:14px}.fr-t th:nth-child(5),.fr-t td:nth-child(5){display:none}}

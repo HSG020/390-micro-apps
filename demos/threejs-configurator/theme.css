@@ -1,0 +1,30 @@
+/* Kubo — warm plaster room, oak floor grid, fabric-coloured isometric blocks */
+body.px.ku{margin:0;min-height:100vh;background:#EFEAE3;color:#25221F;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ku-w{max-width:1280px;margin:0 auto;padding:16px 14px 40px}.ku-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.ku-w h1{margin:0;font:500 38px 'HD Cormorant Garamond',var(--zh-serif,serif);color:#5C4632}.ku-w header span{font-size:15px;color:#625A52}
+.ku-g{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;gap:14px;align-items:start}.ku-g>*{min-width:0}
+.ku-side,.ku-quote{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}.ku-g h2{margin:4px 0 0;font-size:17px}
+.ku-mods,.ku-fab{display:flex;flex-direction:column;gap:5px}.ku-mods button,.ku-fab button{background:#F6F3EE;border:1.5px solid transparent;border-radius:9px;padding:7px 10px;text-align:left;cursor:pointer;font:15px 'HD Inter',var(--zh-sans,sans-serif);color:#25221F;display:flex;gap:8px;align-items:center}
+.ku-mods button{flex-direction:column;align-items:flex-start}.ku-mods small,.ku-fab small{display:block;font-size:14px;color:#6E665E}.ku-mods button[aria-pressed=true],.ku-fab button[aria-pressed=true]{border-color:#5C4632;background:#fff}
+.ku-fab i{width:28px;height:28px;border-radius:50%;background:var(--s);flex:none;box-shadow:inset 0 -3px 0 #0002}
+.ku-seg{display:flex;border:1.5px solid #D8D0C4;border-radius:9px;overflow:hidden}.ku-seg button{flex:1;background:#fff;border:0;padding:7px 8px;font:15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;color:#25221F;white-space:nowrap}.ku-seg button[aria-pressed=true]{background:#5C4632;color:#fff}
+.ku-stage{background:#E4DCD0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ku-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#625A52}.ku-top .ku-seg{flex:none}
+.ku-scene{height:440px;display:flex;align-items:center;justify-content:center;perspective:1400px}
+.ku-floor{display:grid;grid-template-columns:repeat(var(--cw),56px);grid-template-rows:repeat(var(--ch),56px);background:repeating-linear-gradient(90deg,#C9A57A 0 56px,#BF9A6E 56px 112px);border:6px solid #9C7A55;transform-style:preserve-3d;transition:transform .5s}
+.ku-scene.iso .ku-floor{transform:rotateX(56deg) rotateZ(-38deg)}
+@media (prefers-reduced-motion:reduce){.ku-floor{transition:none}}
+.ku-c{border:1px solid #0001;background:none;cursor:copy;padding:0}.ku-c:hover{background:#fff4}
+.ku-b{position:relative;margin:2px;border:0;border-radius:8px;cursor:pointer;background:var(--f1);transform-style:preserve-3d;padding:0;color:#fff;font:600 14px 'HD Inter',var(--zh-sans,sans-serif)}
+.iso .ku-b{transform:translateZ(calc(var(--h) * 28px));box-shadow:0 0 0 1px #0003,3px 3px 0 var(--f2),6px 6px 0 var(--f2),9px 9px 0 var(--f2),12px 12px 0 var(--f2),16px 16px 10px #0004}
+.top .ku-b{box-shadow:inset 0 0 0 3px var(--f2)}
+.ku-b span{display:block;padding:4px;text-shadow:0 1px 2px #0006}.iso .ku-b span{opacity:0}
+.ku-b.k-otto{border-radius:50%}.ku-b.k-corner{border-radius:8px 8px 8px 24px}.ku-b.k-chaise{border-radius:8px 8px 20px 20px}
+.ku-b.sel{outline:3px solid #fff;outline-offset:2px}
+.ku-selbar{display:flex;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:8px 10px;flex-wrap:wrap;font-size:15px}
+.ku-quote dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:15px}.ku-quote dt{color:#6E665E}.ku-quote dd{margin:0;text-align:right}
+.ku-price{margin:4px 0;font:500 36px 'HD Cormorant Garamond',var(--zh-serif,serif);text-align:right}
+.ku-warn{margin:0;background:#FFF1CC;border-radius:8px;padding:8px;font-size:14px}.ku-empty{margin:0;color:#6E665E;font-size:15px}
+.ku-btns{display:flex;gap:6px;flex-wrap:wrap}.ku-b2{background:#5C4632;color:#fff;border:0;border-radius:9px;padding:8px 13px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.ku-b2.o{background:#fff;color:#25221F;border:1px solid #D8D0C4}.ku-b2:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:1100px){.ku-g{grid-template-columns:240px minmax(0,1fr)}.ku-quote{grid-column:1/-1}}
+@media (max-width:760px){.ku-g{grid-template-columns:1fr}.ku-scene{height:320px}.ku-floor{grid-template-columns:repeat(var(--cw),32px);grid-template-rows:repeat(var(--ch),32px);background:repeating-linear-gradient(90deg,#C9A57A 0 32px,#BF9A6E 32px 64px)}}

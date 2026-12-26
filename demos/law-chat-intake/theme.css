@@ -1,0 +1,22 @@
+/* CaseDesk — conversational-questionnaire skeleton: one centred column where an intake assistant asks one question at a time in large serif type, answers are chips/inputs that fold into the transcript, a thin progress line on top; a second mode is a client case tracker as a vertical milestone line. Ink navy on warm paper, Cormorant Garamond + Inter */
+body.px.lci{margin:0;min-height:100vh;background:#F6F1E7;color:#1E2A44;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.lc-pr{position:sticky;top:0;height:4px;background:#E7DFCE;z-index:3}.lc-pr i{display:block;height:4px;background:#1E2A44;transition:width .4s}
+.lc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:760px;margin:0 auto;padding:16px 16px 0}.lc-top h1{font:600 26px 'HD Cormorant Garamond';margin:0;color:#1E2A44}
+.lc-tab{all:unset;cursor:pointer;padding:5px 12px;border-radius:16px;border:1px solid #1E2A44;font-size:14px}.lc-tab.on{background:#1E2A44;color:#F6F1E7}
+.lc-col{max-width:760px;margin:0 auto;padding:10px 16px 120px}
+.lc-tr{opacity:.8}.lc-qa{padding:10px 0;border-bottom:1px solid #E7DFCE}.lc-qa .q{font:500 18px 'HD Cormorant Garamond';color:#5B6478}.lc-qa .a{font-size:16px;margin-top:2px;display:flex;justify-content:space-between;gap:10px}.lc-qa .a button{all:unset;cursor:pointer;font-size:14px;color:#9A6B1F;text-decoration:underline}
+.lc-now{padding:28px 0 10px;animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lc-now .n{font-size:14px;color:#9A6B1F;letter-spacing:.1em}.lc-now h2{font:600 34px/1.15 'HD Cormorant Garamond';margin:6px 0 6px;color:#1E2A44}.lc-now p{color:#5B6478;margin:0 0 14px}
+.lc-ch{display:flex;flex-wrap:wrap;gap:8px}.lc-c{all:unset;cursor:pointer;padding:10px 16px;border:1.5px solid #1E2A44;border-radius:10px;font-size:16px;background:#fff}@media (hover:hover) and (pointer:fine){.lc-c:hover{background:#1E2A44;color:#F6F1E7}}.lc-c b{display:inline-block;width:22px;height:22px;border:1px solid currentColor;border-radius:4px;text-align:center;font-size:14px;line-height:22px;margin-right:8px}
+.lc-in{width:100%;box-sizing:border-box;font:22px 'HD Cormorant Garamond';border:0;border-bottom:2px solid #1E2A44;background:transparent;padding:6px 0;color:#1E2A44;outline:0}
+.lc-ok{all:unset;cursor:pointer;margin-top:14px;padding:9px 18px;border-radius:8px;background:#1E2A44;color:#F6F1E7;font-weight:600;font-size:15px}.lc-ok.g{background:transparent;color:#1E2A44;border:1.5px solid #1E2A44}
+.lc-er{color:#B42318;font-size:14px;margin-top:6px;min-height:18px}
+.lc-flag{background:#FEF3C7;border-left:4px solid #B45309;padding:8px 12px;margin:10px 0;font-size:15px}.lc-flag.r{background:#FEE4E2;border-color:#B42318}
+.lc-ms{position:relative;padding-left:30px;margin-top:14px}.lc-ms::before{content:'';position:absolute;left:10px;top:4px;bottom:4px;width:2px;background:#C9BFA8}
+.lc-m{position:relative;padding:8px 0 16px}.lc-m::before{content:'';position:absolute;left:-26px;top:10px;width:14px;height:14px;border-radius:50%;background:#F6F1E7;border:2px solid #C9BFA8}.lc-m.d::before{background:#1E2A44;border-color:#1E2A44}.lc-m.c::before{background:#9A6B1F;border-color:#9A6B1F;box-shadow:0 0 0 4px rgba(154,107,31,.2)}
+.lc-m b{font:600 19px 'HD Cormorant Garamond'}
+.lc-q{background:#fff;border:1px solid #E7DFCE;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px;cursor:pointer}.lc-q.on{border-color:#1E2A44}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+/* Keyboard business controls */
+[data-q]:focus-visible{outline:3px solid #A16207;outline-offset:3px}

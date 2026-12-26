@@ -1,0 +1,21 @@
+/* PunchCard — gym kraft cards with punched holes, chalk-board side panel */
+body.px.tp{margin:0;min-height:100vh;background:#2B2D2F;color:#F2EEE6;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.tp-w{max-width:1260px;margin:0 auto;padding:16px 14px 40px}.tp-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.tp-w h1{margin:0;font:400 44px/1 'HD Bebas Neue','HD Oswald',var(--zh-sans,sans-serif);letter-spacing:1px;color:#F5B83D}.tp-w header>span{font-size:15px;color:#B9B4AA}
+.tp-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.tp-g>*{min-width:0}
+.tp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tp-cards>*{min-width:0}
+.tp-card{all:unset;box-sizing:border-box;cursor:pointer;background:#D9C29A;color:#2A2218;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;border:3px solid transparent;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.tp-card.sel{border-color:#F5B83D;box-shadow:0 0 0 3px rgba(245,184,61,.35)}.tp-card:focus-visible{outline:3px solid #fff}
+.tp-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.tp-top b{font-size:18px}.tp-card small{font-size:14px;color:#5B4C36}
+.tp-tag{font-size:14px;padding:2px 8px;border-radius:999px;background:#2A2218;color:#F2EEE6;white-space:nowrap}.tp-tag.lo{background:#C2410C}.tp-tag.ex{background:#7A1D1D}.tp-tag.dn{background:#2F6B3A}
+.tp-holes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px 0}
+.tp-h{aspect-ratio:1;border-radius:50%;border:2px dashed #8A7350;display:flex;flex-direction:column;align-items:center;justify-content:center;font:14px 'HD JetBrains Mono',monospace;color:#8A7350;min-width:0}
+.tp-h.on{background:#2B2D2F;border:2px solid #2B2D2F;color:#F5B83D}.tp-h i{font-style:normal;font-size:14px}.tp-h b{font-size:14px;color:#F2EEE6;font-weight:500;line-height:1.1;text-align:center}
+.tp-holes.n20 .tp-h b,.tp-holes.n20 .tp-h i{font-size:14px}.tp-holes.n20{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tp-ft{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;justify-content:space-between}.tp-ft .ow{color:#9A1B1B;font-weight:700}
+.tp-add{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;background:#37393C;border-radius:10px;padding:10px}.tp-add input,.tp-add select,.tp-side input,.tp-side select{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:7px 9px;border-radius:6px;border:1px solid #55585C;background:#1F2123;color:#F2EEE6;min-width:0}.tp-add input{flex:1 1 160px}
+.tp-side{background:#1F3A2E;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 6px #5A4128}.tp-side h2{margin:0;font:400 30px 'HD Bebas Neue','HD Oswald',var(--zh-sans,sans-serif);letter-spacing:.5px}
+.tp-side label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:#CFE0D4}.tp-side hr{width:100%;border:0;border-top:1px dashed #6E8F7C}.tp-nx{margin:0;font-size:15px}
+.tp-btns{display:flex;gap:6px;flex-wrap:wrap}.tp-b{background:#F5B83D;color:#2A2218;border:0;border-radius:6px;padding:8px 12px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.tp-b.o{background:transparent;color:#F2EEE6;border:1px solid #8FB09C}.tp-b:disabled{opacity:.45;cursor:default}
+.tp-err{margin:0;background:#7A1D1D;color:#fff;border-radius:6px;padding:7px 9px;font-size:14px}.tp-empty{font-size:15px;color:#B9B4AA}
+@media (max-width:900px){.tp-g{grid-template-columns:1fr}.tp-cards{grid-template-columns:1fr}}

@@ -1,0 +1,23 @@
+/* NowServing — barbershop pole red/blue on cream, LED board in amber */
+html body.px.jh{--ui-ink:#1F2A44;--ui-bg:#F6F1E7;margin:0;min-height:100vh;background:#F6F1E7;color:#1F2A44;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.jh-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.jh-h h1{margin:0;font:800 44px/1 'HD Space Grotesk',sans-serif;color:#C8102E}.jh-h p{margin:6px 0 0;font-size:15px;color:#55607A;max-width:720px}
+.jh-led{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#14110F;border-radius:14px;padding:14px 20px;border:4px solid #2C2622;color:#FFB627;font-family:'HD Space Grotesk',monospace}
+.jh-led-l{display:flex;align-items:baseline;gap:10px}.jh-led-l small{font-size:16px}.jh-led-l b{font-size:46px;letter-spacing:.08em;text-shadow:0 0 10px rgba(255,182,39,.6)}.jh-led-r{font-size:20px;color:#FFD27A;overflow-wrap:anywhere;min-width:0}
+.jh-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.jh-kpi div{background:#fff;border-radius:12px;padding:12px;border-top:5px solid #1D4E89;display:flex;flex-direction:column;min-width:0}.jh-kpi b{font:800 24px 'HD Space Grotesk',sans-serif}.jh-kpi span{font-size:14px;color:#55607A}
+.jh-warn{margin:0;background:#FFE3E3;color:#8A1020;border-radius:10px;padding:10px 14px;font-size:14px}
+.jh-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.jh-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 0 #E0D6C3;display:flex;flex-direction:column;gap:10px;min-width:0}.jh-card h2{margin:0;font:700 18px 'HD Space Grotesk',sans-serif;color:#1F2A44}
+.jh-disp{background:repeating-linear-gradient(135deg,#fff 0 18px,#FBF7F0 18px 36px);border:3px solid #1F2A44}
+.jh-form{display:flex;flex-direction:column;gap:10px}.jh-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}.jh-form input[type=text],.jh-form input:not([type]){font:inherit;font-size:15px;padding:9px 10px;border:2px solid #C9BFAE;border-radius:8px;background:#fff;min-width:0}
+.jh-sv{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.jh-sv legend{font-size:14px;font-weight:600;margin-bottom:4px}.jh-rad{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}.jh-rad small{font-size:14px;color:#55607A}
+.jh-b{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#C8102E;color:#fff}.jh-b.s{padding:7px 12px;font-size:14px;background:#1D4E89}.jh-b.o{background:#fff;color:#1F2A44;border:2px solid #1F2A44}.jh-b:disabled{opacity:.45;cursor:not-allowed}
+.jh-lk{font:inherit;font-size:14px;background:none;border:0;color:#8A1020;text-decoration:underline;cursor:pointer;padding:4px}
+.jh-err{margin:0;color:#B00020;font-size:14px}
+.jh-tk{align-self:center;width:180px;max-width:100%;background:#FFFDF6;border:2px dashed #1F2A44;border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:14px}.jh-tk b{font:800 38px 'HD Space Grotesk',sans-serif;color:#C8102E}.jh-tk small{font-size:14px;letter-spacing:.1em}
+.jh-chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.jh-ch{border:2px solid #D9CFBD;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}.jh-ch.busy{border-color:#1D4E89;background:#EEF4FB}.jh-ch b{font-size:15px}.jh-no{font:800 24px 'HD Space Grotesk',sans-serif;color:#1D4E89}.jh-free{color:#2E7D32;font-weight:700}
+.jh-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.jh-q,.jh-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.jh-q li,.jh-log li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;border-bottom:1px solid #EFE7D8;padding:6px 0}.jh-q b,.jh-log b{font:700 16px 'HD Space Grotesk',sans-serif;min-width:52px}.jh-q small,.jh-log small{color:#55607A;font-size:14px;margin-left:auto}
+.jh-empty{margin:0;color:#55607A;font-size:14px}
+.jh-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.jh-main{grid-template-columns:1fr}.jh-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.jh-led-l b{font-size:36px}}

@@ -1,0 +1,20 @@
+/* Vow Line — transit-map skeleton: the wedding day drawn as a metro diagram, one coloured line per party (couple, family, vendors, photo), stations at timed moments, interchanges where lines meet, a running "train" for the simulated clock, a station-info board below like a platform display. White map paper, bold line colours, Barlow */
+body.px.rs{margin:0;min-height:100vh;background:#F7F7F2;color:#1A1A1A;font-family:'HD Barlow','HD Inter',var(--zh-sans,sans-serif)}
+.rs-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;border-bottom:6px solid #1A1A1A;background:#fff}
+.rs-top h1{font:800 26px 'HD Barlow';margin:0}.rs-lg{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700}.rs-lg button{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:14px;border:2px solid transparent}.rs-lg button.off{opacity:.35}.rs-lg i{width:22px;height:6px;border-radius:3px;display:inline-block}
+.rs-map{overflow-x:auto;padding:10px 12px;background:#fff;margin:14px 22px;border-radius:12px;box-shadow:0 2px 0 #1A1A1A}
+.rs-map svg{display:block;min-width:900px}.rs-map text{font-family:'HD Barlow';font-size:14px}
+.rs-st{cursor:pointer}@media (hover:hover) and (pointer:fine){.rs-st:hover circle{stroke-width:6}}
+.rs-brd{margin:0 22px 110px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.rs-pd{background:#111827;color:#FDE68A;border-radius:12px;padding:16px;font-family:'HD JetBrains Mono',monospace;min-width:0}.rs-pd h2{color:#FDE68A;font:700 18px 'HD JetBrains Mono';margin:0 0 8px}
+.rs-pd .r{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed #374151;font-size:14px}.rs-pd .r b{width:52px;flex:none}.rs-pd .w{color:#F87171}
+.rs-pn{background:#fff;border-radius:12px;padding:16px;border:2px solid #1A1A1A;min-width:0}.rs-pn h2{font:800 20px 'HD Barlow';margin:0 0 6px;color:#1A1A1A}
+.rs-pn label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}.rs-pn input,.rs-pn select{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:15px 'HD Barlow';padding:6px;border:2px solid #1A1A1A;border-radius:8px}
+.rs-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:8px;background:#1A1A1A;color:#fff;font-weight:700;font-size:14px}.rs-b.g{background:#fff;color:#1A1A1A;border:2px solid #1A1A1A}.rs-b.r{background:#DC2626}
+.rs-clk{font:700 20px 'HD JetBrains Mono';background:#111827;color:#FDE68A;padding:4px 10px;border-radius:8px}
+small{font-size:14px}
+@media(max-width:900px){.rs-brd{grid-template-columns:1fr;margin:0 12px 110px}.rs-map{margin:12px}.rs-g{grid-template-columns:1fr}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+/* Keyboard business controls */
+g[data-ev]:focus-visible{outline:3px solid #2563EB;outline-offset:5px}

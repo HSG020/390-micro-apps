@@ -1,0 +1,17 @@
+/* Sprout Trail — game level-map skeleton: a long winding path up a hillside with numbered level bubbles (locked / open / starred), scenery islands per world, a sticky top bar with stars and hearts; a level opens as a full-screen play card; a gated parent corner. Sky-to-meadow gradient, chunky rounded shapes, Patrick Hand */
+body.px.kl{margin:0;min-height:100vh;background:linear-gradient(#7DD3FC,#BBF7D0 45%,#86EFAC);color:#14532D;font-family:'HD Patrick Hand','HD Inter',var(--zh-sans,sans-serif);font-size:18px}
+.kl h1,.kl h2,.kl h3{color:#14532D}
+.kl-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:8px 16px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}.kl-top h1{margin:0;font:400 28px 'HD Patrick Hand'}.kl-pill{background:#fff;border-radius:20px;padding:3px 12px;font-size:18px;box-shadow:0 3px 0 #16A34A}
+.kl-map{position:relative;max-width:720px;margin:0 auto;padding-bottom:120px}.kl-map svg{display:block;width:100%}
+.kl-n{cursor:pointer}@media (hover:hover) and (pointer:fine){.kl-n:hover circle.o{transform-box:fill-box;transform-origin:center;transform:scale(1.08)}}
+.kl-play{position:fixed;inset:0;z-index:20;background:rgba(20,83,45,.55);display:grid;place-items:center;padding:14px}
+.kl-card{background:#FFFBEB;border-radius:28px;max-width:520px;width:100%;padding:22px;text-align:center;box-shadow:0 10px 0 #CA8A04;box-sizing:border-box}
+.kl-card h2{font:400 30px 'HD Patrick Hand';margin:0}.kl-q{font-size:44px;margin:16px 0}
+.kl-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kl-o{all:unset;cursor:pointer;background:#fff;border:4px solid #16A34A;border-radius:18px;padding:12px;font-size:30px;box-shadow:0 5px 0 #16A34A}.kl-o:active{transform:translateY(4px);box-shadow:0 1px 0 #16A34A}.kl-o.no{border-color:#DC2626;box-shadow:0 5px 0 #DC2626;animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.kl-b{all:unset;cursor:pointer;background:#16A34A;color:#fff;border-radius:16px;padding:8px 16px;font-size:20px;box-shadow:0 4px 0 #14532D}.kl-b.g{background:#fff;color:#14532D}
+.kl-pr{height:12px;background:#DCFCE7;border-radius:6px;margin:10px 0}.kl-pr i{display:block;height:12px;background:#22C55E;border-radius:6px}
+.kl-pc table{width:100%;border-collapse:collapse;font-family:'HD Inter';font-size:14px}.kl-pc td,.kl-pc th{border-bottom:1px solid #E5E7EB;padding:4px;text-align:left}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+/* Keyboard business controls */
+g[data-lv]:focus-visible{outline:4px solid #14532D;outline-offset:5px}

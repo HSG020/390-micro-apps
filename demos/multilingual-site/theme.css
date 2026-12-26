@@ -1,0 +1,20 @@
+/* Atlas Valves — industrial: steel grey, safety red handwheel, gauge dials */
+body.px.av{margin:0;min-height:100vh;background:#E7ECEF;background-image:linear-gradient(#0000 96%,#C9D2D8 96%),linear-gradient(90deg,#0000 96%,#C9D2D8 96%);background-size:32px 32px;color:#1C2830;font-family:'HD Barlow',var(--zh-sans,sans-serif)}
+.av-w{max-width:1240px;margin:0 auto;padding:16px 14px 40px}.av-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.av-w h1{margin:0;font:700 40px 'HD Barlow Condensed',var(--zh-sans,sans-serif);letter-spacing:.04em;text-transform:uppercase;color:#C0392B}.av-w header span{font-size:15px}
+.av-g{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}.av-g>*{min-width:0}.av-ctl,.av-main{display:flex;flex-direction:column;gap:12px}
+.av-card{background:#fff;border:2px solid #C9D2D8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:15px}.av-card h2{margin:0;font:700 22px 'HD Barlow Condensed',var(--zh-sans,sans-serif);text-transform:uppercase}
+.av-wrap{display:flex;justify-content:center}.av-wheel{width:180px}
+.av-langs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.av-langs button,.av-tabs button{background:#F1F4F6;border:2px solid #C9D2D8;border-radius:8px;padding:8px;font:600 15px 'HD Barlow',var(--zh-sans,sans-serif);cursor:pointer;color:#1C2830}.av-langs button.on,.av-tabs button[aria-selected=true]{background:#1C2830;color:#fff;border-color:#1C2830}
+.av-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}.av-gs div{display:flex;flex-direction:column;align-items:center}.av-gs svg{width:100%;max-width:70px}.av-gs b{font-size:16px}.av-gs small{font-size:14px;color:#56656F}
+.av-mute{font-size:14px;color:#56656F;margin:0}
+.av-btns{display:flex;flex-wrap:wrap;gap:6px}.av-b{background:#C0392B;color:#fff;border:0;border-radius:8px;padding:9px 14px;font:700 15px 'HD Barlow',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.av-b.o{background:#F1F4F6;color:#1C2830;border:1px solid #C9D2D8}
+.av-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.av-site{background:#fff;border-radius:12px;overflow:hidden;border:2px solid #1C2830;font-size:16px}.av-site nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#1C2830;color:#fff;padding:10px 14px;font-size:15px}
+.av-hero{padding:22px 18px;background:linear-gradient(120deg,#F1F4F6,#DDE3E7)}.av-hero h2{margin:0 0 6px;font:700 34px 'HD Barlow Condensed',var(--zh-sans,sans-serif)}.av-hero p{margin:0 0 12px;max-width:560px}
+.av-prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}.av-prod div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:15px}.av-prod svg{width:70px}
+.av-form{padding:14px;display:flex;flex-direction:column;gap:8px;border-top:1px solid #DDE3E7}.av-form h3{margin:0;font-size:18px}.av-form label{display:flex;flex-direction:column;gap:3px;font-size:15px}.av-form input,.av-tr input{font:15px 'HD Barlow',var(--zh-sans,sans-serif);padding:8px;border:1.5px solid #C9D2D8;border-radius:6px;min-width:0}
+.av-fb{background:#FFE7A3;outline:1px dashed #E0A100;border-radius:3px}
+.av-tbl{background:#fff;border-radius:12px;border:2px solid #C9D2D8;display:flex;flex-direction:column}.av-tr{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.2fr);gap:8px;padding:6px 10px;border-bottom:1px solid #EEF1F3;align-items:center;font-size:15px}.av-tr.h{font-weight:700;background:#F1F4F6}.av-tr.miss{background:#FFF8E1}.av-tr code{font-size:14px}
+.av-log{margin:0;padding-left:18px;font-size:15px}.av-pre{white-space:pre-wrap;word-break:break-all;font:14px 'HD JetBrains Mono',monospace;background:#F1F4F6;padding:10px;border-radius:8px}
+@media (max-width:900px){.av-g{grid-template-columns:1fr}.av-tr{grid-template-columns:1fr}.av-tr.h{display:none}.av-prod{grid-template-columns:1fr}}

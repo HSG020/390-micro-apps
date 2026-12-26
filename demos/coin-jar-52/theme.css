@@ -1,0 +1,18 @@
+/* CoinJar — kitchen shelf, mason jar, brass coins, mint labels */
+body.px.cj{margin:0;min-height:100vh;background:#E6F0EA;color:#2B3338;font-family:'HD Fredoka',var(--zh-sans,sans-serif)}
+.cj-w{max-width:1200px;margin:0 auto;padding:16px 14px 40px}.cj-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.cj-w h1{margin:0;font:600 40px 'HD Fredoka',var(--zh-sans,sans-serif);color:#C28A12}.cj-w header span{font-size:15px}
+.cj-g{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px}.cj-g>*{min-width:0}
+.cj-left{display:flex;flex-direction:column;gap:10px;background:linear-gradient(#0000 calc(100% - 18px),#B98A5E 0);background-color:#F7F3EA;border-radius:16px;padding:14px 14px 28px}
+.cj-jar{width:100%;max-width:300px;align-self:center}
+.cj-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cj-stats div{background:#fff;border-radius:10px;padding:8px;display:flex;flex-direction:column}.cj-stats small{font-size:14px;color:#5F6B70}.cj-stats b{font-size:19px}
+.cj-done{background:#C28A12;color:#fff;border-radius:10px;padding:8px;text-align:center;margin:0;font-size:16px}
+.cj-ctl{display:flex;flex-direction:column;gap:8px;font-size:15px}.cj-ctl label{display:flex;align-items:center;gap:8px}.cj-ctl select{font:15px 'HD Fredoka',var(--zh-sans,sans-serif);padding:6px;border-radius:8px;border:1.5px solid #C9D6CE}
+.cj-seg{display:flex;border:1.5px solid #C9D6CE;border-radius:10px;overflow:hidden}.cj-seg button{flex:1;background:#fff;border:0;padding:8px 4px;font:15px 'HD Fredoka',var(--zh-sans,sans-serif);cursor:pointer;color:#2B3338}.cj-seg button[aria-checked=true]{background:#2B3338;color:#F2C94C}
+.cj-mute{font-size:14px;color:#5F6B70;margin:0}
+.cj-btns{display:flex;gap:6px;flex-wrap:wrap}.cj-b{background:#C28A12;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 15px 'HD Fredoka',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.cj-b.o{background:#fff;color:#2B3338;border:1px solid #C9D6CE}.cj-b:disabled{opacity:.45;cursor:not-allowed}
+.cj-card{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}.cj-card h2{margin:0;font:600 24px 'HD Fredoka',var(--zh-sans,sans-serif)}.cj-card h2 small{font-size:15px;color:#5F6B70}
+.cj-grid{display:grid;gap:5px}.cj-grid.w52,.cj-grid.r52{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}.cj-grid.d365{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
+.cj-c{background:#F2F6F3;border:1.5px solid #D5E1DA;border-radius:8px;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:15px 'HD Fredoka',var(--zh-sans,sans-serif);color:#2B3338;min-height:38px;justify-content:center}
+.cj-c small{font-size:14px;color:#5F6B70}.cj-c.on{background:radial-gradient(circle at 40% 35%,#F7D774,#C28A12);border-color:#9C7416;color:#3A2A05}.cj-c.on small{color:#3A2A05}
+@media (max-width:860px){.cj-g{grid-template-columns:1fr}}

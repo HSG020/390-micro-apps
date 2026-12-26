@@ -1,0 +1,27 @@
+/* TruckDash — truck cab dashboard: matte black panel, round analog gauges per ingredient, amber 86 warning lamps */
+html body.px.tk{--ui-ink:#F1EDE4;--ui-bg:#1D1E20;margin:0;min-height:100vh;background:#1D1E20;color:#F1EDE4;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.tk-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.tk-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.tk-h>div{flex:1 1 260px}.tk-h h1{margin:0;font:800 44px/1 'HD Oswald','HD Space Grotesk',sans-serif;color:#F5A524;letter-spacing:1px}.tk-h p{margin:6px 0 0;font-size:15px;color:#BDB8AE}
+.tk-tabs{display:flex;gap:4px;background:#2A2B2E;border-radius:10px;padding:4px}.tk-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:15px;font-weight:700;color:#BDB8AE}.tk-tabs button[aria-pressed=true]{background:#F5A524;color:#1D1E20}
+.tk-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}.tk-main>*{min-width:0}
+.tk-card{background:#2A2B2E;border:1px solid #3A3B3F;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-x:auto}.tk-card h2{margin:0;font-size:18px}.tk-card h3{margin:6px 0 0;font-size:16px}
+.tk-spots{display:flex;flex-direction:column;gap:8px}.tk-spots button{all:unset;cursor:pointer;padding:10px 14px;border-radius:10px;border:2px solid #45464B;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.tk-spots b{font-size:16px}.tk-spots small{font-size:14px;color:#BDB8AE}.tk-spots button[aria-pressed=true]{border-color:#F5A524;background:#3A2F1A}
+.tk-tb{width:100%;border-collapse:collapse;font-size:15px}.tk-tb th{text-align:left;font-size:14px;color:#BDB8AE;font-weight:600;padding:6px;border-bottom:1px solid #45464B}.tk-tb td{padding:6px;border-bottom:1px solid #35363A}.tk-tb tr.short b{color:#F5A524}
+.tk-tb input{font:inherit;font-size:15px;width:80px;padding:5px 7px;border:1px solid #55565B;border-radius:6px;background:#1D1E20;color:#F1EDE4}
+.tk-cab{background:linear-gradient(#26272A,#18191B);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 2px 0 #3A3B3F}
+.tk-gauges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tk-g{background:#111214;border-radius:50% 50% 14px 14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;border:2px solid #3A3B3F}.tk-g svg{width:100%;max-width:120px}
+.tk-g .arc{fill:none;stroke:#55565B;stroke-width:6}.tk-g .red{fill:none;stroke:#D9453C;stroke-width:6}.tk-g .ndl{stroke:#F5A524;stroke-width:3;transform-origin:50px 56px;transition:transform .4s}.tk-g circle{fill:#F5A524}
+.tk-g b{font-size:14px}.tk-g small{font-size:14px;color:#BDB8AE}.tk-g.low{border-color:#D9453C}
+.tk-odo{display:flex;gap:10px;flex-wrap:wrap;font-family:'HD IBM Plex Mono',monospace;font-size:15px}.tk-odo span{background:#0C0D0E;color:#9BE89B;padding:6px 12px;border-radius:6px}
+.tk-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tk-sell{all:unset;cursor:pointer;position:relative;background:#3A3B3F;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 0 #111}.tk-sell:active{transform:translateY(3px);box-shadow:0 2px 0 #111}.tk-sell b{font-size:18px}.tk-sell small{font-size:14px;color:#BDB8AE}
+.tk-lamp{position:absolute;top:10px;right:10px;font:800 14px 'HD Oswald',sans-serif;padding:2px 8px;border-radius:6px;background:#3D2A10;color:#6B5530}.tk-sell.e86{cursor:not-allowed;opacity:.85}.tk-sell.e86 .tk-lamp{background:#F5A524;color:#1D1E20;box-shadow:0 0 12px #F5A524}
+.tk-big b{display:block;font:800 44px 'HD Oswald',sans-serif;color:#F5A524}.tk-big small{font-size:14px;color:#BDB8AE}
+.tk-list{list-style:none;margin:0;padding:0}.tk-list li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #35363A;font-size:15px}
+.tk-b{all:unset;cursor:pointer;background:#F5A524;color:#1D1E20;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:800;align-self:flex-start}.tk-b.o{background:transparent;color:#F5A524;border:2px solid #F5A524;padding:7px 14px}
+.tk-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#F5C46A}
+.tk-b:focus-visible,.tk-lk:focus-visible,.tk-sell:focus-visible,.tk-spots button:focus-visible,.tk-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tk-err{color:#FFB4A8;font-size:14px;margin:0}.tk-mut{font-size:14px;color:#BDB8AE;margin:0}.tk-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.tk-main{grid-template-columns:1fr}.tk-gauges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.tk-btns{grid-template-columns:1fr}.tk-gauges{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,64 @@
+/* PinBoard — content approval pipeline on a cork board: post ideas are sticky notes moving through Draft → In review → Changes → Approved → Scheduled; editing a note checks the per-channel length limit; submitting sends it to the approver's phone, where a simulated messenger bot offers Approve / Request changes (with a comment); approved posts get a schedule date; a doc-database style editor; CSV export; reset. Brand, posts and approver are fictional; nothing is sent to Notion, Telegram or any channel. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$;
+var Z=[['draft',LL('草稿','Draft')],['review',LL('待审','In review')],['changes',LL('要改','Changes')],['ok',LL('已通过','Approved')],['sched',LL('已排期','Scheduled')],['published',LL('已发布（模拟）','Published (simulated)')]];
+var CH={x:['X',280,'#BFDBFE'],li:['LinkedIn',3000,'#BBF7D0'],ig:['Instagram',2200,'#FBCFE8'],nl:[LL('通讯','Newsletter'),5000,'#FDE68A']};
+function seed(){ var P=[['draft','x',LL('周五上新预告','Friday drop teaser'),LL('周五 10 点，秋季燕麦拿铁回归。转发抽 3 位送一周免费。','Friday 10am: the autumn oat latte is back. Repost for a chance to win a free week.')],['draft','ig',LL('门店幕后','Behind the counter'),LL('凌晨 5 点的烘豆房是什么样？带你看看。','What does the roastery look like at 5am? Come along.')],['review','li',LL('招聘：咖啡师','Hiring: baristas'),LL('我们在招两位周末咖啡师，欢迎推荐。','We\u2019re hiring two weekend baristas. Referrals welcome.')],['changes','x',LL('十月优惠','October offer'),LL('全场买一送一，仅限本周，手慢无，快来！！！今天就来，带上朋友一起来，再带上同事和邻居，我们准备了足够多的杯子和笑脸等你们。','BOGO on everything this week only, be quick!!! Come today, bring friends, bring coworkers and neighbours, we have plenty of cups and smiles waiting for every single one of you, plus pastries, playlists and the comfiest corner seats in town all week long. Tell everyone you know and tag us in every single photo you take today!')],['sched','nl',LL('十月通讯','October newsletter'),LL('本月新品、咖啡课和会员活动一览。','New drinks, brewing classes and member events this month.')]];
+ return {notes:P.map(function(p,i){ return {id:'n'+(i+1),z:p[0],ch:p[1],t:p[2],b:p[3],cm:p[0]==='changes'?LL('语气太急、感叹号太多，再精简一点','Too pushy and too long for X — trim it'):'',d:p[0]==='sched'?'2026-10-28':''}; }),chat:[{me:0,t:LL('你好，我是审批机器人。新提交的内容会出现在这里。','Hi, I\u2019m the approval bot. New submissions show up here.')}],sel:null}; }
+// Shared legacy slots are read-only. Copy this app's complete shape into its own slot.
+function legacyObject(v){return !!v&&typeof v==='object'&&!Array.isArray(v);}
+function legacyText(v){return typeof v==='string'||legacyObject(v)&&typeof v.zh==='string'&&typeof v.en==='string';}
+function legacyFlag(v){return v===0||v===1||v===false||v===true;}
+function isLegacyState(o){
+ return legacyObject(o)&&Array.isArray(o.notes)&&o.notes.every(function(n){return legacyObject(n)&&typeof n.id==='string'&&Z.some(function(z){return z[0]===n.z;})&&Object.prototype.hasOwnProperty.call(CH,n.ch)&&legacyText(n.t)&&legacyText(n.b)&&legacyText(n.cm)&&typeof n.d==='string'&&(n.publishedAt===undefined||Number.isFinite(n.publishedAt));})
+  &&Array.isArray(o.chat)&&o.chat.every(function(m){return legacyObject(m)&&legacyFlag(m.me)&&legacyText(m.t)&&(m.n===undefined||typeof m.n==='string')&&(m.k===undefined||legacyFlag(m.k));})
+  &&(o.sel===null||typeof o.sel==='string'&&o.notes.some(function(n){return n.id===o.sel;}));
+}
+try{if(localStorage.getItem('px_contentpinboard_v1')===null){
+ var legacyKey='px_pinboard_v1',prefix=legacyKey+'_recovery_',raw=null,candidates=[];
+ function matchingRaw(key){try{var value=localStorage.getItem(key);return value&&isLegacyState(JSON.parse(value))?value:null;}catch(ignore){return null;}}
+ raw=matchingRaw(legacyKey);
+ if(raw===null){
+  for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key&&key.indexOf(prefix)===0){var match=/^(\d+)_/.exec(key.slice(prefix.length));if(match&&Number.isSafeInteger(+match[1]))candidates.push({key:key,time:+match[1]});}}
+  candidates.sort(function(a,b){return b.time-a.time||b.key.localeCompare(a.key);});
+  for(var j=0;j<candidates.length&&raw===null;j++)raw=matchingRaw(candidates[j].key);
+ }
+ if(raw!==null)localStorage.setItem('px_contentpinboard_v1',raw);
+}}catch(ignore){}
+var st=PX.store('contentpinboard',seed,1),S=st.s,U={}; function save(){ st.save(); }
+S.notes.forEach(function(n){if(n.z==='review'&&!S.chat.some(function(m){return m.k&&m.n===n.id;}))S.chat.push({me:0,n:n.id,k:1,t:LL('待审：「'+T(n.t)+'」\n'+T(n.b),'Pending: '+T(n.t)+'\n'+T(n.b))});});save();
+function N(id){ return S.notes.filter(function(n){return n.id===id;})[0]; }
+function len(n){ return T(n.b).length; }
+function over(n){ return len(n)>CH[n.ch][1]; }
+function rot(id){ var h=0; for(var i=0;i<id.length;i++) h=h*31+id.charCodeAt(i); return ((h%7)-3)*.8+'deg'; }
+function chn(k){ return T(CH[k][0]); }
+function note(n){ return '<div class="pb-note'+(S.sel===n.id?' on':'')+'" style="--c:'+CH[n.ch][2]+';--r:'+rot(n.id)+';--pin:'+(n.z==='changes'?'#DC2626':n.z==='ok'||n.z==='sched'?'#16A34A':'#2563EB')+'" data-n="'+n.id+'" tabindex="0" role="button"><b data-noi18n>'+esc(T(n.t))+'</b><div data-noi18n>'+esc(T(n.b).slice(0,70))+(len(n)>70?'…':'')+'</div><div class="ch">'+esc(chn(n.ch))+' · '+len(n)+'/'+CH[n.ch][1]+(n.d?' · 📅 '+n.d:'')+'</div>'+(n.cm&&n.z==='changes'?'<div class="cm" data-noi18n>“'+esc(T(n.cm))+'”</div>':'')+'</div>'; }
+function editor(){ var n=S.sel&&N(S.sel); if(!n) return '<div class="pb-ed"><h3>'+L('点一张便签编辑','Pick a note to edit')+'</h3><p>'+L('也可以新建一张。提交审批后，审批人在右边手机里点通过或要改。','Or add a new one. After you submit, the approver taps Approve or Request changes on the phone.')+'</p><button class="pb-b" data-act="new">'+L('＋ 新便签','＋ New note')+'</button></div>';
+ return '<div class="pb-ed"><h3>'+L('编辑便签','Edit note')+'</h3><div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px"><label class="pb-f">'+L('标题','Title')+'<input id="et" maxlength="40" value="'+esc(T(n.t))+'"></label><label class="pb-f">'+L('渠道','Channel')+'<select id="ec">'+Object.keys(CH).map(function(k){return '<option value="'+k+'"'+(n.ch===k?' selected':'')+'>'+esc(chn(k))+'</option>';}).join('')+'</select></label><label class="pb-f">'+L('发布日期','Publish date')+'<input id="ed" type="date" value="'+n.d+'"></label></div><label class="pb-f">'+L('正文','Copy')+'<textarea id="eb" rows="4">'+esc(T(n.b))+'</textarea></label><div class="pb-cnt'+(over(n)?' bad':'')+'" id="cnt">'+len(n)+' / '+CH[n.ch][1]+(over(n)?' '+L('超出渠道字数上限','over the channel limit'):'')+'</div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+(n.z==='draft'||n.z==='changes'?'<button class="pb-b" data-act="submit">'+L('提交审批 →','Submit for approval →')+'</button>':'')+(n.z==='ok'?'<button class="pb-b" data-act="sched">'+L('排期','Schedule')+'</button>':'')+(n.z==='sched'?'<button class="pb-b" data-act="publish">'+L('模拟到期发布','Simulate scheduled publication')+'</button>':'')+(n.z!=='draft'?'<button class="pb-b g" data-act="back">'+L('退回草稿','Back to draft')+'</button>':'')+'<button class="pb-b r" data-act="del">'+L('撕掉','Tear off')+'</button><button class="pb-b g" data-act="closen">'+L('关闭','Close')+'</button></div></div>'; }
+function paint(){ $('#app').innerHTML=PX.ribbon(L('品牌与内容虚构；不连接 Notion、Telegram 或任何发布渠道','Fictional brand and posts; no Notion, Telegram or channel connection'))+'<div class="pb-top"><div><h1>PinBoard</h1><p>'+L('内容审批便签墙 · 秋日咖啡馆','Content approval wall · Autumn Café')+'</p></div><span class="sp"></span><button class="pb-b" data-act="new">'+L('＋ 新便签','＋ New note')+'</button><button class="pb-b g" data-act="csv">'+L('内容日历 CSV','Content calendar CSV')+'</button><button class="pb-b r" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div>'+
+ '<div class="pb-lay"><div><div class="pb-cork">'+Z.map(function(z){ var ns=S.notes.filter(function(n){return n.z===z[0];}); return '<div class="pb-zone"><h2>'+esc(T(z[1]))+' ('+ns.length+')</h2>'+ns.map(note).join('')+'</div>'; }).join('')+'</div>'+editor()+'</div>'+
+ '<div class="pb-ph"><div class="pb-scr"><div class="pb-ph-h"><b>'+L('审批机器人','Approval bot')+'</b>'+L('审批人：Mara（主编）· 模拟','Approver: Mara (editor) · simulated')+'</div><div class="pb-msgs" id="msgs">'+S.chat.map(function(m,mi){ var n=m.n&&N(m.n); return '<div class="pb-m'+(m.me?' me':'')+'"><span data-noi18n>'+esc(T(m.t))+'</span>'+(m.k&&n&&n.z==='review'&&!S.chat.slice(mi+1).some(function(later){return later.k&&later.n===m.n;})?'<div class="k"><button data-ap="'+m.n+'">✅ '+L('通过','Approve')+'</button><button data-rq="'+m.n+'">✏️ '+L('要改','Changes')+'</button></div>':'')+'</div>'; }).join('')+'</div></div></div></div>';
+ var ms=$('#msgs'); if(ms) ms.scrollTop=ms.scrollHeight; }
+function grab(){ var n=S.sel&&N(S.sel); if(!n||!$('#et')) return; var changed=T(n.t)!==$('#et').value||T(n.b)!==$('#eb').value||n.ch!==$('#ec').value,reset=changed&&['review','ok','sched','published'].indexOf(n.z)>=0; n.t=$('#et').value; n.b=$('#eb').value; n.ch=$('#ec').value; n.d=$('#ed').value; if(reset){n.z='draft';n.cm='';}return reset; }
+document.addEventListener('input',function(e){ if(e.target.id==='eb'||e.target.id==='ec'){var id=e.target.id,pos=e.target.selectionStart;if(grab()){save();paint();var focus=document.getElementById(id);if(focus){focus.focus();if(focus.setSelectionRange&&pos!=null)focus.setSelectionRange(pos,pos);}return;} var n=N(S.sel), c=$('#cnt'); c.className='pb-cnt'+(over(n)?' bad':''); c.textContent=len(n)+' / '+CH[n.ch][1]+(over(n)?' '+L('超出渠道字数上限','over the channel limit'):''); save(); } });
+document.addEventListener('change',function(e){ if(['et','ec','ed'].indexOf(e.target.id)>=0){ grab(); save(); paint(); } });
+document.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.matches('.pb-note')) e.target.click(); });
+document.addEventListener('click',function(e){ if(e.target.closest('.hd-bar,.hd-panel')) return; var t=e.target.closest('[data-n],[data-act],[data-ap],[data-rq]'); if(!t) return; var d=t.dataset; grab(); var n=S.sel&&N(S.sel);
+ if(d.n){ S.sel=d.n; }
+ else if(d.act==='new'){ var id=PX.uid('n'); S.notes.push({id:id,z:'draft',ch:'x',t:L('新想法','New idea'),b:'',cm:'',d:''}); S.sel=id; }
+ else if(d.act==='closen'){ S.sel=null; }
+ else if(d.act==='submit'){ if(!T(n.t).trim()||!T(n.b).trim()){ PX.toast(L('标题和正文都要写','Title and copy are required')); return; } if(over(n)){ PX.toast(L('超出 '+chn(n.ch)+' 字数上限，先改短','Over the '+chn(n.ch)+' limit — shorten it first')); return; } n.z='review'; n.cm=''; S.chat.push({me:0,n:n.id,k:1,t:LL('新提交：「'+T(n.t)+'」（'+chn(n.ch)+'）\n'+T(n.b),'New: “'+T(n.t)+'” ('+chn(n.ch)+')\n'+T(n.b))}); PX.toast(L('已发到审批人手机（模拟）','Sent to the approver\u2019s phone (simulated)')); }
+ else if(d.ap){var a=N(d.ap);PX.modal(L('审批意见','Approval comment'),'<label class="pb-f">'+L('意见（必填）','Comment (required)')+'<textarea id="ac" rows="3"></textarea></label><p id="ae"></p>','<button class="px-btn" id="apok">'+L('批准','Approve')+'</button>');$('#apok').onclick=function(){var cm=$('#ac').value.trim();if(!cm){$('#ae').textContent=L('请填写审批意见','Enter an approval comment');return;}if(a.z!=='review')return;a.z='ok';a.cm=cm;S.chat.push({me:1,t:LL('✅ 通过「'+T(a.t)+'」：'+cm,'✅ Approved “'+T(a.t)+'”: '+cm)});save();PX.close();paint();};return;}
+ else if(d.rq){ var r=N(d.rq), dl=PX.modal(L('要改什么？','What should change?'),'<label class="pb-f">'+L('给作者的意见','Comment for the author')+'<textarea id="rc" rows="3" maxlength="120"></textarea></label><p id="re" style="color:#B91C1C"></p>','<button class="px-btn sec" data-close>'+L('取消','Cancel')+'</button><button class="px-btn" id="rok">'+L('发送意见','Send')+'</button>');
+  dl.querySelector('#rok').onclick=function(){ var c=$('#rc').value.trim(); if(!c){ $('#re').textContent=L('请写一句意见','Write a short comment'); return; } r.z='changes'; r.cm=c; S.chat.push({me:1,t:LL('✏️ 「'+T(r.t)+'」要改：'+c,'✏️ “'+T(r.t)+'” needs changes: '+c)}); save(); PX.close(); paint(); }; return; }
+ else if(d.act==='sched'){ if(!n.d){ PX.toast(L('先选发布日期','Pick a publish date first')); return; } n.z='sched'; PX.toast(L('已排期 '+n.d,'Scheduled for '+n.d)); }
+ else if(d.act==='publish'){if(n.z!=='sched')return;n.z='published';n.publishedAt=Date.now();S.chat.push({me:0,t:LL('已模拟发布「'+T(n.t)+'」','Simulated publication: '+T(n.t))});}
+ else if(d.act==='back'){ n.z='draft'; }
+ else if(d.act==='del'){ S.notes=S.notes.filter(function(x){return x.id!==n.id;}); S.sel=null; PX.toast(L('便签已撕掉','Note torn off')); }
+ else if(d.act==='csv'){ if(!S.notes.length){ PX.toast(L('墙上没有便签','The wall is empty')); return; } PX.csv('pinboard-content-calendar.csv',[['title','channel','status','publish_date','chars','limit','comment','copy']].concat(S.notes.map(function(x){ return [T(x.t),chn(x.ch),x.z,x.d,len(x),CH[x.ch][1],T(x.cm),T(x.b)]; }))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示数据？','Restore demo data?'),L('便签和聊天记录都会恢复。','Notes and chat will reset.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ save(); paint(); });
+HD.onLang(paint); paint();
+})();

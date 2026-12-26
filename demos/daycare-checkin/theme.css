@@ -1,0 +1,35 @@
+/* CubbyWall — birch-plywood cubby wall with coat hooks and colour-coded name labels, chalk-green desk */
+html body.px.cw{--ui-ink:#2D2A24;--ui-bg:#F4EFE6;margin:0;min-height:100vh;background:#F4EFE6;color:#2D2A24;font-family:'HD Nunito','HD Inter',var(--zh-sans,sans-serif)}
+.cw-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.cw-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.cw-h>div{flex:1 1 260px}.cw-h h1{margin:0;font:800 44px/1 'HD Nunito','HD Inter',sans-serif;color:#B5652B}.cw-h p{margin:6px 0 0;font-size:15px;color:#665E52}
+.cw-tabs{display:flex;gap:4px;background:#fff;border-radius:22px;padding:4px}.cw-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:18px;font-size:15px;font-weight:700;color:#665E52}.cw-tabs button[aria-pressed=true]{background:#B5652B;color:#fff}
+.cw-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}.cw-main>*{min-width:0}
+.cw-board{background:#E3C99C;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 0 6px #CFAF7C}
+.cw-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cw-lamp{display:flex;gap:8px;align-items:center;background:#fff;border-radius:20px;padding:6px 14px;font-size:15px}.cw-lamp i{width:14px;height:14px;border-radius:50%;background:#3FA66B;box-shadow:0 0 8px #3FA66B}.cw-lamp.bad i{background:#D9453C;box-shadow:0 0 8px #D9453C}.cw-lamp.bad{color:#B42318}
+.cw-staff{display:flex;gap:8px;align-items:center;font-size:15px;background:#fff;border-radius:20px;padding:4px 10px}.cw-staff button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;background:#F4EFE6;text-align:center;font-size:18px;line-height:28px}.cw-staff button[disabled]{opacity:.4}
+.cw-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cw-cub{all:unset;cursor:pointer;position:relative;aspect-ratio:1/1.05;background:linear-gradient(#C9A66E,#B8955E 8%,#7A5A35 9%,#5E4428);border-radius:6px;box-shadow:inset 0 0 0 5px #D8B985;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-width:0}
+.cw-cub.sel{outline:4px solid #2F6E8E;outline-offset:2px}
+.cw-hook{position:absolute;top:14%;left:50%;width:12px;height:16px;margin-left:-6px;border:3px solid #CFCFCF;border-top:none;border-radius:0 0 8px 8px}
+.cw-coat{position:absolute;top:20%;left:28%;right:28%;height:44%;background:var(--c);border-radius:40% 40% 10px 10px;clip-path:polygon(20% 0,80% 0,100% 30%,90% 100%,10% 100%,0 30%)}
+.cw-door{position:absolute;inset:5px 5px 34% 5px;background:repeating-linear-gradient(90deg,#D8B985 0 18px,#CBAA73 18px 20px);border-radius:4px}.cw-door::after{content:'';position:absolute;right:10px;top:45%;width:8px;height:8px;border-radius:50%;background:#7A5A35}
+.cw-lab{position:relative;margin:6px;background:#FFFDF6;border-radius:6px;padding:5px 8px;display:flex;flex-direction:column;border-top:5px solid var(--c)}.cw-lab b{font-size:16px}.cw-lab small{font-size:14px;color:#665E52}
+.cw-al{font-style:normal;font-size:14px;color:#B42318;font-weight:700}
+.cw-cub.out .cw-lab{opacity:.85}
+.cw-side{display:flex;flex-direction:column;gap:14px}
+.cw-card{background:#2F4A3F;color:#F2EEE3;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.cw-card h2{margin:0;font-size:18px}.cw-card h3{margin:0;font-size:16px}.cw-card .cw-al{color:#FFB4A8}
+.cw-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#D6DFD6}.cw-f input,.cw-f select,.cw-row select{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #5E7A6E;border-radius:8px;background:#253B32;color:#F2EEE3;min-width:0}
+.cw-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:space-between}
+.cw-evs{display:flex;flex-direction:column;gap:6px}.cw-evs div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cw-evs small{font-size:14px;width:64px;color:#D6DFD6}.cw-evs button{all:unset;cursor:pointer;font-size:14px;padding:4px 10px;border-radius:12px;background:#3E5F52;color:#F2EEE3}
+.cw-tl{list-style:none;margin:0;padding:0;border-left:2px dashed #7FA191;display:flex;flex-direction:column;gap:6px}.cw-tl li{font-size:15px;padding-left:10px}.cw-tl b{margin-right:8px;color:#F2C879}
+.cw-ph{font-size:14px;background:#3E5F52;padding:1px 6px;border-radius:6px}
+.cw-pk{border-top:1px dashed #7FA191;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.cw-par{background:#fff;color:#2D2A24;max-width:720px}.cw-par .cw-tl b{color:#B5652B}.cw-par .cw-mut{color:#665E52}.cw-par .cw-row select{background:#F4EFE6;color:#2D2A24;border-color:#D6CBB8}
+.cw-flag{margin:0;font-size:14px;background:#FDECEA;color:#9B2C22;padding:8px 10px;border-radius:8px}
+.cw-b{all:unset;cursor:pointer;background:#F2C879;color:#2D2A24;padding:9px 16px;border-radius:20px;font-size:15px;font-weight:800;align-self:flex-start}.cw-b.o{background:transparent;color:#B5652B;border:2px solid #B5652B;padding:7px 14px}.cw-card .cw-b.o{color:#F2C879;border-color:#F2C879}
+.cw-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#B5652B}
+.cw-b:focus-visible,.cw-lk:focus-visible,.cw-cub:focus-visible,.cw-evs button:focus-visible,.cw-staff button:focus-visible,.cw-tabs button:focus-visible{outline:3px solid #2F6E8E;outline-offset:2px}
+.cw-err{color:#FFB4A8;font-size:14px;margin:0}.cw-board .cw-err{color:#9B2C22;background:#FDECEA;padding:8px;border-radius:8px}.cw-mut{font-size:14px;color:#D6DFD6;margin:0}.cw-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){.cw-main{grid-template-columns:1fr}}
+@media (max-width:520px){.cw-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,20 @@
+/* TillRoll — thermal paper on a graphite printer, teal-green tea accent */
+body.px.tr{margin:0;min-height:100vh;background:#E7ECE9;color:#1E2422;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.tr-w{max-width:1100px;margin:0 auto;padding:16px 14px 40px}.tr-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.tr-w h1{margin:0;font:700 36px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#2D6A57}.tr-w header span{font-size:15px;color:#56605C}
+.tr-ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.tr-ctl label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#56605C}.tr-ctl select,.tr-ctl input{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:7px;border:1.5px solid #CCD6D1;border-radius:8px;color:#1E2422;min-width:0}.tr-ctl input{width:110px}.tr-ctl input.bad{border-color:#B5341B}
+.tr-err{color:#B5341B;font-size:14px}
+.tr-days{display:flex;flex-wrap:wrap;border:1.5px solid #CCD6D1;border-radius:10px;overflow:hidden}.tr-days button{background:#fff;border:0;padding:8px 10px;font:15px 'HD JetBrains Mono',monospace;cursor:pointer;color:#1E2422}.tr-days button[aria-checked=true]{background:#2D6A57;color:#fff}
+.tr-printer{background:#2F3533;border-radius:18px;padding:18px 18px 0;box-shadow:0 10px 0 #1F2422}.tr-slot{height:10px;background:#111;border-radius:5px;margin:0 20px}
+.tr-rolls{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:-4px}
+.tr-roll{width:340px;max-width:100%;background:#FBFAF5;font:15px/1.5 'HD JetBrains Mono',monospace;color:#262626;padding:16px 18px;box-shadow:0 6px 14px #0004;position:relative}
+.tr-tear{position:absolute;left:0;right:0;top:-1px;height:8px;background:linear-gradient(-45deg,transparent 6px,#FBFAF5 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#FBFAF5 0) 0 0/12px 8px;transform:rotate(180deg)}.tr-tear.b{top:auto;bottom:-7px;transform:none}
+.tr-roll p{margin:0}.tr-c{text-align:center}.tr-roll hr{border:0;border-top:1.5px dashed #999;margin:8px 0}
+.tr-roll dl{display:grid;grid-template-columns:1fr auto;margin:0;gap:2px}.tr-roll dd{margin:0;text-align:right;font-weight:700}.tr-roll dd.up{color:#2D6A57}.tr-roll dd.dn{color:#B5341B}
+.tr-bar{white-space:pre;font-size:14px;overflow:hidden}
+.tr-hours{display:flex;flex-direction:column;gap:2px}.tr-hours div{display:grid;grid-template-columns:28px 1fr 36px;gap:6px;align-items:center;font-size:14px}.tr-hours i{display:block;height:10px;width:var(--w);background:repeating-linear-gradient(90deg,#262626 0 3px,transparent 3px 5px)}.tr-hours b{text-align:right;font-weight:400}
+.tr-row{display:flex;justify-content:space-between}.tr-empty{margin:20px 0!important;text-align:center;color:#555}
+.tr-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}.tr-b{background:#2D6A57;color:#fff;border:0;border-radius:9px;padding:9px 14px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.tr-b.o{background:#fff;color:#1E2422;border:1px solid #CCD6D1}
+.tr-rolls{padding-bottom:26px}
+@media (max-width:760px){.tr-printer{padding:12px 8px 0}.tr-roll{padding:14px 12px}}

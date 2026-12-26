@@ -1,0 +1,19 @@
+/* VanDash — vehicle-dashboard skeleton: a curved instrument cluster across the top (three round SVG gauges: day load, water tank, fuel/km), a row of warning lamps, and a centre infotainment screen with the stop list and a sat-nav strip; a steering-wheel-style day selector. Dark dash plastic, amber/teal backlight, Oxanium-like via Space Grotesk + JetBrains Mono */
+body.px.gvd{margin:0;min-height:100vh;background:#101214;color:#DDE6E4;font-family:'HD Space Grotesk',var(--zh-sans,sans-serif)}
+.gv-w{max-width:1160px;margin:0 auto;padding:14px 16px 40px}
+.gv-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.gv-h h1{margin:0;font:700 26px 'HD Space Grotesk';color:#5EEAD4;letter-spacing:.04em}
+.gv-cl{margin-top:12px;background:linear-gradient(#1C2024,#14171A);border-radius:120px 120px 24px 24px;padding:18px 30px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:2px solid #2A2F35;box-shadow:inset 0 8px 30px rgba(0,0,0,.6)}
+.gv-g{text-align:center}.gv-g svg{width:100%;max-width:220px;height:auto}.gv-g .v{font:700 26px 'HD JetBrains Mono';fill:#F5F7F6}.gv-g .u{font:14px 'HD Space Grotesk';fill:#8FA3A0}
+.gv-lm{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:8px 0 0}.gv-lm span{font:700 14px 'HD JetBrains Mono';color:#3A4147;display:flex;align-items:center;gap:6px}.gv-lm span i{width:14px;height:14px;border-radius:3px;background:#2A2F35}
+.gv-lm span.on{color:#FFB020}.gv-lm span.on i{background:#FFB020;box-shadow:0 0 10px #FFB020}.gv-lm span.rd{color:#FF5A4E}.gv-lm span.rd i{background:#FF5A4E;box-shadow:0 0 10px #FF5A4E}
+.gv-sc{margin:16px auto 0;max-width:900px;background:#0B1F22;border:6px solid #23292E;border-radius:14px;padding:14px;box-shadow:0 0 0 2px #000,inset 0 0 30px rgba(94,234,212,.08)}
+.gv-dy{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.gv-d{all:unset;cursor:pointer;padding:6px 12px;border-radius:16px;border:1px solid #2F5B58;font-size:14px;color:#9FD6CE}.gv-d.on{background:#5EEAD4;color:#0B1F22}
+.gv-nav{display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0 12px}.gv-nav .z{flex:0 0 auto;padding:4px 10px;border-radius:12px;background:#12363A;font:600 14px 'HD JetBrains Mono';color:#9FD6CE}.gv-nav .ar{flex:0 0 auto;width:46px;text-align:center;font:14px 'HD JetBrains Mono';color:#5EEAD4;border-top:2px dashed #2F5B58;margin:0 4px;padding-top:2px}
+.gv-s{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:10px;background:#0F2A2E;margin-top:6px;border:1px solid #17444A}
+.gv-s .t{font:700 18px 'HD JetBrains Mono';color:#5EEAD4}.gv-s .n{font-size:15px}.gv-s .n small{color:#8FB8B2}.gv-s.dn{opacity:.55}.gv-s.cl{border-color:#FF5A4E}
+.gv-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:8px;background:#5EEAD4;color:#0B1F22;font:700 14px 'HD Space Grotesk'}.gv-b.o{background:transparent;color:#9FD6CE;border:1px solid #2F5B58}
+.gv-ub{margin-top:12px;border-top:1px solid #17444A;padding-top:10px}
+.gv-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+small{font-size:14px}
+@media(max-width:760px){.gv-cl{grid-template-columns:1fr 1fr 1fr;padding:10px;border-radius:60px 60px 16px 16px}.gv-g .v{font-size:22px}.gv-s{grid-template-columns:56px 1fr}.gv-s .gv-row{grid-column:1/-1}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

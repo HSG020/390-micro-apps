@@ -1,0 +1,36 @@
+/* ModCrate — single-player mod manager as a record crate: flip through sleeves (mods), "put on the turntable" to add to the load order, reorder; checks for missing/late dependencies, file conflicts and game-version mismatch; two profiles; export modlist.txt and CSV. Mods and the game are fictional; nothing is downloaded or installed, and online/multiplayer cheats are out of scope. */
+(function(){
+'use strict';
+var L=PX.L,esc=PX.esc,$=PX.$;
+var M={core:{n:'Hearth Framework',a:'Ashby',v:'1.4',dep:[],f:['scripts/core'],c:'#3D6B8A',d:['前置框架：其他模组用的脚本接口。','Framework: script hooks other mods use.']},ui:{n:'Cleaner Inventory UI',a:'Mori',v:'1.4',dep:['core'],f:['ui/inventory'],c:'#8A3D5C',d:['更清爽的背包界面。','A cleaner inventory screen.']},map:{n:'Big Map Markers',a:'Tull',v:'1.4',dep:['core'],f:['ui/map'],c:'#5C8A3D',d:['地图标记放大并可分组。','Larger, groupable map markers.']},tex:{n:'HD Village Textures',a:'Pell',v:'1.4',dep:[],f:['textures/village'],c:'#8A6A3D',d:['村庄贴图高清化。','Higher-res village textures.']},tex2:{n:'Autumn Village Retex',a:'Kade',v:'1.4',dep:[],f:['textures/village'],c:'#B8642E',d:['秋季风格村庄贴图，与 HD 贴图改同一批文件。','Autumn village textures; edits the same files as HD Village.']},fish:{n:'Fishing Overhaul',a:'Rhee',v:'1.3',dep:['core'],f:['scripts/fishing'],c:'#2E8A86',d:['钓鱼玩法重做（为 1.3 版制作）。','Fishing rework (built for 1.3).']},qol:{n:'Quick Stack Chests',a:'Ivo',v:'1.4',dep:['core','ui'],f:['scripts/chests'],c:'#6A3D8A',d:['一键整理箱子，需要背包 UI。','One-tap chest stacking; needs the inventory UI.']}};
+var GV='1.4';
+function seed(){ return {prof:'main',sel:'core',P:{main:['map','core','tex','ui','qol'],lite:['core']}}; }
+var st=PX.store('modcrate',seed,1),S=st.s; function save(){ st.save(); }
+function order(){ return S.P[S.prof]; }
+function issues(){ var o=order(), out=[], files={};
+ o.forEach(function(k,i){ var m=M[k]; m.dep.forEach(function(d){ var j=o.indexOf(d); if(j<0) out.push([k,L(m.n+' 缺少前置：'+M[d].n,m.n+' is missing a dependency: '+M[d].n)]); else if(j>i) out.push([k,L(m.n+' 必须排在 '+M[d].n+' 之后',m.n+' must load after '+M[d].n)]); });
+  if(m.v!==GV) out.push([k,L(m.n+' 为 '+m.v+' 版制作，游戏是 '+GV,m.n+' targets '+m.v+', the game is '+GV)]);
+  m.f.forEach(function(f){ if(files[f]) out.push([k,L(m.n+' 与 '+M[files[f]].n+' 改同一文件 '+f+'（后加载的覆盖前面）',m.n+' and '+M[files[f]].n+' both change '+f+' (the later one wins)')]); else files[f]=k; }); });
+ return out; }
+function paint(){ var o=order(), iss=issues(), bad={}; iss.forEach(function(x){bad[x[0]]=1;}); var m=M[S.sel], on=o.indexOf(S.sel)>=0;
+ $('#app').innerHTML=PX.ribbon(L('模组与游戏均为虚构；不下载、不安装任何文件；只用于单机，不做联机作弊','Fictional mods and game; nothing is downloaded or installed; single-player only, no online cheats'))+'<div class="mc-w"><div class="mc-hd"><h1>ModCrate</h1><span style="font-size:14px">'+L('单机模组唱片箱 · 游戏版本 ','Single-player mod crate · game version ')+GV+'</span></div>'
+ +'<div class="mc-main"><div><div class="mc-crate"><div class="mc-sl">'+Object.keys(M).map(function(k){return '<button class="mc-sv'+(k===S.sel?' on':'')+(o.indexOf(k)>=0?' ld':'')+'" data-sv="'+k+'" aria-label="'+esc(M[k].n)+'"><span data-noi18n>'+esc(M[k].n)+'</span><i style="background:'+M[k].c+'"></i></button>';}).join('')+'</div></div>'
+ +'<div class="mc-nt"><h2 data-noi18n>'+esc(m.n)+'</h2><div>'+L('作者 ','By ')+m.a+' · v'+m.v+' · '+L('前置：','Needs: ')+(m.dep.length?m.dep.map(function(d){return M[d].n;}).join(', '):L('无','none'))+'</div><p style="margin:6px 0">'+L(m.d[0],m.d[1])+'</p><div>'+L('改动文件：','Files: ')+m.f.join(', ')+'</div><div class="mc-row"><button class="mc-b" data-act="'+(on?'off':'on')+'">'+(on?L('从唱机取下','Take off the turntable'):L('放上唱机','Put on the turntable'))+'</button></div></div></div>'
+ +'<div class="mc-tt"><div class="mc-plat"><div class="mc-rec"><b>'+o.length+'</b></div><div><b style="font-size:17px">'+L('加载顺序','Load order')+'</b><div style="font-size:14px;color:#CDBBA2">'+L('从上到下加载；后加载的覆盖前面。','Top to bottom; later mods override earlier ones.')+'</div><div class="mc-row">'+L('配置','Profile')+' <select id="pf"><option value="main"'+(S.prof==='main'?' selected':'')+'>'+L('主存档','Main save')+'</option><option value="lite"'+(S.prof==='lite'?' selected':'')+'>'+L('轻量','Lite')+'</option></select></div></div></div>'
+ +(o.length?'<ol class="mc-ol">'+o.map(function(k,i){return '<li class="'+(bad[k]?'bad':'')+'"><span style="flex:1;min-width:0" data-noi18n>'+esc(M[k].n)+'</span><button class="mc-b o s" data-up="'+i+'"'+(i?'':' disabled')+' aria-label="up">↑</button><button class="mc-b o s" data-dn="'+i+'" aria-label="down">↓</button></li>';}).join('')+'</ol>':'<p style="font-size:14px">'+L('唱机上没有模组。从唱片箱里挑一张放上来。','Nothing on the turntable. Pick a sleeve from the crate.')+'</p>')
+ +'<div class="mc-iss">'+(iss.length?iss.map(function(x){return '<div>⚠ '+esc(x[1])+'</div>';}).join(''):'<div class="ok">✓ '+L('依赖、冲突与版本检查都通过','Dependencies, conflicts and versions all pass')+'</div>')+'</div>'
+ +'<div class="mc-row"><button class="mc-b" data-act="sort">'+L('按依赖自动排序','Auto-sort by dependencies')+'</button><button class="mc-b o" data-act="txt">modlist.txt</button><button class="mc-b o" data-act="csv">CSV</button><button class="mc-b o" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div></div></div>'; }
+document.addEventListener('change',function(e){ if(e.target.id==='pf'){ S.prof=e.target.value; save(); paint(); } });
+document.addEventListener('click',function(e){ if(e.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=e.target.closest('[data-act],[data-sv],[data-up],[data-dn]'); if(!b) return; var d=b.dataset, o=order();
+ if(d.sv) S.sel=d.sv;
+ else if(d.up!=null){ var i=+d.up; if(i>0){ var t=o[i]; o[i]=o[i-1]; o[i-1]=t; } }
+ else if(d.dn!=null){ var j=+d.dn; if(j<o.length-1){ var t2=o[j]; o[j]=o[j+1]; o[j+1]=t2; } }
+ else if(d.act==='on'){ if(o.length>=12){ PX.toast(L('最多 12 个','Max 12 mods')); return; } o.push(S.sel); }
+ else if(d.act==='off'){ var need=o.filter(function(k){return M[k].dep.indexOf(S.sel)>=0;}); if(need.length){ PX.toast(L('先取下依赖它的：','Remove its dependants first: ')+need.map(function(k){return M[k].n;}).join(', ')); return; } S.P[S.prof]=o.filter(function(k){return k!==S.sel;}); }
+ else if(d.act==='sort'){ if(!o.length){ PX.toast(L('没有可排序的模组','Nothing to sort')); return; } var out=[],seen={}; function vis(k){ if(seen[k]) return; seen[k]=1; M[k].dep.forEach(function(x){ if(o.indexOf(x)>=0) vis(x); }); out.push(k); } o.forEach(vis); S.P[S.prof]=out; PX.toast(L('已按依赖排序；冲突和版本问题需要手动处理','Sorted; conflicts and versions still need you')); }
+ else if(d.act==='txt'){ if(!o.length){ PX.toast(L('加载顺序为空','Load order is empty')); return; } var iss=issues(); HD.download('modlist.txt',['# ModCrate profile: '+S.prof,'# game '+GV+(iss.length?' · '+iss.length+' warning(s)':' · checks passed')].concat(o.map(function(k){return '+'+M[k].n+'  v'+M[k].v;})).join('\n')+'\n','text/plain'); return; }
+ else if(d.act==='csv'){ PX.csv('modcrate.csv',[['order','mod','author','version','depends','files']].concat(o.map(function(k,i){return [i+1,M[k].n,M[k].a,M[k].v,M[k].dep.join(' '),M[k].f.join(' ')];}))); return; }
+ else if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('两个配置的加载顺序会恢复。','Both profiles will be restored.'),L('恢复','Restore'),function(){ S=st.reset(); paint(); },true); return; }
+ save(); paint(); });
+HD.onLang(paint); paint();
+})();

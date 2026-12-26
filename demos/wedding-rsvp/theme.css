@@ -1,0 +1,31 @@
+/* FingerTree — cream wedding stationery, ink-pad thumbprint leaves on a hand-drawn tree, sage + rose palette */
+html body.px.ft{--ui-ink:#2E2A26;--ui-bg:#FAF5EC;margin:0;min-height:100vh;background:#FAF5EC;color:#2E2A26;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ft-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.ft-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.ft-h>div{flex:1 1 260px}.ft-h h1{margin:0;font:400 46px/1 'HD Cormorant Garamond','HD Playfair Display',var(--zh-serif,serif);color:#5C7A5A}.ft-h p{margin:6px 0 0;font-size:15px;color:#6E655A}
+.ft-tabs{display:flex;gap:4px;background:#fff;border-radius:22px;padding:4px;border:1px solid #E6DCCB}.ft-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:18px;font-size:15px;font-weight:600;color:#6E655A}.ft-tabs button[aria-pressed=true]{background:#5C7A5A;color:#fff}
+.ft-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.ft-main>*{min-width:0}
+.ft-card{background:#fff;border:1px solid #E6DCCB;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}.ft-card h2{margin:0;font-size:18px}.ft-card h2 small{font-size:14px;color:#6E655A;font-weight:400}
+.ft-inv{text-align:center;align-items:center;background:#FFFDF8;border:double 4px #C8B48A}.ft-inv small{font-size:14px;letter-spacing:4px;color:#8A7A5C}.ft-inv h2{font:400 42px 'HD Cormorant Garamond',var(--zh-serif,serif);color:#5C7A5A}
+.ft-cnt b{font:600 40px 'HD Cormorant Garamond',serif;color:#B4647A}.ft-cnt{margin:0;font-size:15px}.ft-inv p{margin:0;font-size:15px}
+.ft-sch{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px;width:100%;max-width:340px}.ft-sch li{display:flex;gap:12px;font-size:15px;border-bottom:1px dotted #D8CBB4;padding:4px 0}.ft-sch b{color:#5C7A5A;width:52px;flex:none;text-align:left}
+.ft-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#6E655A}.ft-f input,.ft-f select,.ft-row input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #D8CBB4;border-radius:8px;background:#FFFDF8;color:#2E2A26;min-width:0}
+.ft-c{display:flex;gap:6px;font-size:14px;align-items:center}
+.ft-seg{display:flex;gap:6px;flex-wrap:wrap}.ft-seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:16px;border:1px solid #D8CBB4;font-size:14px}.ft-seg button[aria-pressed=true]{background:#5C7A5A;color:#fff;border-color:#5C7A5A}
+.ft-treec{align-items:center}.ft-tree{position:relative;width:100%;max-width:520px;aspect-ratio:1/1}.ft-trunk{position:absolute;inset:0;width:100%;height:100%}
+.ft-leaves{position:absolute;inset:4% 6% 34%;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 10px}
+.ft-leaf{display:flex;flex-direction:column;align-items:center;width:72px}.ft-leaf small{font-size:14px;text-align:center;line-height:1.2;background:#FFFDF8cc;border-radius:4px;padding:0 2px;overflow-wrap:anywhere}
+.ft-print{width:34px;height:42px;transform:rotate(var(--rot));fill:none;stroke-width:2}.ft-print.yes{stroke:#5C7A5A;fill:#5C7A5A22}.ft-print.no{stroke:#B4647A;fill:#B4647A22}.ft-print.wait{stroke:#B9AE9C;stroke-dasharray:3 3}
+.ft-leg{display:flex;gap:14px;font-size:14px;margin:0}.ft-leg .yes{color:#5C7A5A}.ft-leg .no{color:#B4647A}.ft-leg .wait{color:#8A7A5C}
+.ft-side{display:flex;flex-direction:column;gap:14px}
+.ft-kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ft-kpi div{background:#F3EEE3;border-radius:10px;padding:10px;text-align:center}.ft-kpi b{display:block;font:600 28px 'HD Cormorant Garamond',serif;color:#5C7A5A}.ft-kpi small{font-size:14px;color:#6E655A}
+.ft-msg{margin:0;font-size:14px;line-height:1.6;background:#F3EEE3;padding:10px;border-radius:8px}
+.ft-tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ft-tb.over{border-color:#B4647A}.ft-ring{display:flex;flex-wrap:wrap;gap:6px}.ft-ring i{width:18px;height:18px;border-radius:50%;border:2px solid #C8B48A}.ft-ring i.on{background:#5C7A5A;border-color:#5C7A5A}
+.ft-list{list-style:none;margin:0;padding:0}.ft-list li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #F0E8DA;font-size:15px;flex-wrap:wrap}.ft-pick{display:flex;gap:10px;flex-wrap:wrap}
+.ft-row{display:flex;gap:8px;flex-wrap:wrap}.ft-row input{flex:1 1 90px}
+.ft-b{all:unset;cursor:pointer;background:#5C7A5A;color:#fff;padding:9px 16px;border-radius:20px;font-size:15px;font-weight:600;align-self:flex-start}.ft-b.o{background:#fff;color:#5C7A5A;border:2px solid #5C7A5A;padding:7px 14px}
+.ft-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#5C7A5A}
+.ft-b:focus-visible,.ft-lk:focus-visible,.ft-tabs button:focus-visible,.ft-seg button:focus-visible{outline:3px solid #B4647A;outline-offset:2px}
+.ft-err{color:#B42318;font-size:14px;margin:0}.ft-mut{font-size:14px;color:#6E655A;margin:0}.ft-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.ft-main{grid-template-columns:1fr}}
+@media (max-width:520px){.ft-leaf{width:60px}.ft-print{width:26px;height:32px}.ft-leaves{inset:2% 2% 30%}}

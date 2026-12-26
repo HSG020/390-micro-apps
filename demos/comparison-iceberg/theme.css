@@ -1,0 +1,32 @@
+/* IceBerg — polar sea: pale sky, deep water, white iceberg tips with blue underwater mass */
+html body.px.ib{--ui-ink:#14304A;--ui-bg:#EAF3F8;margin:0;min-height:100vh;background:#EAF3F8;color:#14304A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ib-wrap{max-width:1200px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.ib-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.ib-h>div{flex:1 1 240px}.ib-h h1{margin:0;font:800 44px/1 'HD Fraunces','HD Inter',serif;color:#1D5A85}.ib-h p{margin:6px 0 0;font-size:15px;color:#4E6A80}
+.ib-nav{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px;flex-wrap:wrap}.ib-nav button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;color:#4E6A80}.ib-nav button[aria-pressed=true]{background:#1D5A85;color:#fff}
+.ib-b{all:unset;box-sizing:border-box;cursor:pointer;background:#1D5A85;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;text-align:center}.ib-b.o{background:#fff;color:#1D5A85;box-shadow:inset 0 0 0 2px #1D5A85}
+.ib-lk{all:unset;cursor:pointer;font-size:14px;color:#1D5A85;text-decoration:underline}
+.ib-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.ib-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ib-sea{border-radius:14px;overflow:hidden;background:#0F3B5F}
+.ib-sky{background:linear-gradient(#DCEFFA,#BFE0F2);padding:12px 14px 30px;font-size:14px;font-weight:700;color:#1D5A85;text-align:center}
+.ib-water{background:linear-gradient(#2B6E9B,#0F3B5F 70%);padding:0 14px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px;align-items:start;margin-top:-22px}
+.ib-berg{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:#EAF6FF;padding:0 4px 8px;border-radius:8px;position:relative}
+.ib-berg.sel{background:#ffffff1f;box-shadow:inset 0 0 0 2px #BFE0F2}
+.ib-tip{width:var(--s);height:calc(var(--s)*.7);background:linear-gradient(135deg,#FFFFFF,#D9EEF9);clip-path:polygon(50% 0,100% 100%,0 100%);margin-top:0}
+.ib-under{width:calc(var(--s)*1.5);height:var(--u);background:#7FB8DA66;clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);margin-bottom:6px}
+.ib-berg b{font-size:15px;overflow-wrap:anywhere}.ib-berg small{font-size:14px;color:#CFE6F5;overflow-wrap:anywhere}.ib-berg em{font-style:normal;font-size:14px;font-weight:700;color:#FFD08A}
+.ib-card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.ib-card h2{margin:0;font-size:18px;color:#1D5A85;overflow-wrap:anywhere}.ib-card h3{margin:0;font-size:15px}
+.ib-note{margin:0;font-size:14px;color:#4E6A80}.ib-err{margin:0;font-size:14px;color:#B42318;font-weight:700}.ib-empty{margin:0;font-size:14px;color:#4E6A80;background:#F0F6FA;border-radius:8px;padding:14px;text-align:center;grid-column:1/-1}
+.ib-bl{display:flex;flex-direction:column;gap:6px}.ib-bl button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px 10px;border-radius:8px;background:#EEF6FB;font-size:15px}.ib-bl button[aria-pressed=true]{background:#1D5A85;color:#fff}
+.ib-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}.ib-row input,.ib-row select{flex:1 1 110px;min-width:0;font:inherit;font-size:15px;padding:7px 9px;border:1px solid #C3D6E2;border-radius:8px;box-sizing:border-box}.ib-row label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ib-row label input{width:70px;flex:none}
+.ib-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.ib-mb{background:linear-gradient(#DCEFFA 0 46px,#2B6E9B 46px,#0F3B5F);border-radius:10px;padding:10px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ib-mt{background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);width:70px;height:36px;display:flex;align-items:flex-end;justify-content:center;font-size:14px;font-weight:800;color:#1D5A85}
+.ib-mb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;width:100%}.ib-mb li{background:#ffffff26;color:#fff;border-radius:6px;padding:6px 8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}.ib-mb .ib-empty{background:#ffffff26;color:#fff;width:100%;box-sizing:border-box}
+.ib-x{all:unset;cursor:pointer;font-weight:800;font-size:16px;padding:0 4px}
+.ib-mu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.ib-mu li{background:#F0F6FA;border-radius:6px;padding:6px 8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+.ib-ch{position:relative;height:200px;display:flex;gap:8px;align-items:flex-end;padding:8px;background:#F0F6FA;border-radius:8px}.ib-ch>div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;position:relative;padding-bottom:20px}.ib-ch small{position:absolute;bottom:0;font-size:14px}
+.ib-m{width:16px;background:#1D5A85;border-radius:4px 4px 0 0;position:relative;max-height:calc(100% - 0px)}.ib-m.over{background:#D9534F}.ib-m em{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-style:normal;font-size:14px}.ib-s{width:12px;background:#9CC9E6;border-radius:4px 4px 0 0}
+.ib-bud{position:absolute;left:8px;right:8px;border-top:2px dashed #D9534F;margin-bottom:28px}
+.ib-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.ib-main{grid-template-columns:1fr}.ib-h h1{font-size:36px}}
+@media(max-width:480px){.ib-m em{display:none}}

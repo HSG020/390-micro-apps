@@ -1,0 +1,28 @@
+/* ToothChart — clinical white with ice-blue panels, tooth outlines colour-coded like a periodontal chart */
+html body.px.tc{--ui-ink:#17304A;--ui-bg:#F4F8FB;margin:0;min-height:100vh;background:#F4F8FB;color:#17304A;font-family:'HD IBM Plex Sans',var(--zh-sans,sans-serif)}
+.tc-wrap{max-width:1240px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.tc-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.tc-h>div{flex:1 1 260px}.tc-h h1{margin:0;font:600 40px/1 'HD IBM Plex Sans',sans-serif;color:#1C6FB8}.tc-h p{margin:6px 0 0;font-size:15px;color:#5B7088}
+.tc-tabs{display:flex;gap:0;border:1.5px solid #1C6FB8;border-radius:10px;overflow:hidden}.tc-tabs button{all:unset;cursor:pointer;padding:8px 14px;font-size:15px;color:#1C6FB8}.tc-tabs button[aria-pressed=true]{background:#1C6FB8;color:#fff}
+.tc-main{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}.tc-main.two{grid-template-columns:1fr 1fr}.tc-main>*{min-width:0}
+.tc-card{background:#fff;border:1px solid #D6E3EE;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}.tc-card h2{margin:0;font-size:18px}
+.tc-q ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tc-p{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;border:1px solid #E1EAF2}.tc-p.on{border-color:#1C6FB8;background:#EAF3FB}.tc-p b{font-size:15px}.tc-p small{font-size:14px;color:#5B7088}
+.tc-st{align-self:flex-start;font-size:14px;padding:1px 8px;border-radius:10px;background:#EEF2F6}.tc-st.due{background:#FFF1D6;color:#8A5A00}.tc-st.sent{background:#E0EEFB;color:#1C6FB8}.tc-st.ok{background:#DDF3E6;color:#1F7A4A}.tc-st.re{background:#F3E6FB;color:#6B3A8A}.tc-st.td{background:#FCE4E2;color:#A3271E}
+.tc-chart{background:#F8FBFD;border-radius:12px;padding:10px}.tc-jaw{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}.tc-jaw.lo .tc-t svg{transform:rotate(180deg)}
+.tc-mid{text-align:center;font-size:14px;color:#5B7088;border-top:1px dashed #B9CCDD;margin:6px 0;padding-top:4px}
+.tc-t{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0}.tc-t svg{width:100%;max-width:28px}.tc-t path{fill:#fff;stroke:#7D93A8;stroke-width:1.2}.tc-t small{font-size:14px;color:#5B7088}
+.tc-t.f path{fill:#5FA8E8}.tc-t.c path{fill:#E8C14A}.tc-t.w path{fill:#fff;stroke:#E0572B;stroke-width:2.4}.tc-t.x path{fill:#E5EAF0;stroke-dasharray:2 2}
+.tc-t:focus-visible{outline:2px solid #1C6FB8}
+.tc-marks{display:flex;gap:6px;flex-wrap:wrap}.tc-mk{all:unset;cursor:pointer;font-size:14px;padding:5px 10px;border-radius:8px;border:1px solid #D6E3EE}.tc-mk::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:#fff;border:1px solid #7D93A8}.tc-mk.f::before{background:#5FA8E8}.tc-mk.c::before{background:#E8C14A}.tc-mk.w::before{border:2px solid #E0572B}.tc-mk.x::before{background:#E5EAF0}.tc-mk[aria-pressed=true]{background:#17304A;color:#fff}
+.tc-bub{background:#E9F5EC;border-radius:14px 14px 14px 4px;padding:12px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.tc-sl{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#5B7088}.tc-sl input{accent-color:#1C6FB8}.tc-warn{margin:0;font-size:14px;color:#6B3A8A;font-weight:600}
+.tc-rep{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px}
+.tc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tc-kpis div{background:#F4F8FB;border-radius:10px;padding:10px;text-align:center}.tc-kpis b{display:block;font-size:26px;color:#1C6FB8}.tc-kpis small{font-size:14px;color:#5B7088}
+.tc-card textarea{font:inherit;font-size:15px;padding:10px;border:1px solid #B9CCDD;border-radius:10px;resize:vertical;min-width:0}
+.tc-b{all:unset;cursor:pointer;background:#1C6FB8;color:#fff;padding:8px 16px;border-radius:9px;font-size:15px;font-weight:600;align-self:flex-start}.tc-b.o{background:#fff;color:#1C6FB8;border:1.5px solid #1C6FB8;padding:6.5px 14.5px}
+.tc-b:focus-visible,.tc-lk:focus-visible,.tc-p:focus-visible,.tc-mk:focus-visible,.tc-tabs button:focus-visible{outline:2px solid #E0572B;outline-offset:2px}
+.tc-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#1C6FB8}
+.tc-err{color:#A3271E;font-size:14px;margin:0}.tc-mut{font-size:14px;color:#5B7088;margin:0}
+.tc-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:1100px){.tc-main{grid-template-columns:1fr 1.4fr}.tc-sms{grid-column:1/-1}}
+@media (max-width:700px){.tc-main,.tc-main.two{grid-template-columns:1fr}.tc-jaw{grid-template-columns:repeat(8,minmax(0,1fr));row-gap:6px}.tc-h h1{font-size:34px}}

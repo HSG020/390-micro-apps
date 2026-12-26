@@ -1,0 +1,33 @@
+/* ConflictWeb — detective string board meets law library: dark green felt canvas, brass pins, red thread for direct conflicts, amber for review; serif headings */
+body.px.cw{margin:0;min-height:100vh;background:#1F2A24;color:#EDE6D6;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.cw-w{max-width:1320px;margin:0 auto;padding:14px 16px 40px}
+.cw-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.cw-top h1{margin:0;font:600 32px 'HD Cormorant Garamond';color:#E8C77A}.cw-top>span{font-size:14px;color:#B8B09C}
+.cw-leg{margin-left:auto;display:flex;gap:12px;font-size:14px}.cw-leg i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px;border-radius:50%}
+.cw-leg .client,.cw-n.client i{background:#E8C77A;border:2px solid #E8C77A}.cw-leg .adv,.cw-n.adv i{background:transparent;border:2px solid #E8C77A}.cw-leg .rel,.cw-n.rel i{background:#7FA38D;border-radius:2px!important;border:2px solid #7FA38D}
+.cw-g{display:grid;grid-template-columns:300px minmax(0,1fr) 280px;gap:14px;margin-top:12px;align-items:start}.cw-g>*{min-width:0}
+.cw-q,.cw-log{background:#26332C;border:1px solid #3A4A40;border-radius:6px;padding:12px}
+.cw-q h2,.cw-log h2{margin:0 0 8px;font:600 20px 'HD Cormorant Garamond';color:#E8C77A}
+.cw-q label{display:block;font-size:14px;color:#B8B09C;margin-bottom:8px}.cw-q input,.cw-dec textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border-radius:4px;border:1px solid #4A5D51;background:#1A231E;color:#fff;font:15px 'HD Inter'}
+.cw-dec textarea{min-height:60px}
+.cw-b{padding:9px 12px;border:0;border-radius:4px;background:#E8C77A;color:#1F2A24;font:700 14px 'HD Inter';cursor:pointer;min-height:40px}.cw-b.o{background:#33443A;color:#EDE6D6}.cw-b.g{background:#5FA777;color:#fff}.cw-b.y{background:#D9A441}.cw-b.r{background:#B5463C;color:#fff}
+.cw-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cw-res{margin-top:10px;border-radius:6px;padding:10px;font-size:14px}.cw-res.red{background:#4A2420;border:1px solid #B5463C}.cw-res.amber{background:#4A3B1E;border:1px solid #D9A441}.cw-res.green{background:#1F3D2B;border:1px solid #5FA777}
+.cw-res b{font-size:16px}.cw-res ul{padding-left:18px;margin:6px 0}.cw-res li.red{color:#FFB4A8}.cw-res li.amber{color:#FFE2A0}
+.cw-ck{display:flex;gap:6px;align-items:center;margin:6px 0;color:#EDE6D6!important}
+.cw-tip{font-size:14px;color:#B8B09C}
+.cw-c{position:relative}
+.cw-web{position:relative;height:560px;border-radius:8px;background:radial-gradient(circle at 30% 20%,#35503F,#22322A 70%);box-shadow:inset 0 0 0 10px #5A3E28,inset 0 0 0 12px #3A281A;overflow:hidden}
+.cw-edges{position:absolute;inset:0;width:100%;height:100%}
+.cw-e{stroke:#B8B09C;stroke-width:.35;vector-effect:non-scaling-stroke;stroke-width:1.5}.cw-e.adv{stroke-dasharray:5 4}.cw-e.hot{stroke:#E5484D;stroke-width:3}
+.cw-el{position:absolute;transform:translate(-50%,-50%);font-size:14px;color:#D9D2BF;background:rgba(31,42,36,.8);padding:0 4px;border-radius:3px;pointer-events:none}
+.cw-n{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#EDE6D6;cursor:pointer;font:600 14px 'HD Inter';max-width:140px;text-align:center}
+.cw-n i{width:18px;height:18px;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.cw-n span{background:rgba(26,35,30,.85);padding:2px 6px;border-radius:4px}
+.cw-n.sel span{outline:2px solid #E8C77A}
+.cw-n.hit-red i{box-shadow:0 0 0 4px #E5484D,0 0 18px #E5484D}.cw-n.hit-red span{background:#7A2420}
+.cw-n.hit-amber i{box-shadow:0 0 0 4px #D9A441,0 0 14px #D9A441}.cw-n.hit-amber span{background:#6B5320}
+.cw-info{margin-top:8px;background:#26332C;border-radius:6px;padding:8px 10px;font-size:14px}
+.cw-li{border-left:4px solid #888;padding:6px 8px;margin-bottom:6px;background:#1F2A24;font-size:14px}.cw-li small{display:block;color:#B8B09C;font-size:14px}.cw-li.clear{border-color:#5FA777}.cw-li.waiver{border-color:#D9A441}.cw-li.decline{border-color:#B5463C}
+@media (max-width:1100px){.cw-g{grid-template-columns:1fr}.cw-c{order:-1}.cw-web{height:440px}}
+@media (max-width:560px){.cw-web{height:420px}.cw-n{max-width:96px}.cw-el{display:none}.cw-leg{margin-left:0}}
+.cw-q .cw-ck input{display:inline-block;width:auto;margin:0}.cw-q label.cw-ck{display:flex}

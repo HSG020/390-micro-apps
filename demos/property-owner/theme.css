@@ -1,0 +1,35 @@
+/* MailWall — brushed-steel lobby mailbox wall, your box in brass; red repair slips, kraft envelopes, notice flyers */
+html body.px.po{--ui-ink:#22303A;--ui-bg:#EEF0EE;margin:0;min-height:100vh;background:#EEF0EE;color:#22303A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.po-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.po-h{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.po-h>div:first-child{flex:1 1 280px}.po-h h1{margin:0;font:800 44px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#2F5D7C}.po-h p{margin:6px 0 0;font-size:15px;color:#5A6872}
+.po-kpi{display:flex;gap:8px;flex-wrap:wrap}.po-kpi div{background:#fff;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;min-width:90px}.po-kpi b{font:800 22px 'HD Space Grotesk',sans-serif;color:#2F5D7C}.po-kpi span{font-size:14px;color:#5A6872}
+.po-wall{background:linear-gradient(135deg,#C9CED2,#AEB5BA);border-radius:12px;padding:14px;box-shadow:inset 0 0 0 4px #9AA2A8,0 6px 0 #7F888E}
+.po-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.po-box{all:unset;box-sizing:border-box;position:relative;height:84px;border-radius:6px;background:linear-gradient(#DADFE2,#C3C9CD);box-shadow:inset 0 0 0 2px #A2AAB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.po-box[disabled]{opacity:.85}.po-no{font:700 14px 'HD JetBrains Mono',monospace;color:#3D4A53}.po-slot{width:60%;height:6px;border-radius:3px;background:#5B666E}
+.po-box.me{cursor:pointer;background:linear-gradient(#E9C77B,#C99A3E);box-shadow:inset 0 0 0 2px #9C7426,0 0 0 3px #F2C14E}.po-box.me.open{transform:perspective(300px) rotateX(14deg)}
+.po-flag{position:absolute;top:-8px;right:-6px;background:#D2442F;color:#fff;font-size:14px;font-weight:800;border-radius:99px;padding:1px 8px}
+.po-cap{margin:10px 0 0;font-size:14px;color:#22303A}
+.po-inbox{background:#5B666E;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.po-tabs{display:flex;gap:6px;flex-wrap:wrap}.po-tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:8px 8px 0 0;background:#8B969D;color:#fff;font-size:14px;font-weight:700}.po-tabs button[aria-pressed=true]{background:#F7F4EC;color:#22303A}.po-tabs i{font-style:normal;background:#D2442F;color:#fff;border-radius:99px;padding:0 6px;margin-left:4px}
+.po-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.po-list{display:flex;flex-direction:column;gap:10px;min-width:0}.po-list h3,.po-slip h3{margin:0;font-size:16px;color:#fff}.po-slip h3{color:#22303A}
+.po-slip{background:#F7F4EC;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:6px solid #8B969D}.po-slip.red{border-top-color:#D2442F}.po-slip p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.po-slip label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}.po-slip textarea,.po-slip select,.po-slip input{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #CFC8B6;border-radius:8px;box-sizing:border-box;max-width:100%;min-width:0;background:#fff}
+.po-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.po-cats button{all:unset;cursor:pointer;text-align:center;padding:7px 4px;border-radius:8px;background:#fff;font-size:14px;box-shadow:inset 0 0 0 1px #CFC8B6}.po-cats button[aria-pressed=true]{background:#D2442F;color:#fff}
+.po-sh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.po-sh b{font-size:15px}
+.po-tag{font-size:14px;border-radius:99px;padding:1px 8px;background:#E3E7EA}.po-tag.ok{background:#D6EBDA;color:#24663A}.po-tag.w{background:#FCE3DD;color:#A3301F}
+.po-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.po-steps li{font-size:14px;text-align:center;border-top:4px solid #D7DBDE;padding-top:4px;color:#6A767E}.po-steps li.on{border-color:#2F5D7C;color:#22303A;font-weight:700}
+.po-note{font-size:14px;color:#5A6872;margin:0}.po-list>.po-note{color:#E9EDF0}.po-stars{color:#E0A526;font-size:18px}
+.po-rate{display:flex;gap:2px;align-items:center;font-size:14px}.po-rate button{all:unset;cursor:pointer;font-size:22px;color:#E0A526}
+.po-env{background:#E2C99A;border-radius:4px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:relative}.po-env:before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,transparent 48%,#00000014 50%,transparent 52%);pointer-events:none}.po-env div{flex:1 1 160px;display:flex;flex-direction:column}.po-env b{font-size:15px}.po-env span{font-size:14px;color:#5B4520}.po-env strong{font:800 18px 'HD Space Grotesk',sans-serif}.po-env.late{box-shadow:inset 0 0 0 3px #D2442F}
+.po-rcpt{background:#fff;border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;font-size:14px;border-left:4px solid #24663A}.po-rcpt b{font-size:14px}
+.po-flyer{background:#FFFBE6;border-radius:4px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;transform:rotate(-.4deg)}.po-flyer.new{background:#FFF2B8}.po-flyer div{flex:1 1 200px;display:flex;flex-direction:column;gap:2px}.po-flyer b{font-size:15px}.po-flyer span:not(.po-tag){font-size:14px;color:#5A6872}
+.po-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.po-b{all:unset;cursor:pointer;box-sizing:border-box;background:#2F5D7C;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;border-radius:9px;text-align:center}.po-b.o{background:#fff;color:#2F5D7C;box-shadow:inset 0 0 0 2px #2F5D7C}
+.po-lk{all:unset;cursor:pointer;font-size:14px;color:#2F5D7C;text-decoration:underline}.po-inbox .po-list>.po-lk{color:#fff}
+.po-err{margin:0;font-size:14px;color:#B4241F;font-weight:700;background:#fff;border-radius:6px;padding:6px 8px}
+.po-empty{font-size:14px;background:#F7F4EC;border-radius:8px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;color:#22303A}.po-empty svg{width:80px}
+.po-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.po-cols{grid-template-columns:1fr}.po-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.po-h h1{font-size:36px}}
+@media(max-width:420px){.po-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.po-steps li{font-size:14px;word-break:break-all}}

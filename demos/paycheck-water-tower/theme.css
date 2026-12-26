@@ -1,0 +1,34 @@
+/* WaterTower — riveted steel water tower on stilts against a pale sky, glass level gauge, brass taps, stone cistern */
+html body.px.wt{--ui-ink:#1B2A36;--ui-bg:#EEF3F6;margin:0;min-height:100vh;background:#EEF3F6;color:#1B2A36;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.wt-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.wt-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.wt-h>div{flex:1 1 260px}.wt-h h1{margin:0;font:800 44px/1 'HD Oswald','HD Space Grotesk',sans-serif;color:#1F5F8B;letter-spacing:1px}.wt-h p{margin:6px 0 0;font-size:15px;color:#4E6070}
+.wt-tabs{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px}.wt-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:15px;font-weight:700;color:#4E6070}.wt-tabs button[aria-pressed=true]{background:#1F5F8B;color:#fff}
+.wt-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}.wt-main.two{grid-template-columns:1fr 1fr}.wt-main>*{min-width:0}
+.wt-yard{border-radius:16px;overflow:hidden;background:#fff}
+.wt-sky{background:linear-gradient(#CFE6F5,#F4F9FC);padding:22px 18px 0;display:flex;flex-direction:column;align-items:center}
+.wt-tank{position:relative;width:220px;height:200px;border-radius:14px 14px 30px 30px;background:#8FA3B3;border:6px solid #5E7383;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #B6C5D0}
+.wt-water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#5BB4E5,#2B7FB8);transition:height .6s}
+.wt-ticks{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly}.wt-ticks i{display:block;height:1px;background:#fff6}
+.wt-tank b,.wt-tank small{position:relative;color:#fff;text-shadow:0 1px 3px #0008}.wt-tank b{font:800 30px 'HD Oswald',sans-serif}.wt-tank small{font-size:14px}
+.wt-legs{width:180px;height:70px;background:linear-gradient(90deg,#5E7383 0 8px,transparent 8px calc(50% - 4px),#5E7383 calc(50% - 4px) calc(50% + 4px),transparent 0 calc(100% - 8px),#5E7383 0),repeating-linear-gradient(35deg,transparent 0 20px,#7E93A3 20px 22px)}
+.wt-taps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;padding:12px 0}
+.wt-tap{all:unset;cursor:pointer;background:#fff;border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #D3DEE6}.wt-tap.on{border-color:#C08A2B;background:#FFF6E3}
+.wt-fau{width:30px;height:16px;border-radius:8px 8px 2px 2px;background:#C08A2B;position:relative}.wt-fau::after{content:'';position:absolute;right:2px;top:14px;width:6px;height:8px;background:#C08A2B}
+.wt-tap b{font-size:14px}.wt-tap small{font-size:14px;color:#4E6070}
+.wt-ground{background:#B9A88E;padding:14px 18px}.wt-cis{background:repeating-linear-gradient(90deg,#8E8270 0 40px,#7F7462 40px 42px);border-radius:12px;padding:12px 16px;color:#fff;display:flex;flex-direction:column}.wt-cis span{font-size:14px}.wt-cis b{font:800 28px 'HD Oswald',sans-serif;color:#BFE6FF}.wt-cis small{font-size:14px}
+.wt-side{display:flex;flex-direction:column;gap:14px}
+.wt-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid #D3DEE6}.wt-card h2{margin:0;font-size:18px}
+.wt-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wt-kpi div{background:#EEF3F6;border-radius:10px;padding:10px;text-align:center}.wt-kpi b{display:block;font:800 22px 'HD Oswald',sans-serif;color:#1F5F8B}.wt-kpi small{font-size:14px;color:#4E6070}.wt-kpi .bad b{color:#B42318}
+.wt-warn{margin:0;font-size:14px;background:#FDECEA;color:#8A1F15;padding:8px 10px;border-radius:8px}.wt-ok{margin:0;font-size:14px;background:#E6F4EA;color:#1E6B34;padding:8px 10px;border-radius:8px}
+.wt-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wt-row input{flex:1 1 100px;min-width:0}
+.wt-chip{font-size:14px;background:#FFF6E3;color:#8A5B12;padding:6px 10px;border-radius:12px;font-weight:700}
+.wt-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#4E6070}.wt-f input:not([type=range]),.wt-row input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #C3D0DA;border-radius:8px;background:#F8FBFD;color:#1B2A36}
+.wt-pct{font-size:15px;font-weight:700;color:#1F5F8B}
+.wt-list{list-style:none;margin:0;padding:0}.wt-list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EEF3F6;font-size:15px;flex-wrap:wrap}.wt-list li span{flex:1 1 140px}.wt-list em{font-style:normal;font-size:14px;padding:2px 10px;border-radius:10px;background:#FFF6E3;color:#8A5B12}.wt-list em.p{background:#E6F4EA;color:#1E6B34}.wt-list em.n{background:#FDECEA;color:#8A1F15}
+.wt-b{all:unset;cursor:pointer;background:#1F5F8B;color:#fff;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:700;align-self:flex-start}.wt-b.o{background:#fff;color:#1F5F8B;border:2px solid #1F5F8B;padding:7px 14px}
+.wt-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#1F5F8B}
+.wt-b:focus-visible,.wt-lk:focus-visible,.wt-tap:focus-visible,.wt-tabs button:focus-visible{outline:3px solid #C08A2B;outline-offset:2px}
+.wt-err{color:#B42318;font-size:14px;margin:0}.wt-mut{font-size:14px;color:#4E6070;margin:0}.wt-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.wt-main,.wt-main.two{grid-template-columns:1fr}}
+@media (max-width:520px){.wt-taps{grid-template-columns:repeat(2,minmax(0,1fr))}.wt-kpi{grid-template-columns:1fr}}
+.wt-fau{margin-bottom:8px}

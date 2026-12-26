@@ -1,0 +1,30 @@
+/* StillSand — dry sand garden: raked sand canvas, basalt stones, moss green, ink-brown type; quiet and wide */
+body.px.ss{margin:0;min-height:100vh;background:#F2EEE6;color:#3A352C;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ss-w{max-width:1240px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:14px}
+.ss-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.ss-h h1{margin:0;font:500 38px/1 'HD Cormorant Garamond',var(--zh-serif,serif);letter-spacing:1px}.ss-h span{font-size:15px;color:#6F6759}.ss-h .ss-lk{margin-left:auto}
+.ss-tray{position:relative;height:min(62vh,560px);min-height:420px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 10px #4A4136,0 0 0 12px #2F2922,0 24px 50px -24px rgba(0,0,0,.5);margin:12px}
+.ss-tray canvas{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.ss-panel{position:absolute;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:rgba(250,247,240,.92);backdrop-filter:blur(6px);border-radius:12px;padding:14px;box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+.ss-hint{margin:0;font-size:15px;color:#6F6759}
+.ss-q b{display:block;font-size:16px;margin-bottom:10px}
+.ss-moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ss-moods button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:10px;background:#fff;border:1px solid #DDD5C6}.ss-moods b{font:600 20px 'HD Cormorant Garamond',serif}.ss-moods small{font-size:14px;color:#6F6759}.ss-moods button:hover{border-color:#5E7A4E}.ss-moods button:focus-visible{outline:2px solid #5E7A4E}
+.ss-run{display:flex;flex-direction:column;gap:10px}.ss-ph{margin:0;font-size:17px;font-weight:600;min-height:24px}.ss-run small{font-size:14px;color:#6F6759}
+.ss-big{font:600 34px 'HD Cormorant Garamond',serif}
+.ss-seg{display:flex;flex-wrap:wrap;gap:6px}.ss-seg button{all:unset;cursor:pointer;padding:7px 11px;border-radius:999px;border:1px solid #CFC5B3;font-size:14px;background:#fff}.ss-seg button.on{background:#3A352C;color:#F2EEE6;border-color:#3A352C}.ss-seg button:disabled{opacity:.5;cursor:default}.ss-seg button:focus-visible{outline:2px solid #5E7A4E}
+.ss-l{font-size:14px;display:flex;align-items:center;gap:8px}.ss-l select{font:15px 'HD Inter',sans-serif;padding:4px 8px;border-radius:8px}
+.ss-btns{display:flex;flex-wrap:wrap;gap:8px}.ss-b{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 16px;border-radius:999px;background:#5E7A4E;color:#fff;font-weight:600;font-size:15px}.ss-b.o{background:transparent;color:#3A352C;border:1px solid #BDB29E}.ss-b:focus-visible{outline:2px solid #3A352C;outline-offset:2px}
+.ss-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:#5E7A4E}
+.ss-err{margin:8px 0 0;color:#9C3B26;font-size:14px}
+.ss-five{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#6F6759}.ss-five li.ok{color:#3A352C;text-decoration:line-through;text-decoration-color:#5E7A4E}
+.ss-dew{position:absolute;right:20px;top:20px;display:grid;grid-template-columns:repeat(8,34px);gap:6px;padding:12px;border-radius:14px;background:radial-gradient(circle at 30% 30%,#7E9A62,#4E6B3C);box-shadow:0 10px 24px -12px rgba(0,0,0,.5);touch-action:none}
+.ss-dew button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(220,240,255,.55) 40%,rgba(255,255,255,.15) 70%);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15);transition:transform .12s}
+.ss-dew button.pop{background:rgba(40,60,30,.35);transform:scale(.6);box-shadow:none}.ss-dew button:focus-visible{outline:2px solid #fff}
+.ss-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 12px}
+.ss-stone{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #E1D9CA;font-weight:600;font-size:15px}
+.ss-stone i{width:42px;height:30px;flex:none;border-radius:50% 46% 52% 48%/60% 55% 45% 40%;background:radial-gradient(circle at 35% 30%,#A7ABA4,#585E58);box-shadow:3px 4px 0 rgba(60,50,35,.18)}.ss-stone.dew i{background:radial-gradient(circle at 35% 30%,#9BB37F,#4E6B3C)}.ss-stone.rain i{background:radial-gradient(circle at 35% 30%,#9DB0BC,#4E606B)}.ss-stone.five i{background:radial-gradient(circle at 35% 30%,#C2B39A,#7A6A52)}
+.ss-stone.on{border-color:#3A352C;box-shadow:0 0 0 2px #3A352C}.ss-stone:focus-visible{outline:2px solid #5E7A4E;outline-offset:2px}
+.ss-log{background:#fff;border-radius:14px;padding:16px;margin:0 12px;border:1px solid #E1D9CA}.ss-lh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ss-lh h2{margin:0;font:500 24px 'HD Cormorant Garamond',var(--zh-serif,serif)}
+.ss-avg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.ss-avg div{border-top:2px solid #E1D9CA;padding-top:8px}.ss-avg div.best{border-color:#5E7A4E}.ss-avg b{display:block;font:600 28px 'HD Cormorant Garamond',serif}.ss-avg span{display:block;font-size:15px}.ss-avg small{font-size:14px;color:#6F6759}
+.ss-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.ss-ul li{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid #F0EBE1;font-size:15px}.ss-ul span{color:#6F6759;font-size:14px}.ss-ul em{font-style:normal;font-family:'HD JetBrains Mono',monospace;font-size:14px}
+@media (max-width:760px){.ss-tray{height:auto;min-height:0;display:flex;flex-direction:column;margin:8px}.ss-tray canvas{position:relative;flex:none}.ss-panel{position:static;width:auto;border-radius:0}.ss-dew{position:static;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:0;gap:4px;padding:10px}.ss-dew button{width:auto;aspect-ratio:1;height:auto}.ss-dock{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px}.ss-log{margin:0 8px}.ss-avg{grid-template-columns:repeat(2,minmax(0,1fr))}.ss-w{padding:14px 8px 90px}}
+@media (prefers-reduced-motion:reduce){.ss-dew button{transition:none}}

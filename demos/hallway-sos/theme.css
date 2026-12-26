@@ -1,0 +1,27 @@
+/* HallBell — apartment hallway: warm concrete wall, brushed-metal call panel, one big round button, three status lamps (amber, orange, red) */
+body.px.so{margin:0;min-height:100vh;background:#E9E4DC;color:#2A2622;font-family:'HD Plus Jakarta Sans',var(--zh-sans,sans-serif)}
+body.px.so small{font-size:14px}
+.so-w{max-width:1160px;margin:0 auto;padding:16px 14px 40px}
+.so-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}.so-w h1{margin:0;font:800 32px 'HD Plus Jakarta Sans';color:#C2410C}.so-w header span{font-size:15px}
+.so-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.so-g>*{min-width:0}.so-g aside{display:flex;flex-direction:column;gap:12px}
+.so-panel{background:linear-gradient(160deg,#D8D6D2,#A9A7A3);border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:inset 0 2px 0 #fff8,0 14px 30px #0003;align-self:start}
+.so-lamps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.so-lamps span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;max-width:110px;text-align:center}
+.so-lamps i{width:26px;height:26px;border-radius:50%;background:#6B6B6B;box-shadow:inset 0 2px 4px #0006}
+.so-lamps span:nth-child(1).on i{background:#F5B700;box-shadow:0 0 14px #F5B700}.so-lamps span:nth-child(2).on i{background:#F97316;box-shadow:0 0 14px #F97316}.so-lamps span:nth-child(3).on i{background:#DC2626;box-shadow:0 0 16px #DC2626;animation:sob 1s infinite}
+@keyframes sob{50%{opacity:.4}}@media (prefers-reduced-motion:reduce){.so-lamps i{animation:none!important}}
+.so-btn{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;border:10px solid #8E8C88;background:radial-gradient(circle at 40% 35%,#FB923C,#C2410C);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 0 #7C2D12,0 14px 24px #0004;font-family:inherit}
+.so-btn:active{transform:translateY(6px);box-shadow:0 2px 0 #7C2D12}.so-btn b{font-size:30px}.so-btn span{font-size:14px;max-width:70%}.so-btn.ok{background:radial-gradient(circle at 40% 35%,#4ADE80,#15803D);box-shadow:0 8px 0 #14532D}
+.so-clock{margin:0;font:600 15px 'HD JetBrains Mono',var(--zh-sans,monospace)}
+.so-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}.so-row>*{flex:1;min-width:70px}
+.so-card{background:#FBFAF7;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:15px}.so-card h2{margin:0;font:800 19px 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif)}.so-card h3{margin:4px 0 0;font-size:15px;color:#C2410C}
+.so-c{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#F1EEE8;border-radius:8px;padding:6px 10px}.so-c code{font:14px 'HD JetBrains Mono',monospace}.so-c button{background:none;border:0;cursor:pointer;font-size:15px;min-width:32px;min-height:32px}
+.so-warn{margin:0;color:#B91C1C;font-size:14px}
+.so-card input,.so-card select{padding:8px;border:1px solid #D6D0C6;border-radius:8px;font:15px 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);min-width:0}
+.so-card label{display:flex;gap:6px;align-items:center;font-size:14px}
+.so-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}.so-log li{border-left:4px solid #9CA3AF;padding:4px 8px;background:#F6F4F0}.so-log li.l1{border-color:#F5B700}.so-log li.l2{border-color:#F97316}.so-log li.l3{border-color:#DC2626}.so-log time{font-family:'HD JetBrains Mono',monospace;margin-right:8px}
+.so-b{background:#2A2622;color:#fff;border:0;border-radius:10px;padding:10px 12px;font:700 14px 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.so-b.o{background:#fff;color:#2A2622;border:1px solid #CFC8BD}.so-b.red{background:#DC2626}
+@media (max-width:860px){.so-g{grid-template-columns:1fr}}
+
+/* hero-img */
+@media (min-width:821px){body .hx{position:relative}body .hx .hx-art{width:min(64vw,1200px)}body .hx .hx-copy{position:relative;z-index:3;max-width:min(440px,34vw)}body .hx::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--hx-bg) 0,var(--hx-bg) 32%,transparent 48%)}}
+@media (max-width:820px){body .hx .hx-copy{position:relative;z-index:3}}

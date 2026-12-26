@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../../assets/hd.js" data-demo="saas-subscriptions"></script><script src="i18n.js"></script><title>Notely — Pricing (Demo)</title><link rel="stylesheet" href="../../assets/demo-ui.css"><link rel="stylesheet" href="pricing.css"></head><body class="pp">
+<header class="pt"><a class="lg" href="pricing.html"><span class="mark">N</span>Notely</a><span class="ui-tag warn">Demo · test mode, no real charges</span><a class="ui-btn secondary sm" href="index.html">Admin dashboard →</a></header>
+<main>
+<section class="hero ui-stagger"><div class="ui-eyebrow"><span class="dot"></span>Notes, docs and wikis for small teams</div><h1>Simple pricing <span class="soft">that scales with you</span></h1><p>Start with a 14-day free trial. Cancel any time.</p>
+<div class="ui-seg tog" role="group" aria-label="Billing interval"><button type="button" class="on" data-i="month">Monthly</button><button type="button" data-i="year">Annual <em>save 17%</em></button></div></section>
+<section class="grid ui-stagger" id="g"></section>
+<section class="trust"><div><b>14 days</b><span>Free trial on every plan</span></div><div><b>Prorated</b><span>Upgrade or downgrade any time</span></div><div><b>No lock-in</b><span>Cancel from settings in one click</span></div></section>
+<section class="faq"><h2>Questions</h2>
+<details><summary>What happens when the trial ends?</summary><p>You choose a plan and add a card. If you do nothing, the workspace becomes read-only — nothing is deleted.</p></details>
+<details><summary>Can I switch between monthly and annual?</summary><p>Yes. Switching to annual applies a prorated credit for the rest of your current month.</p></details>
+<details><summary>Is this a real checkout?</summary><p>No. This is a demo in test mode: no payment provider is connected and no card is charged.</p></details></section>
+<p class="ui-demo-note foot">Demo: fictional product “Notely”. Checkout is simulated and writes only to this browser's local storage.</p>
+</main>
+<div class="ui-modal" id="m" role="dialog" aria-modal="true" aria-labelledby="mt"><form class="ui-dialog" id="f" novalidate><div class="ui-dialog-h"><h3 id="mt"></h3><button class="ui-btn ghost icon" type="button" id="mx" aria-label="Close">✕</button></div>
+<div class="ui-dialog-b" id="fb"><div class="sum"><span id="sl"></span><b id="sa"></b></div>
+<label class="ui-field"><span class="ui-label">Full name</span><input class="ui-input" id="nm" autocomplete="name"></label>
+<label class="ui-field"><span class="ui-label">Company</span><input class="ui-input" id="co" autocomplete="organization"></label>
+<label class="ui-field"><span class="ui-label">Work email</span><input class="ui-input" id="em" type="email" autocomplete="email"></label>
+<label class="ui-field"><span class="ui-label">Card number</span><input class="ui-input mono" id="cc" inputmode="numeric" value="4242 4242 4242 4242"></label>
+<div class="row"><label class="ui-field"><span class="ui-label">Expiry</span><input class="ui-input" value="12/28" aria-label="MM/YY"></label><label class="ui-field"><span class="ui-label">CVC</span><input class="ui-input" value="123" inputmode="numeric"></label></div>
+<p class="hint">Test mode — use card 4242 4242 4242 4242</p><p class="err" id="err" role="alert"></p></div>
+<div class="ui-dialog-f"><button class="ui-btn ghost" type="button" id="mc">Cancel</button><button class="ui-btn" id="pay" type="submit">Start subscription</button></div></form></div>
+<script src="data.js"></script><script src="pricing.js"></script></body></html>

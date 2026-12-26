@@ -1,0 +1,27 @@
+/* BreakerBoard — powder-grey steel cabinet, black rocker breakers, safety-yellow labels */
+body.px.bb{margin:0;min-height:100vh;background:#E6E8EA;color:#1C1F22;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.bb-w{max-width:1240px;margin:0 auto;padding:16px 14px 40px}.bb-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.bb-w h1{margin:0;font:700 36px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#2D4A6B}.bb-w header span{font-size:15px;color:#555B61}
+.bb-panel{background:#B9BEC4;border-radius:14px;padding:16px;box-shadow:inset 0 0 0 3px #9AA0A7,0 8px 0 #8E949B;overflow-x:auto}
+.bb-door{min-width:860px;background:#CDD1D6;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.bb-head,.bb-row{display:grid;grid-template-columns:170px repeat(5,1fr);gap:8px;align-items:center}
+.bb-rh{background:#F2C230;border-radius:4px;padding:4px 8px;font-weight:700;font-size:15px;display:flex;flex-direction:column}.bb-rh small{font-size:14px;font-weight:400}
+.bb-row{background:#DADDE1;border-radius:8px;padding:8px}.bb-row.dead .bb-cell{opacity:.4}
+.bb-main{display:flex;align-items:center;gap:8px}.bb-main b{font-size:16px}.bb-main small{font-size:14px}
+.bb-del{background:none;border:0;font-size:20px;cursor:pointer;color:#6B7178;min-width:32px;min-height:32px}
+.bb-cell{display:flex;gap:6px;justify-content:center;background:#C3C8CE;border-radius:6px;padding:6px}
+.bb-sw{width:42px;height:58px;border-radius:6px;background:#2A2D31;border:2px solid #15171A;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 0;color:#BFC4CA}
+.bb-sw i{position:absolute;left:6px;right:6px;top:30px;height:18px;border-radius:3px;background:#55595E;transition:top .15s}
+.bb-sw.on i{top:6px;background:#E8EAEC}.bb-sw.on{box-shadow:inset 0 -4px 0 #3E9E5F}.bb-sw span{font-size:14px;position:relative;line-height:1}
+.bb-sw.big{width:52px;height:64px;background:#7A1E1E;border-color:#4A1010}.bb-sw.big.on{box-shadow:inset 0 -4px 0 #F2C230}
+.bb-sw:focus-visible{outline:3px solid #2D4A6B;outline-offset:2px}
+.bb-addr{display:flex;gap:8px;margin-top:10px;min-width:300px}.bb-addr input{flex:1;font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:9px;border-radius:8px;border:1.5px solid #9AA0A7;max-width:320px}
+.bb-b{background:#2D4A6B;color:#fff;border:0;border-radius:9px;padding:9px 14px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.bb-b.o{background:#fff;color:#1C1F22;border:1px solid #C5C9CE}
+.bb-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}.bb-g>*{min-width:0}
+.bb-test,.bb-aud{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}.bb-test h2,.bb-aud h2{margin:0;font-size:19px}
+.bb-req{display:flex;gap:6px;flex-wrap:wrap}.bb-req select{font:15px 'HD JetBrains Mono',monospace;padding:8px;border-radius:8px;border:1.5px solid #C5C9CE;min-width:0}
+.bb-res{border-radius:10px;padding:10px 12px;font-family:'HD JetBrains Mono',monospace;font-size:15px}.bb-res b{font-size:18px}.bb-res ol{margin:6px 0 0;padding-left:20px}
+.bb-res.c200{background:#E3F2E7;color:#1E5A33}.bb-res.c403,.bb-res.c400,.bb-res.c404{background:#FBE5E0;color:#8E2A17}.bb-res.c423{background:#FFF1C9;color:#6B4F00}
+.bb-aud ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}.bb-mute{margin:0;font-size:14px;color:#5F656B}
+.bb-btns{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:820px){.bb-g{grid-template-columns:1fr}}

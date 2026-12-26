@@ -1,0 +1,29 @@
+/* OnePot — glossy white rice cooker on a mint kitchen tile wall; teal LCD, soft rubbery keys, Fredoka */
+body.px.rc{margin:0;min-height:100vh;background:#DDEFE8;background-image:linear-gradient(#fff6 1px,transparent 1px),linear-gradient(90deg,#fff6 1px,transparent 1px);background-size:40px 40px;color:#23332E;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+body.px.rc small{font-size:14px}
+.rc-w{max-width:1200px;margin:0 auto;padding:16px 14px 40px}
+.rc-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}.rc-w h1{margin:0;font:600 38px 'HD Fredoka';color:#0E8A7A}.rc-w header span{font-size:15px}
+.rc-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}.rc-g>*{min-width:0}.rc-plan{grid-column:1/-1}
+.rc-body{background:linear-gradient(180deg,#FFFFFF,#ECEFEE);border-radius:60px 60px 28px 28px;padding:24px 22px 22px;box-shadow:0 18px 30px #0E8A7A33,inset 0 -6px 0 #D3D9D7;position:relative}
+.rc-lid{height:26px;margin:-10px 30px 14px;border-radius:30px 30px 6px 6px;background:linear-gradient(#F7F8F8,#D9DEDC)}
+.rc-panel{background:#F4F6F5;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;border:2px solid #E1E6E4}
+.rc-lcd{background:#0F3B36;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:#7CF2D8;font-family:'HD JetBrains Mono',monospace}.rc-lcd b{font-size:40px;text-shadow:0 0 10px #7CF2D888}.rc-lcd span{font-size:15px}
+.rc-lights{display:flex;gap:14px}.rc-lights i{font-style:normal;font-size:14px;display:flex;align-items:center;gap:6px}.rc-lights i:before{content:'';width:12px;height:12px;border-radius:50%;background:#C9D0CD}.rc-lights i.on:before{background:#FF5A3C;box-shadow:0 0 8px #FF5A3C}.rc-lights i.w.on:before{background:#FFB020;box-shadow:0 0 8px #FFB020}
+.rc-modes{display:flex;gap:8px}.rc-modes button{flex:1;border:0;border-radius:999px;padding:10px;background:#fff;font:700 15px 'HD Fredoka',var(--zh-sans,sans-serif);color:#23332E;cursor:pointer;box-shadow:0 3px 0 #C9D0CD}.rc-modes button.on{background:#0E8A7A;color:#fff;box-shadow:0 3px 0 #08584E}
+.rc-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rc-keys button{border:0;border-radius:14px;background:#fff;padding:8px 4px;font:600 14px 'HD Inter',var(--zh-sans,sans-serif);color:#23332E;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 #C9D0CD;min-height:64px}
+.rc-keys button span{font-size:22px}.rc-keys button.on{background:#DFF6EF;box-shadow:0 1px 0 #0E8A7A;transform:translateY(3px);outline:2px solid #0E8A7A}.rc-keys button:disabled,.rc-modes button:disabled{opacity:.6;cursor:default}
+.rc-row{display:flex;gap:6px;flex-wrap:wrap}.rc-row>*{flex:1;min-width:100px}
+.rc-card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:15px;box-shadow:0 8px 20px #0E8A7A1A}.rc-card h2{margin:0;font:600 24px 'HD Fredoka',var(--zh-sans,sans-serif);color:#0E8A7A}.rc-card h3{margin:6px 0 0;font:600 18px 'HD Fredoka',var(--zh-sans,sans-serif)}.rc-card p{margin:0}
+.rc-warn{margin:0;padding:8px 8px 8px 26px;background:#FFF2D9;border-radius:10px;color:#8A4B00;font-size:14px}
+.rc-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.rc-steps li{display:grid;grid-template-columns:64px 1fr;gap:8px;border-left:3px solid #0E8A7A;padding:4px 8px;background:#F4FAF8}.rc-steps time{font-family:'HD JetBrains Mono',monospace;color:#0E8A7A}
+.rc-card select{padding:9px;border:1px solid #CFE3DC;border-radius:10px;font:15px 'HD Inter',var(--zh-sans,sans-serif)}
+.rc-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.rc-day{background:#F4FAF8;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:14px;position:relative}.rc-day b{font-size:15px}
+.rc-x{position:absolute;top:4px;right:4px;background:none;border:0;cursor:pointer;min-width:30px;min-height:30px;font-size:14px}
+.rc-shop{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.rc-shop li{display:flex;justify-content:space-between;background:#F4FAF8;border-radius:8px;padding:6px 10px;font-size:14px}
+.rc-mute{color:#6B7F78;font-size:14px}
+.rc-b{background:#0E8A7A;color:#fff;border:0;border-radius:12px;padding:11px 14px;font:700 15px 'HD Fredoka',var(--zh-sans,sans-serif);cursor:pointer;min-height:44px}.rc-b.o{background:#E6F2EE;color:#23332E}.rc-b:disabled{opacity:.5}
+@media (max-width:860px){.rc-g{grid-template-columns:1fr}.rc-days{grid-template-columns:1fr 1fr}}
+
+/* hero-img */
+@media (min-width:821px){body .hx{position:relative}body .hx .hx-art{width:min(56vw,1200px)}body .hx .hx-copy{position:relative;z-index:3;max-width:min(440px,34vw)}body .hx::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--hx-bg) 0,var(--hx-bg) 40%,transparent 58%)}}
+@media (max-width:820px){body .hx .hx-copy{position:relative;z-index:3}}

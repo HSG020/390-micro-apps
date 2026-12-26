@@ -1,0 +1,19 @@
+/* ChaseMeter — lab-glass thermometers on a pale enamel board */
+body.px.ch{margin:0;min-height:100vh;background:#EEF2F3;color:#1F2A30;font-family:'HD Space Grotesk',var(--zh-sans,sans-serif)}
+.ch-w{max-width:1200px;margin:0 auto;padding:16px 14px 40px}.ch-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.ch-w h1{margin:0;font:700 40px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#C0392B}.ch-w header span{font-size:15px}
+.ch-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:12px;padding:10px 12px;font-size:15px}.ch-bar b{font-size:18px}.ch-bar label{display:flex;gap:6px;align-items:center}
+.ch-legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;font-size:14px}.ch-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.ch-rack{display:flex;gap:10px;overflow-x:auto;padding:14px;background:#DDE5E8;border-radius:14px;border:2px solid #C5D0D5}
+.ch-th{flex:0 0 120px;background:#F7FAFB;border:2px solid transparent;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:15px 'HD Space Grotesk',var(--zh-sans,sans-serif);color:#1F2A30;text-align:center}
+.ch-th svg{width:56px}.ch-th.on{border-color:#1F2A30;background:#fff}.ch-th small{font-size:14px;color:#56656F;overflow:hidden;text-overflow:ellipsis;max-width:110px;white-space:nowrap}.ch-th em{font-style:normal;font-weight:700;font-size:15px}
+.ch-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px}.ch-g>*{min-width:0}
+.ch-card{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:15px;align-self:start}.ch-card h2{margin:0;font:700 22px 'HD Space Grotesk',var(--zh-sans,sans-serif)}.ch-card h3{margin:4px 0 0;font-size:16px}
+.ch-st{color:#fff;align-self:flex-start;padding:4px 12px;border-radius:99px;margin:0;font-weight:700}
+.ch-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ch-nums div{background:#F2F5F6;border-radius:10px;padding:8px;display:flex;flex-direction:column}.ch-nums small{font-size:14px;color:#56656F}.ch-nums b{font-size:17px}
+.ch-msg,.ch-form label{display:flex;flex-direction:column;gap:4px;font-size:14px}.ch-msg textarea,.ch-form input,.ch-btns input{font:15px 'HD Space Grotesk',var(--zh-sans,sans-serif);padding:8px;border:1.5px solid #C5D0D5;border-radius:8px;min-width:0;line-height:1.5}
+.ch-form{display:flex;flex-direction:column;gap:8px}
+.ch-btns{display:flex;gap:6px;flex-wrap:wrap}.ch-btns input{flex:1}
+.ch-b{background:#1F2A30;color:#fff;border:0;border-radius:8px;padding:9px 14px;font:700 15px 'HD Space Grotesk',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.ch-b.o{background:#EEF2F3;color:#1F2A30;border:1px solid #C5D0D5}
+.ch-log{margin:0;padding-left:18px;font-size:15px}.ch-mute{color:#56656F;font-size:15px;margin:0}.ch-empty{color:#56656F;font-size:15px;margin:0;padding:18px;text-align:center}
+@media (max-width:860px){.ch-g{grid-template-columns:1fr}.ch-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}

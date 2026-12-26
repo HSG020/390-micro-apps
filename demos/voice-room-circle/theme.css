@@ -1,0 +1,30 @@
+/* MicCircle — voice-note group-chat skeleton: a tall phone-like room view: on top a ring of 8 mic seats around the host (speaking seats pulse), in the middle a chat stream of voice-note bubbles (play button + waveform + duration) and short text, at the bottom a hold-to-talk bar; the host's moderation drawer slides beside it on desktop. Deep teal night + coral, Fredoka + Inter */
+body.px.vrc{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1F5560,#0E2A33 60%);color:#EAF6F4;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.vr-w{max-width:1100px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px}.vr-w>*{min-width:0}.vr-bt input{min-width:0}.vr-dr input{max-width:100%;box-sizing:border-box}
+.vr-ph{background:rgba(8,24,30,.75);border:1px solid #2C6A73;border-radius:28px;padding:14px;min-height:640px;display:flex;flex-direction:column}
+.vr-tp{display:flex;align-items:center;gap:8px}.vr-tp h1{margin:0;font:700 20px 'HD Fredoka';color:#fff}.vr-tp span{font-size:14px;color:#9CC9C4}
+.vr-ring{position:relative;height:250px;margin:6px 0}
+.st{position:absolute;width:64px;text-align:center;cursor:pointer;transform:translate(-50%,-50%)}.st .av{width:52px;height:52px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font:700 18px 'HD Fredoka';color:#0E2A33;border:3px solid transparent}
+.st.sp .av{animation:pu 1s ease-in-out infinite}@keyframes pu{0%,100%{box-shadow:0 0 0 0 rgba(255,138,101,.7)}50%{box-shadow:0 0 0 9px rgba(255,138,101,0)}}
+.st.mt .av::after{content:'🔇';position:absolute;margin:30px 0 0 34px;font-size:14px}.st.em .av{background:transparent;border:2px dashed #4C8D93;color:#4C8D93}.st.on .av{border-color:#FFD166}
+.st small{display:block;font-size:14px;color:#CFE7E3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.hs .av{width:66px;height:66px;background:#FFD166}
+.vr-cs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px;max-height:300px}
+.mg{max-width:85%;display:flex;flex-direction:column;gap:2px}.mg .who{font-size:14px;color:#9CC9C4}.mg.me{align-self:flex-end;align-items:flex-end}
+.vb{display:flex;align-items:center;gap:8px;background:#E7F7F3;color:#0E2A33;border-radius:16px 16px 16px 4px;padding:7px 12px;cursor:pointer}.mg.me .vb{background:#FF8A65;color:#2A0E05;border-radius:16px 16px 4px 16px}
+.vb .wv{display:flex;align-items:center;gap:2px;height:20px}.vb .wv i{width:3px;border-radius:2px;background:currentColor;opacity:.7}.vb.pl .wv i{animation:wv .6s ease-in-out infinite alternate}@keyframes wv{to{transform:scaleY(.4)}}
+.vb b{font:700 14px 'HD Inter'}.tx{background:#E7F7F3;color:#0E2A33;border-radius:14px;padding:7px 12px;font-size:15px}.fl{outline:2px solid #FF5A5F}.hid{opacity:.5;font-style:italic}
+.vr-bt{display:flex;gap:6px;margin-top:8px}.vr-bt input{flex:1;font:15px 'HD Inter';padding:9px 12px;border-radius:20px;border:0;background:#E7F7F3;color:#0E2A33}
+.vr-hold{all:unset;cursor:pointer;padding:9px 14px;border-radius:20px;background:#FF8A65;color:#2A0E05;font-weight:700;font-size:14px;user-select:none}.vr-hold.rec{background:#FF5A5F;color:#fff}
+.vr-dr{background:rgba(8,24,30,.75);border:1px solid #2C6A73;border-radius:18px;padding:14px}.vr-dr h2{margin:0 0 8px;font:700 18px 'HD Fredoka';color:#FFD166}
+.vr-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;background:#2C6A73;color:#fff;font-weight:600;font-size:14px}.vr-b.c{background:#FF8A65;color:#2A0E05}.vr-b.r{background:#C0392B}
+.vr-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.vr-q{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #2C6A73;font-size:15px}
+.vr-dr input{font:15px 'HD Inter';padding:6px;border-radius:8px;border:1px solid #4C8D93;background:#0E2A33;color:#EAF6F4}
+.vr-lg{font-size:14px;line-height:1.6;color:#CFE7E3;max-height:150px;overflow:auto}
+small{font-size:14px}
+@media(max-width:880px){.vr-w{grid-template-columns:1fr}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+
+/* Keyboard focus for existing interactive cards. */
+.st[data-s]:focus-visible,.vb[data-pv]:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}

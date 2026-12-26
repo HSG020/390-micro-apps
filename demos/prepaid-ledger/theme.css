@@ -1,0 +1,33 @@
+/* MeterBook — grey steel meter cabinet, cream meter faces with black/red drum counters, paid/bonus split bar, punch pips */
+html body.px.mb{--ui-ink:#22262B;--ui-bg:#EDEDE8;margin:0;min-height:100vh;background:#EDEDE8;color:#22262B;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.mb-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.mb-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.mb-h>div{flex:1 1 240px}.mb-h h1{margin:0;font:800 44px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#B5462F}.mb-h p{margin:6px 0 0;font-size:15px;color:#62666B}
+.mb-nav{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px;flex-wrap:wrap}.mb-nav button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;color:#62666B}.mb-nav button[aria-pressed=true]{background:#B5462F;color:#fff}
+.mb-b{all:unset;box-sizing:border-box;cursor:pointer;background:#B5462F;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;text-align:center}.mb-b[disabled]{opacity:.45;cursor:not-allowed}.mb-b.o{background:#fff;color:#B5462F;box-shadow:inset 0 0 0 2px #B5462F}.mb-b small{font-size:14px;font-weight:400}
+.mb-lk{all:unset;cursor:pointer;font-size:14px;color:#B5462F;text-decoration:underline}
+.mb-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mb-kpi div{background:#fff;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column}.mb-kpi b{font:800 26px 'HD Space Grotesk',sans-serif;color:#B5462F}.mb-kpi span{font-size:14px;color:#62666B}
+.mb-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}.mb-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.mb-cab{background:linear-gradient(#9DA3A8,#8A9095);border-radius:10px;padding:14px;box-shadow:inset 0 0 0 4px #7C8287,0 6px 0 #6D7378;display:flex;flex-direction:column;gap:12px}
+.mb-cabh input,.mb-row input,.mb-row select,.mb-lb select,#pick{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #BFC3C7;border-radius:8px;min-width:0;box-sizing:border-box}.mb-cabh input{width:100%}
+.mb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.mb-meter{all:unset;cursor:pointer;box-sizing:border-box;background:#5D6368;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;color:#F1F2F3;text-align:center;align-items:center}.mb-meter.sel{box-shadow:0 0 0 4px #F2C14E}.mb-meter.low .mb-face{background:#F7DCD5}
+.mb-meter>b{font-size:16px;overflow-wrap:anywhere}.mb-meter>small{font-size:14px;color:#D3D6D9}
+.mb-face{background:#F4F0E2;color:#22262B;border-radius:50% 50% 10px 10px/30% 30% 10px 10px;padding:14px 10px 10px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;box-shadow:inset 0 0 0 3px #CFC8B0}
+.mb-brand{font-size:14px;color:#62666B;letter-spacing:1px}
+.mb-drum{display:flex;gap:2px}.mb-drum i{font:800 20px 'HD Space Grotesk',monospace;font-style:normal;background:#1E1F21;color:#fff;width:20px;padding:2px 0;border-radius:2px}.mb-drum i:last-child{background:#B5462F}
+.mb-split{width:100%;height:8px;border-radius:4px;background:#5F8FD1;overflow:hidden}.mb-split i{display:block;height:100%;background:#B5462F}
+.mb-face small{font-size:14px;color:#3B3F44}
+.mb-pips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:14px}.mb-pips span{display:flex;gap:2px}.mb-pips i{width:8px;height:12px;border-radius:2px;background:#D5D0BD}.mb-pips i.on{background:#3C9A5F}.mb-pips em{font-style:normal;font-size:14px;color:#62666B}
+.mb-new{background:#ffffff33;border-radius:8px;padding:8px}.mb-new input{flex:1 1 100px}
+.mb-card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.mb-card h2{margin:0;font-size:18px;color:#B5462F;overflow-wrap:anywhere}.mb-card h3{margin:0;font-size:15px}
+.mb-svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,110px),1fr));gap:6px}.mb-svc button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px;border-radius:8px;background:#F3F1EA;font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:2px}.mb-svc button small{font-size:14px;font-weight:400;color:#62666B}.mb-svc button[aria-pressed=true]{background:#22262B;color:#fff}.mb-svc button[aria-pressed=true] small{color:#D3D6D9}
+.mb-lb{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.mb-tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mb-topc{all:unset;cursor:pointer;box-sizing:border-box;background:linear-gradient(135deg,#2D6CB0,#1E4F86);color:#fff;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}.mb-topc:after{content:'';position:absolute;right:8px;top:8px;width:18px;height:14px;border-radius:3px;background:#E3C46A}.mb-topc b{font:800 20px 'HD Space Grotesk',sans-serif}.mb-topc small{font-size:14px}
+.mb-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mb-sp{justify-content:space-between}
+.mb-note{margin:0;font-size:14px;color:#62666B}.mb-err{margin:0;font-size:14px;color:#B42318;font-weight:700}.mb-cab .mb-err{background:#fff;border-radius:6px;padding:6px 8px}.mb-empty{margin:0;font-size:14px;color:#3B3F44;background:#F3F1EA;border-radius:8px;padding:14px;text-align:center;grid-column:1/-1}
+.mb-tw{overflow-x:auto}.mb-t{border-collapse:collapse;width:100%;font-size:14px}.mb-t th,.mb-t td{text-align:left;padding:6px 8px;border-bottom:1px solid #ECEAE3;white-space:nowrap}
+.mb-rf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.mb-rf li{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:6px 0;border-bottom:1px dashed #DDD9CC}.mb-rf li.mut{color:#8A8E93;text-decoration:line-through}.mb-rf li.tot{font-weight:800;font-size:17px;border-bottom:0;color:#B5462F}
+.mb-staff{margin:0;padding-left:18px;font-size:14px}
+.mb-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.mb-main{grid-template-columns:1fr}.mb-h h1{font-size:36px}.mb-kpi{grid-template-columns:1fr}}
+@media(max-width:420px){.mb-tops{grid-template-columns:1fr}}

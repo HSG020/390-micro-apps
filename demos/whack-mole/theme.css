@@ -1,0 +1,28 @@
+/* whack-mole */
+html body.px.zb{--ui-ink:#221B33;--ui-bg:#F5F3FB;margin:0;min-height:100vh;background:#F5F3FB;color:#221B33;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.zb-wrap{max-width:1140px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.zb-h h1{margin:0;font:800 46px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#7C3AED}.zb-h p{margin:6px 0 0;font-size:15px;color:#4B5D6E;max-width:820px}
+.zb-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.zb-kpi div{background:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.zb-kpi b{font-size:24px}.zb-kpi span{font-size:14px;color:#4B5D6E}.zb-kpi .bad b{color:#C62828}
+.zb-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.zb-card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.zb-card h2{margin:0;font:700 20px 'HD Space Grotesk','HD Inter',sans-serif;overflow-wrap:anywhere}
+.zb-svg{width:100%;height:auto}
+.zb-tabs{display:flex;gap:6px;flex-wrap:wrap}.zb-tab{font:inherit;font-size:14px;cursor:pointer;padding:6px 10px;border-radius:10px;border:2px solid #CFDCE7;background:#fff;color:#221B33;max-width:100%;overflow-wrap:anywhere;text-align:left}.zb-tab.on{border-color:#221B33;font-weight:700}.zb-tab.bad{background:#FDECEC}.zb-tab.done{opacity:.7}
+.zb-flags{margin:0;padding:8px 12px 8px 28px;border-radius:10px;background:#FDECEC;color:#9B1C1C;font-size:14px;font-weight:600}.zb-ok{margin:0;padding:8px 12px;border-radius:10px;background:#E7F6EC;color:#1E6B3A;font-size:14px;font-weight:600}
+.zb-log{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.zb-log li{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:#F0F5F9;font-size:14px}.zb-log li.bad{background:#FFD9D9}.zb-log span{font-weight:700}
+.zb-form{display:flex;flex-direction:column;gap:8px}.zb-two{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.zb-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}.zb-form input,.zb-form select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid #CFDCE7;border-radius:10px;min-width:0;background:#fff}
+.zb-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-end}.zb-row label{flex:1 1 160px}
+.zb-b{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:#7C3AED;color:#fff}.zb-b.o{background:#fff;color:#221B33;border:2px solid #221B33;font-size:14px;padding:7px 12px}
+.zb-lk{font:inherit;font-size:14px;background:none;border:0;color:#9B1C1C;text-decoration:underline;cursor:pointer}
+.zb-err{margin:0;color:#B00020;font-size:14px}.zb-note{margin:0;font-size:14px;color:#4B5D6E}
+.zb-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:820px){.zb-main{grid-template-columns:1fr}}@media(max-width:420px){.zb-two{grid-template-columns:1fr}}
+.zb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zb-hole{position:relative;font:inherit;font-size:14px;font-weight:600;color:#221B33;cursor:pointer;border:0;border-radius:16px;background:#E9E3F7;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:110px;overflow:hidden}
+.zb-hole[disabled]{cursor:default;opacity:.6}
+.zb-mole{display:block;width:48px;height:48px;border-radius:24px 24px 8px 8px;background:#8B6F4E;box-shadow:inset 0 -10px 0 #6B533A;position:relative;transition:transform .15s}
+.zb-mole:before,.zb-mole:after{content:'';position:absolute;top:16px;width:7px;height:7px;border-radius:50%;background:#221B33}.zb-mole:before{left:13px}.zb-mole:after{right:13px}
+.zb-hole.up .zb-mole{transform:translateY(12px) scale(.8)}.zb-hole.up{background:#C4B5FD}
+.zb-hole span{overflow-wrap:anywhere;text-align:center}.zb-hole em{position:absolute;top:6px;right:8px;font-style:normal;font-size:14px;color:#7C3AED}
+.zb-log{flex-direction:column;flex-wrap:nowrap}.zb-log li{flex-direction:column;align-items:flex-start}
+
+.zb-row select{font:inherit;padding:7px;border:2px solid #CFDCE7;border-radius:8px;background:#fff}

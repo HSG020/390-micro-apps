@@ -1,0 +1,28 @@
+/* CartFreeze — white enamel chest freezer seen from above, icy blue well, frosted item cards, budget fuel gauge */
+html body.px.cf{--ui-ink:#10283A;--ui-bg:#EAF3F8;margin:0;min-height:100vh;background:#EAF3F8;color:#10283A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.cf-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.cf-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.cf-h>div{flex:1 1 260px}.cf-h h1{margin:0;font:800 44px/1 'HD Space Grotesk','HD Inter',sans-serif;color:#0E5C8C}.cf-h p{margin:6px 0 0;font-size:15px;color:#3C5A6E}
+.cf-tabs{display:flex;background:#fff;border-radius:10px;padding:4px;gap:4px}.cf-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:15px;font-weight:700;color:#3C5A6E}.cf-tabs button[aria-pressed=true]{background:#0E5C8C;color:#fff}
+.cf-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}.cf-main>*{min-width:0}
+.cf-chest{background:#FDFEFF;border:3px solid #C9D8E2;border-radius:18px;padding:12px;box-shadow:0 10px 0 #B7C8D4}
+.cf-lid{font-size:14px;font-weight:800;letter-spacing:2px;color:#0E5C8C;padding:4px 8px 10px}
+.cf-well{background:linear-gradient(#BFE3F5,#9ED2EC);border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;min-height:220px;box-shadow:inset 0 6px 14px #0E5C8C33}
+.cf-item{position:relative;background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;overflow:hidden;min-width:0}
+.cf-frost{position:absolute;inset:0;pointer-events:none;opacity:var(--fr);background:repeating-linear-gradient(45deg,#E6F6FF 0 6px,#CBEAF8 6px 9px);mix-blend-mode:multiply}
+.cf-item>*:not(.cf-frost){position:relative}.cf-item b{font-size:16px}.cf-p{font:800 20px 'HD Space Grotesk',sans-serif;color:#0E5C8C}.cf-item small{font-size:14px;color:#3C5A6E}.cf-left{font-size:14px;font-weight:700;color:#2A7AB0}.cf-item.th{outline:3px solid #F28C28}.cf-item.th .cf-left{color:#B45309}
+.cf-clock{display:flex;gap:12px;align-items:center;margin-top:14px;font-size:15px;color:#3C5A6E}
+.cf-side{display:flex;flex-direction:column;gap:14px}.cf-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 #C9D8E2}.cf-card h2{margin:0;font-size:18px}
+.cf-gauge{height:20px;border-radius:10px;background:#E1EAF0;display:flex;overflow:hidden}.cf-gauge i{display:block;height:100%}.cf-gauge .b{background:#F28C28}.cf-gauge .f{background:#7FC4E8}
+.cf-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin:0;color:#3C5A6E}.cf-leg .b{color:#B45309;font-weight:700}.cf-leg .f{color:#0E5C8C;font-weight:700}
+.cf-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cf-row input{flex:1;min-width:0}
+.cf-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#3C5A6E}.cf-f input,.cf-row input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #B7C8D4;border-radius:8px;background:#F7FBFD;color:#10283A}
+.cf-b{all:unset;cursor:pointer;background:#0E5C8C;color:#fff;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:700;align-self:flex-start}.cf-b.o{background:#fff;color:#0E5C8C;border:2px solid #0E5C8C;padding:7px 14px}
+.cf-lk{all:unset;cursor:pointer;font-size:14px;text-decoration:underline;color:#0E5C8C}
+.cf-b:focus-visible,.cf-lk:focus-visible,.cf-tabs button:focus-visible,.cf-q button:focus-visible{outline:3px solid #F28C28;outline-offset:2px}
+.cf-dec{max-width:720px}.cf-q{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed #C9D8E2;font-size:15px;flex-wrap:wrap}.cf-q div{display:flex;gap:6px}
+.cf-q button{all:unset;cursor:pointer;padding:6px 14px;border-radius:14px;border:1px solid #B7C8D4;font-size:14px}.cf-q button[aria-pressed=true]{background:#0E5C8C;color:#fff;border-color:#0E5C8C}
+.cf-hint{font-size:15px;background:#FFF4E5;padding:10px;border-radius:8px;margin:0}
+.cf-big b{display:block;font:800 40px 'HD Space Grotesk',sans-serif;color:#15803D}.cf-big small{font-size:14px;color:#3C5A6E}
+.cf-list{list-style:none;margin:0;padding:0}.cf-list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #E1EAF0;font-size:15px}.cf-list li span{flex:1;min-width:0}.cf-list em{font-style:normal;font-size:14px;padding:2px 10px;border-radius:10px}.cf-list em.bought{background:#FDE7D0;color:#9A3412}.cf-list em.tossed{background:#DCFCE7;color:#166534}
+.cf-err{color:#B42318;font-size:14px;margin:0}.cf-mut{font-size:14px;color:#3C5A6E;margin:0}.cf-foot{display:flex;gap:14px;align-items:center}
+@media (max-width:900px){.cf-main{grid-template-columns:1fr}}

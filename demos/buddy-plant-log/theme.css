@@ -1,0 +1,20 @@
+/* PotPlant — sage windowsill, terracotta pot, soft paper */
+body.px.pp{margin:0;min-height:100vh;background:#EEF2EA;color:#24302A;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.pp-w{max-width:1160px;margin:0 auto;padding:16px 14px 40px}.pp-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.pp-w h1{margin:0;font:600 36px 'HD Lora',var(--zh-serif,serif);color:#3F7B45}.pp-w header span{font-size:15px;color:#56635B}
+.pp-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}.pp-g>*{min-width:0}
+.pp-sill{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}.pp-pic svg{width:100%;height:auto;display:block;border-radius:12px}
+.pp-read{margin:0;padding-left:20px;font-size:15px;display:flex;flex-direction:column;gap:4px}.pp-promise{margin:0;font-size:14px;color:#56635B;background:#EEF2EA;border-radius:8px;padding:8px 10px}
+.pp-log{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}.pp-log h2{margin:0;font-size:18px}.pp-log h2 small{font-weight:400;font-size:14px;color:#56635B}
+.pp-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pp-form label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:#56635B}
+.pp-form input[type=number],.pp-form #pN{font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:7px 9px;border:1px solid #C9D3C6;border-radius:8px;color:#24302A}
+.pp-form .pp-chk{flex-direction:row;align-items:center;gap:7px;font-size:15px;color:#24302A}.pp-chk input{width:18px;height:18px;accent-color:#3F7B45}
+.pp-form fieldset,.pp-wide,.pp-err,.pp-form .pp-btns{grid-column:1/-1}.pp-form fieldset{border:0;padding:0;margin:0}.pp-form legend{font-size:14px;color:#56635B;margin-bottom:4px}
+.pp-mood{display:flex;gap:5px;flex-wrap:wrap}.pp-mood label{flex-direction:row}.pp-mood input{position:absolute;opacity:0}.pp-mood span{display:block;border:1.5px solid #C9D3C6;border-radius:99px;padding:6px 12px;font-size:15px;color:#24302A;cursor:pointer}.pp-mood input:checked+span{background:#3F7B45;color:#fff;border-color:#3F7B45}.pp-mood input:focus-visible+span{outline:2px solid #3F7B45;outline-offset:2px}
+.pp-err{margin:0;background:#FBE3DC;color:#8E3420;border-radius:8px;padding:7px 9px;font-size:14px}
+.pp-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.pp-day{background:#F4F7F1;border-radius:8px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px}.pp-day span{color:#56635B}.pp-day.none{opacity:.55}
+.pp-day b{width:18px;height:18px;border-radius:50%}.pp-day b.m0{background:#8A9BB8}.pp-day b.m1{background:#AFC1D6}.pp-day b.m2{background:#D8D2A5}.pp-day b.m3{background:#9FCB8C}.pp-day b.m4{background:#4E9A55}
+.pp-btns{display:flex;gap:6px;flex-wrap:wrap}.pp-b{background:#3F7B45;color:#fff;border:0;border-radius:9px;padding:8px 14px;font:600 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:40px}.pp-b.o{background:#fff;color:#24302A;border:1px solid #C9D3C6}.pp-b:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:860px){.pp-g{grid-template-columns:1fr}.pp-pic{max-width:380px;margin:0 auto;width:100%}}
+@media (max-width:420px){.pp-form{grid-template-columns:1fr}}
+.pp-day small{font-size:14px}

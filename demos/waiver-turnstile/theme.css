@@ -1,0 +1,23 @@
+/* GateSign — subway turnstile skeleton: a row of brushed-steel turnstile lanes (one per player), each with a red/green arrow lamp and a rotating tripod arm; a ticket-window counter where the waiver is read and signed; guardian countersign lane for minors. Station tile white, steel, signal red/green, ink */
+body.px.wvt{margin:0;min-height:100vh;background:#ECEEEA;color:#1F2428;font-family:'HD Inter',var(--zh-sans,sans-serif);background-image:linear-gradient(#D9DDD7 1px,transparent 1px),linear-gradient(90deg,#D9DDD7 1px,transparent 1px);background-size:28px 28px}
+.wt-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.wt-w h1{margin:0;font:800 24px 'HD Inter';color:#1F2428}
+.wt-ln{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.wt-g{all:unset;cursor:pointer;background:linear-gradient(#C9CED2,#8F979D);border-radius:8px 8px 2px 2px;padding:10px;text-align:center;font-size:14px;position:relative;box-shadow:0 6px 0 #5E666B}
+.wt-g.on{outline:3px solid #1F2428}
+.wt-lamp{width:34px;height:34px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font:900 20px 'HD Inter';color:#fff;background:#C0392B;box-shadow:0 0 12px #C0392B}
+.wt-g.ok .wt-lamp{background:#1E9E5A;box-shadow:0 0 12px #1E9E5A}
+.wt-arm{width:60px;height:6px;background:#3A4146;margin:8px auto 0;border-radius:3px;transition:transform .5s}.wt-g.ok .wt-arm{transform:rotate(90deg)}
+.wt-c{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:16px}.wt-c>*{min-width:0}
+.wt-doc{background:#fff;border-radius:6px;padding:14px;font-size:14px;max-height:340px;overflow:auto;border:1px solid #C9CED2}
+.wt-doc h3,.wt-f h3{margin:0 0 8px;font:700 17px 'HD Inter'}
+.wt-f{background:#1F2428;color:#ECEEEA;border-radius:6px;padding:14px;font-size:14px}
+.wt-f label{display:block;margin-top:8px}.wt-f input[type=text],.wt-f input[type=number]{width:100%;box-sizing:border-box;padding:7px;border-radius:4px;border:none;font:14px 'HD Inter'}
+.wt-sig{font:italic 20px Georgia,serif}
+.wt-b{all:unset;cursor:pointer;padding:9px 13px;border-radius:6px;background:#1E9E5A;color:#fff;font:700 14px 'HD Inter';margin:10px 6px 0 0;display:inline-block}.wt-b.o{background:transparent;color:#1F2428;border:1px solid #1F2428}.wt-f .wt-b.o{color:#ECEEEA;border-color:#ECEEEA}
+.wt-open{background:#1E9E5A;color:#fff;padding:10px;border-radius:6px;margin-top:12px;font-weight:700}
+.wt-shut{background:#fff;padding:10px;border-radius:6px;margin-top:12px;border-left:5px solid #C0392B}
+@media(max-width:820px){.wt-c{grid-template-columns:minmax(0,1fr)}}
+.wt-f h3{color:#ECEEEA}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

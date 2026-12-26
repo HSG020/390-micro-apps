@@ -1,0 +1,40 @@
+/* FridgeKit — retro mint fridge door with chrome handle, rounded magnets with drop shadows, magnet tray */
+html body.px.fk{--ui-ink:#23302E;--ui-bg:#F1F0EA;margin:0;min-height:100vh;background:#F1F0EA;color:#23302E;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.fk-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.fk-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.fk-h>div{flex:1 1 240px}.fk-h h1{margin:0;font:800 44px/1 'HD Fraunces','HD Inter',serif;color:#2F7E70}.fk-h p{margin:6px 0 0;font-size:15px;color:#5D6B68}
+.fk-nav{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px}.fk-nav button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;color:#5D6B68}.fk-nav button[aria-pressed=true]{background:#2F7E70;color:#fff}
+.fk-b{all:unset;box-sizing:border-box;cursor:pointer;background:#2F7E70;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;text-align:center}.fk-b.o{background:#fff;color:#2F7E70;box-shadow:inset 0 0 0 2px #2F7E70}.fk-b.s{padding:5px 10px}
+.fk-lk{all:unset;cursor:pointer;font-size:14px;color:#2F7E70;text-decoration:underline}
+.fk-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}.fk-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fk-fridge{background:linear-gradient(90deg,#A9DCCF,#C4EADF 40%,#A9DCCF);border-radius:28px;padding:22px 22px 26px 48px;position:relative;box-shadow:inset 0 -8px 0 #8CC4B5,0 10px 0 #7FB3A5}
+.fk-handle{position:absolute;left:16px;top:40px;width:12px;height:160px;border-radius:6px;background:linear-gradient(90deg,#E8ECEC,#9FA8A8);box-shadow:0 2px 0 #7A8484}
+.fk-door{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;align-items:start}
+.fk-mag{background:var(--c);border-radius:14px;padding:12px;box-shadow:0 6px 10px #0002,0 2px 0 #0002;transform:rotate(var(--r));position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fk-mag.sel{outline:3px solid #23302E;outline-offset:3px}
+.fk-pick{all:unset;position:absolute;inset:0;cursor:pointer;border-radius:14px;z-index:0}.fk-pick:focus-visible{outline:3px solid #23302E}
+.fk-pin{position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8A8F8F);box-shadow:0 2px 2px #0003;pointer-events:none}
+.fk-mag h3{margin:0;font-size:15px;overflow-wrap:anywhere;position:relative;z-index:1;pointer-events:none}
+.fk-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0;pointer-events:none}.fk-body small{font-size:14px;opacity:.8;overflow-wrap:anywhere}
+.fk-body button,.fk-body a{position:relative;z-index:2;pointer-events:auto}
+.fk-big{margin:0;font:800 24px 'HD Space Grotesk',sans-serif;overflow-wrap:anywhere}.fk-clk{font-variant-numeric:tabular-nums}
+.fk-cd{display:flex;gap:8px}.fk-cd span{background:#ffffff99;border-radius:8px;padding:4px 8px;font-size:14px;display:flex;flex-direction:column;align-items:center}.fk-cd b{font:800 22px 'HD Space Grotesk',sans-serif}
+.fk-bar{height:14px;border-radius:7px;background:#0001;overflow:hidden}.fk-bar i{display:block;height:100%;background:#2B2B2B;border-radius:7px}
+.fk-ring{width:90px;height:90px}
+.fk-hw{overflow-x:auto;pointer-events:auto}.fk-ht{border-collapse:collapse;font-size:14px}.fk-ht th{text-align:left;font-weight:600;padding-right:6px;white-space:nowrap}.fk-ht td{padding:1px}
+.fk-tk{all:unset;cursor:pointer;width:22px;height:22px;border-radius:5px;background:#ffffffaa;text-align:center;line-height:22px;font-size:14px;font-weight:800}.fk-tk[aria-pressed=true]{background:#2B2B2B;color:#fff}
+.fk-ch{display:flex;gap:4px;align-items:flex-end;height:90px}.fk-ch div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}.fk-ch span{display:block;width:100%;background:#2B2B2Bcc;border-radius:3px 3px 0 0}.fk-ch small{font-size:14px;overflow:hidden;max-width:100%}
+.fk-q{margin:0;font:600 16px/1.4 'HD Fraunces',serif;overflow-wrap:anywhere}
+.fk-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fk-card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.fk-card h2{margin:0;font-size:18px;color:#2F7E70;overflow-wrap:anywhere}
+.fk-card label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;flex:0 0 auto;min-width:0}.fk-row>label{flex:1 1 90px}.fk-card input,.fk-card select,.fk-card textarea{font:inherit;font-size:15px;font-weight:400;padding:7px 9px;border:1px solid #CBD3D0;border-radius:8px;min-width:0;box-sizing:border-box;width:100%}
+.fk-card label.fk-ck{flex-direction:row;align-items:center;font-weight:400}.fk-ck input{width:auto}
+.fk-sw{display:flex;gap:6px;flex-wrap:wrap}.fk-sw button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}.fk-sw button[aria-pressed=true]{box-shadow:0 0 0 3px #23302E}
+.fk-emb{background:#F3F6F5;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}.fk-emb small{font-size:14px;color:#5D6B68}
+.fk-note{margin:0;font-size:14px;color:#5D6B68}.fk-err{margin:0;font-size:14px;color:#B42318;font-weight:700}.fk-empty{margin:0;font-size:14px;color:#3D5B55;background:#ffffff88;border-radius:10px;padding:16px;text-align:center;grid-column:1/-1}
+.fk-tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px;background:#E4E1D6;border-radius:10px;padding:10px}
+.fk-tm{all:unset;cursor:pointer;box-sizing:border-box;background:var(--c);border-radius:12px;padding:10px;font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center;box-shadow:0 3px 0 #0002}.fk-tm span{font-size:18px}
+.fk-how{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}.fk-how b{color:#2F7E70}
+.fk-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+body.fk-embed{background:transparent}.fk-solo{padding:12px;max-width:360px}.fk-solo .fk-mag{transform:none}
+@media(max-width:860px){.fk-main{grid-template-columns:1fr}.fk-h h1{font-size:36px}}
+@media(max-width:480px){.fk-fridge{padding:18px 14px 22px 34px}.fk-handle{left:10px}}

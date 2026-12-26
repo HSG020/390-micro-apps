@@ -1,0 +1,26 @@
+/* JarCounter — painted wooden counter, glass jars, red lids, cream receipt tray */
+body.px.cc{margin:0;min-height:100vh;background:#F3E7D3;color:#3B2A1E;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.cc-w{max-width:1200px;margin:0 auto;padding:16px 14px 40px}.cc-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.cc-w h1{margin:0;font:400 40px 'HD Fredoka',var(--zh-sans,sans-serif);color:#B5413A}.cc-w header span{font-size:15px}
+.cc-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}.cc-g>*{min-width:0}
+.cc-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 12px 16px;border-radius:14px;background:#C9E3E0;border-bottom:14px solid #6E4420}
+.cc-jar{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#3B2A1E;font:15px 'HD Inter',var(--zh-sans,sans-serif);padding:4px;border-radius:10px;min-width:0}
+.cc-jar:hover,.cc-jar:focus-visible{background:#ffffff66;outline:2px solid #B5413A}.cc-jar svg{width:100%;max-width:120px;border-bottom:8px solid #8B5A2B;border-radius:0 0 3px 3px}.cc-jar b{font-size:15px;text-align:center}.cc-jar span{font-size:14px}
+.cc-jar.low span{color:#B5413A;font-weight:700}.cc-jar.out{opacity:.6}
+.cc-key,.cc-mute{font-size:14px;color:#6B5A4A;margin:6px 0}
+.cc-card,.cc-tray{background:#FFFDF7;border:2px solid #E5D3B6;border-radius:14px;padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:8px}.cc-side>:first-child{margin-top:0}
+.cc-card h2,.cc-tray h2{margin:0;font:400 24px 'HD Fredoka',var(--zh-sans,sans-serif)}.cc-tray h2 small{font-size:15px;color:#6B5A4A}
+.cc-tray{background:repeating-linear-gradient(#FFFDF7 0 27px,#F1E6D2 27px 28px);border-style:dashed}
+.cc-line{display:grid;grid-template-columns:minmax(0,1fr) 36px 28px 36px 76px;align-items:center;gap:4px;font-size:15px}.cc-line b{text-align:center}.cc-line em{font-style:normal;text-align:right}
+.cc-q{width:36px;height:36px;border-radius:50%;border:2px solid #B5413A;background:#fff;color:#B5413A;font-size:18px;cursor:pointer}
+.cc-empty{font-size:15px;color:#6B5A4A;text-align:center;padding:18px 6px;margin:0}
+.cc-sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #3B2A1E;padding-top:6px;font-size:16px}.cc-sum b{font:400 30px 'HD Fredoka',var(--zh-sans,sans-serif)}
+.cc-pay{display:flex;gap:8px;align-items:end}.cc-pay label{flex:1;display:flex;flex-direction:column;font-size:14px;gap:2px}
+.cc-pay input{font:16px 'HD JetBrains Mono',monospace;padding:8px;border:2px solid #E5D3B6;border-radius:8px;min-width:0}
+.cc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.cc-b{background:#B5413A;color:#fff;border:0;border-radius:10px;padding:9px 12px;font:700 15px 'HD Inter',var(--zh-sans,sans-serif);cursor:pointer;min-height:42px}.cc-b.o{background:#F3E7D3;color:#3B2A1E;border:1px solid #D8C3A0}.cc-b:disabled{opacity:.45;cursor:not-allowed}
+.cc-warn{background:#FCE3DF;color:#8E2B25;border-radius:8px;padding:8px;font-size:15px;margin:0}
+.cc-tbl{display:flex;flex-direction:column;gap:4px}.cc-row{display:grid;grid-template-columns:minmax(0,1fr) 70px auto auto;gap:6px;align-items:center;font-size:15px}.cc-row .cc-b{min-height:36px;padding:6px 8px;font-size:14px}
+.cc-log{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px}.cc-big{font:400 32px 'HD Fredoka',var(--zh-sans,sans-serif);margin:6px 0}
+@media (max-width:900px){.cc-g{grid-template-columns:1fr}}
+@media (max-width:520px){.cc-row{grid-template-columns:1fr 64px}.cc-row .cc-b{grid-column:span 1}.cc-line{grid-template-columns:minmax(0,1fr) 36px 26px 36px 64px}}

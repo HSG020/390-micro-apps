@@ -1,0 +1,32 @@
+/* SpecimenBox — walnut entomology case with glass lid, cream foam, pinned bugs with typed label cards, glass vials */
+html body.px.sb{--ui-ink:#2B2118;--ui-bg:#EFE9DD;margin:0;min-height:100vh;background:#EFE9DD;color:#2B2118;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.sb-wrap{max-width:1220px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.sb-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.sb-h>div{flex:1 1 240px}.sb-h h1{margin:0;font:800 44px/1 'HD Fraunces','HD Inter',serif;color:#5B3A1E}.sb-h p{margin:6px 0 0;font-size:15px;color:#6E6152}
+.sb-nav{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px}.sb-nav button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;color:#6E6152}.sb-nav button[aria-pressed=true]{background:#5B3A1E;color:#fff}
+.sb-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sb-kpi div{background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px}.sb-kpi b{font:800 28px 'HD Fraunces',serif;color:#5B3A1E}.sb-kpi span{font-size:14px;color:#6E6152}
+.sb-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}.sb-main>*{min-width:0}.sb-col,.sb-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.sb-case{background:linear-gradient(135deg,#6B4426,#4A2D17);padding:16px;border-radius:12px;box-shadow:0 8px 0 #3A230F}
+.sb-glass{background:#F7F1E1;border-radius:4px;padding:14px;box-shadow:inset 0 0 0 2px #0001,inset 30px 30px 60px #fff6;position:relative}
+.sb-title{font:700 14px 'HD Space Grotesk','HD Inter',sans-serif;letter-spacing:1px;color:#5B3A1E;text-align:center;border-bottom:1px solid #D8CBB0;padding-bottom:8px;margin-bottom:12px}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.sb-sp{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 8px;border-radius:6px;position:relative}.sb-sp:hover,.sb-sp.sel{background:#EFE3C6}.sb-sp.sel{box-shadow:inset 0 0 0 2px #5B3A1E}
+.sb-pin{position:absolute;top:6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#C9A227;box-shadow:0 0 0 2px #fff}.sb-sp.od .sb-pin{background:#C0392B}
+.sb-bug{width:44px;height:56px;position:relative}.sb-bug:before{content:'';position:absolute;left:12px;top:14px;width:20px;height:34px;border-radius:50%;background:var(--c)}.sb-bug:after{content:'';position:absolute;left:16px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c)}.sb-bug i{position:absolute;left:2px;right:2px;top:22px;height:2px;background:var(--c);box-shadow:0 8px 0 var(--c),0 16px 0 var(--c)}
+.sb-lab{background:#fff;border:1px solid #CDBF9F;padding:6px 8px;font:14px/1.35 'HD Space Grotesk','HD Inter',monospace;display:flex;flex-direction:column;text-align:center;width:100%;box-sizing:border-box}.sb-lab b{font-size:15px}.sb-lab span{overflow-wrap:anywhere}.sb-lab em{font-style:normal;font-weight:700;color:#5B3A1E}.sb-sp.od .sb-lab em{color:#B42318}
+.sb-card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.sb-card h2{margin:0;font-size:18px;color:#5B3A1E;overflow-wrap:anywhere}
+.sb-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sb-row select,.sb-row input,.sb-rf input{flex:1 1 130px;min-width:0;font:inherit;font-size:15px;padding:7px 9px;border:1px solid #CDBF9F;border-radius:8px;background:#FFFDF7;color:#2B2118;box-sizing:border-box;max-width:100%}
+.sb-chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.sb-b{all:unset;box-sizing:border-box;cursor:pointer;background:#5B3A1E;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;text-align:center}.sb-b.o{background:#fff;color:#5B3A1E;box-shadow:inset 0 0 0 2px #5B3A1E}
+.sb-lk{all:unset;cursor:pointer;font-size:14px;color:#8A3B1E;text-decoration:underline}
+.sb-err{margin:0;font-size:14px;color:#B42318;font-weight:700}.sb-warn{margin:0;font-size:14px;color:#8A4B00;background:#FFF1D6;border-radius:8px;padding:8px}.sb-note{margin:0;font-size:14px;color:#6E6152}
+.sb-empty{margin:0;font-size:14px;color:#6E6152;background:#F6F1EA;border-radius:8px;padding:14px;text-align:center;grid-column:1/-1}
+.sb-sites{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.sb-sites li{background:#F3E9D4;border-left:6px solid #8C6A3E;border-radius:4px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.sb-sites li b{flex:1 1 140px;overflow-wrap:anywhere}.sb-sites li.lk{border-color:#C0392B}.sb-sites small{font-size:14px;width:100%;color:#8A2B1E}
+.sb-seal{background:#C0392B;color:#fff;border-radius:50%;padding:6px 8px;font-size:14px;font-weight:800;transform:rotate(-8deg)}.sb-ok{color:#2F6B3A;font-weight:700}
+.sb-vials{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.sb-vial{display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;font-size:14px}.sb-vial b{font-size:14px;overflow-wrap:anywhere}.sb-vial small{font-size:14px;color:#6E6152}
+.sb-tube{width:30px;height:70px;border:2px solid #9DB3BE;border-top-width:6px;border-radius:2px 2px 14px 14px;display:flex;align-items:flex-end;overflow:hidden;background:#F4F8FA}.sb-tube i{display:block;width:100%;background:#5E9C8A}.sb-vial.low .sb-tube i{background:#D9534F}
+.sb-rf{display:flex;gap:4px;width:100%}.sb-rf input{flex:1 1 50px;padding:5px 6px}.sb-rf .sb-b{padding:6px 8px}
+.sb-tw{overflow-x:auto}.sb-t{border-collapse:collapse;width:100%;font-size:14px}.sb-t th,.sb-t td{text-align:left;padding:6px 8px;border-bottom:1px solid #EEE4D2}
+.sb-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.sb-main{grid-template-columns:1fr}.sb-h h1{font-size:36px}}
+@media(max-width:520px){.sb-kpi{grid-template-columns:1fr}}

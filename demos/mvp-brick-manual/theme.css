@@ -1,0 +1,24 @@
+/* BrickScope — toy-brick instruction-booklet skeleton: the page is a landscape instruction booklet with a big step number, a "parts needed for this step" callout box with brick icons, an isometric stack of bricks that grows as features are added, page-turn arrows between build phases, and a parts bag (brick palette) on the side. Bright primary bricks on cream paper, Fredoka + JetBrains Mono */
+body.px.mbm{margin:0;min-height:100vh;background:#FFF6E0;color:#1F2430;font-family:'HD Fredoka',var(--zh-sans,sans-serif)}
+.mb-w{max-width:1180px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:280px 1fr;gap:18px}
+.mb-h{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mb-h h1{margin:0;font:700 28px 'HD Fredoka';color:#D62828}.mb-h .y{background:#FCBF49;border-radius:6px;padding:2px 10px;font-weight:700}
+.mb-bag{background:#fff;border:3px solid #1F2430;border-radius:16px;padding:12px;align-self:start}.mb-bag h2{margin:0 0 8px;font:700 18px 'HD Fredoka';color:#1F2430}
+.br{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:6px 6px;border-radius:8px;font-size:15px;margin:2px 0}@media (hover:hover) and (pointer:fine){.br:hover{background:#FFF1D0}}.br.in{opacity:.45}.br.lk{opacity:.6;cursor:not-allowed}
+.bk{position:relative;width:34px;height:20px;border-radius:3px;flex:0 0 auto;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}.bk::before,.bk::after{content:'';position:absolute;top:-5px;width:10px;height:6px;border-radius:2px 2px 0 0;background:inherit}.bk::before{left:5px}.bk::after{right:5px}
+.br small{margin-left:auto;font:600 14px 'HD JetBrains Mono';color:#555}
+.mb-bk{background:#fff;border:3px solid #1F2430;border-radius:4px;box-shadow:8px 8px 0 #1F2430;padding:18px 22px 70px;min-height:460px;display:grid;grid-template-columns:110px 1fr 260px;gap:16px;position:relative}
+.mb-sn{font:700 96px/1 'HD Fredoka';color:#1F2430}.mb-sn small{display:block;font-size:15px;font-weight:600;color:#555}
+.mb-pt{border:3px solid #1F2430;border-radius:10px;padding:10px;background:#E8F4FF;align-self:start}.mb-pt h3{margin:0 0 6px;font:700 15px 'HD Fredoka'}.mb-pt .r{display:flex;align-items:center;gap:6px;font-size:15px;margin:4px 0}.mb-pt .r b{font:700 14px 'HD JetBrains Mono'}
+.mb-st{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0;padding-top:10px}
+.lb{position:relative;height:34px;border-radius:4px;margin-top:-2px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 2px 0 rgba(0,0,0,.25);color:#fff;font:700 14px 'HD Fredoka';display:flex;align-items:center;justify-content:center;}.lb.nw{animation:snap .35s ease}
+.lb::before{content:'';position:absolute;top:-8px;left:10%;right:10%;height:9px;background:radial-gradient(circle at 8px 5px,rgba(255,255,255,.0) 0,transparent 0),repeating-linear-gradient(90deg,currentColor 0 0,transparent 0);background:inherit;-webkit-mask:repeating-linear-gradient(90deg,#000 0 16px,transparent 16px 26px);mask:repeating-linear-gradient(90deg,#000 0 16px,transparent 16px 26px);border-radius:3px 3px 0 0}
+.lb button{all:unset;cursor:pointer;margin-left:8px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.25);text-align:center;line-height:20px}
+@keyframes snap{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+.mb-nav{pointer-events:none;position:absolute;bottom:12px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center}
+.mb-b{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;background:#D62828;color:#fff;font-weight:700;font-size:15px;box-shadow:0 3px 0 #8E1B1B;pointer-events:auto}.mb-b.o{background:#fff;color:#1F2430;border:2px solid #1F2430;box-shadow:0 3px 0 #1F2430}.mb-b.dis{opacity:.4;cursor:not-allowed}
+.mb-tot{background:#FCBF49;border:3px solid #1F2430;border-radius:10px;padding:10px;margin-top:10px;font-size:15px}.mb-tot b{font:700 20px 'HD JetBrains Mono'}
+.mb-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mb-bag select,.mb-bag input{font:15px 'HD Fredoka';padding:5px;border:2px solid #1F2430;border-radius:6px;background:#fff;color:#1F2430}
+small{font-size:14px}
+@media(max-width:900px){.mb-w{grid-template-columns:1fr}.mb-bk{grid-template-columns:1fr;padding-bottom:70px}.mb-sn{font-size:60px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

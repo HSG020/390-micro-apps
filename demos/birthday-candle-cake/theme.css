@@ -1,0 +1,34 @@
+/* WishCake — pastel bakery: a round cake seen from above on a cake stand, piped icing ring, striped candles with flickering flames, ribbon card */
+html body.px.wc{--ui-ink:#3A2A33;--ui-bg:#FBEFF1;--brand:#D9577A;margin:0;min-height:100vh;background:#FBEFF1;background-image:radial-gradient(rgba(217,87,122,.12) 2px,transparent 2.5px);background-size:22px 22px;color:#3A2A33;font-family:'HD Plus Jakarta Sans',var(--zh-sans,sans-serif)}
+.wc-wrap{max-width:1200px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:18px;color:#3A2A33}
+.wc-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.wc-h>div{flex:1 1 300px}.wc-h h1{margin:0;color:#B8395E;font:800 46px/1 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);letter-spacing:-1px}.wc-h p{margin:6px 0 0;font-size:15px;color:#7A6470}
+.wc-tabs{display:flex;gap:4px;background:#fff;padding:4px;border-radius:999px;box-shadow:0 2px 8px rgba(58,42,51,.1)}.wc-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:700;color:#7A6470}.wc-tabs button[aria-selected=true]{background:#D9577A;color:#fff}.wc-tabs button:focus-visible{outline:2px solid #3A2A33}
+.wc-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.wc-side{display:flex;flex-direction:column;gap:16px}
+.wc-plate{width:min(100%,460px);aspect-ratio:1;margin:10px auto 0;border-radius:50%;background:radial-gradient(circle,#fff 60%,#EDE3E6 61% 64%,#fff 65%);box-shadow:0 18px 40px rgba(58,42,51,.18);display:flex;align-items:center;justify-content:center}
+.wc-cake{position:relative;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#FFE4EA,#F8C6D3 70%);box-shadow:inset 0 0 0 10px #F3B3C4}
+.wc-icing{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,transparent 62%,#fff 63% 66%,transparent 67%),repeating-conic-gradient(from 0deg,rgba(255,255,255,.9) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(circle,transparent 86%,#000 87%);mask:radial-gradient(circle,transparent 86%,#000 87%)}
+.wc-candle{all:unset;cursor:pointer;position:absolute;width:22px;height:46px;margin:-30px 0 0 -11px;border-radius:5px;background:repeating-linear-gradient(135deg,hsl(var(--h),70%,70%) 0 6px,#fff 6px 11px);box-shadow:0 3px 6px rgba(58,42,51,.25)}
+.wc-candle i{position:absolute;left:50%;top:-22px;width:14px;height:20px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#FFF6B0,#FFB23F 60%,#FF6A2C);box-shadow:0 0 14px #FFB23F;animation:flick .9s ease-in-out infinite alternate}
+.wc-candle.out i{background:none;box-shadow:none;animation:none}.wc-candle.out i::after{content:'';position:absolute;left:5px;top:6px;width:3px;height:12px;background:#B8AAB0;border-radius:2px;opacity:.6}
+.wc-candle b{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:14px;color:#8A3550}
+.wc-candle.sel{outline:3px solid #3A2A33;outline-offset:3px}.wc-candle:focus-visible{outline:3px solid #3A2A33}
+@keyframes flick{to{transform:scale(1.08,.92) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.wc-candle i{animation:none}}
+.wc-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;background:#fff;border-radius:50%;width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(58,42,51,.12)}.wc-mid b{font-size:30px;color:#B8395E;line-height:1}.wc-mid small{font-size:14px;color:#7A6470}
+.wc-cnt{text-align:center;font-size:15px;color:#7A6470}
+.wc-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(58,42,51,.08)}.wc-card h3{margin:0 0 10px;font-size:18px;color:#B8395E}
+.wc-x{font-size:17px;font-weight:700;margin:4px 0}.wc-re{font-size:15px;background:#FFF1F4;border-radius:10px;padding:8px 12px}
+.wc-mut{color:#7A6470;font-size:14px;margin:6px 0}.wc-err{color:#B3261E;font-size:14px;margin:8px 0 0}
+.wc-lab{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#7A6470}.wc-lab textarea,.wc-row input,.wc-row select,.wc-win{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid #E0C7CF;background:#fff;color:#3A2A33;box-sizing:border-box;min-width:0}.wc-lab textarea{width:100%}
+.wc-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.wc-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.wc-row label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#7A6470;flex:1 1 140px}
+.wc-b{all:unset;cursor:pointer;background:#D9577A;color:#fff;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:700}.wc-b.o{background:#fff;color:#B8395E;border:2px solid #D9577A;padding:7px 14px}.wc-b:focus-visible,.wc-lk:focus-visible,.wc-shape:focus-visible{outline:2px solid #3A2A33}
+.wc-lk{all:unset;cursor:pointer;color:#7A6470;font-size:14px;text-decoration:underline}
+.wc-shapes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.wc-shape{all:unset;cursor:pointer;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid #E0C7CF}.wc-shape.on{background:#D9577A;border-color:#D9577A;color:#fff}
+.wc-treats{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:8px;font-size:15px}.wc-treats input{width:18px;height:18px;vertical-align:-3px;accent-color:#D9577A}
+.wc-note{margin:0 0 10px;padding:10px 14px;border-left:4px solid #D9577A;background:#FFF1F4;font-size:15px}
+.wc-win{width:100%;margin-bottom:8px}
+.wc-help{background:#FFF8E8}.wc-help p{margin:0;font-size:14px}
+.wc-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){.wc-main{grid-template-columns:1fr}}
+@media (max-width:460px){.wc-h h1{font-size:36px}.wc-candle{width:18px;height:38px;margin:-26px 0 0 -9px}}

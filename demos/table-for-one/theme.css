@@ -1,0 +1,27 @@
+/* TableForOne — food street from above: warm paving, shop roofs, lantern red */
+body.px.t1{margin:0;min-height:100vh;background:#F6EFE4;color:#2D2219;font-family:'HD Plus Jakarta Sans',var(--zh-sans,sans-serif)}
+.t1-w{max-width:1300px;margin:0 auto;padding:16px 14px 40px}.t1-w header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.t1-w h1{margin:0;font:800 32px 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);color:#B23A2B}.t1-w header>span{font-size:15px;color:#6E5C4B}
+.t1-flt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.t1-chip{background:#fff;border:1px solid #DCCBB6;border-radius:999px;padding:6px 13px;font:600 14px 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);cursor:pointer;color:#2D2219}.t1-chip.on{background:#B23A2B;color:#fff;border-color:#B23A2B}
+.t1-bud{display:flex;gap:6px;align-items:center;font-size:14px;background:#fff;border-radius:999px;padding:4px 12px}.t1-bud input{accent-color:#B23A2B}.t1-cnt{font-size:14px;color:#6E5C4B}
+.t1-g{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px;align-items:start}.t1-g>*{min-width:0}
+.t1-street{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 56px auto;gap:12px;background:#D9C7AE;border-radius:14px;padding:14px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 14px)}
+.t1-road{grid-column:1/-1;grid-row:2;background:#7C6A58;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#F6EFE4;font-size:15px;letter-spacing:4px;background-image:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.5) 40px 60px);background-size:100% 3px;background-repeat:repeat-x;background-position:0 50%}
+.t1-road span{background:#7C6A58;padding:2px 14px;border-radius:6px;position:relative}
+.t1-shop{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;border-top:12px solid #B23A2B;position:relative;min-width:0;font-family:'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.t1-shop b{font-size:16px}.t1-shop span{font-size:14px}.t1-shop small{font-size:14px;color:#6E5C4B}.t1-shop small.hi{color:#B23A2B;font-weight:700}
+.t1-shop.dim{opacity:.4;filter:grayscale(.8)}.t1-shop.sel{outline:3px solid #2D2219;outline-offset:2px}.t1-shop:focus-visible{outline:3px solid #2D2219}
+.t1-seat{align-self:flex-start;border-radius:4px;padding:0 6px;background:#EAF3E6;color:#2F6B2F}.t1-seat.two{background:#FBE2DC;color:#9B2A1B}
+.t1-star{position:absolute;right:10px;top:8px;font-style:normal;color:#E0A100;font-size:18px}
+.t1-empty{background:#fff;border-radius:10px;padding:12px;font-size:15px;text-align:center}
+.t1-panel{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}.t1-panel h2{margin:0;font-size:19px}.t1-panel h3{margin:0;font-size:15px}.t1-panel hr{width:100%;border:0;border-top:1px solid #EFE4D4}
+.t1-hint{background:#FBF6EE;border-radius:10px;padding:20px;text-align:center;font-size:15px;color:#6E5C4B}
+.t1-tray{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;background:#8C6A48;border-radius:12px;padding:8px}
+.t1-cell{background:#F3E6D2;border-radius:8px;padding:8px;min-height:84px;display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}.t1-cell small{font-size:14px;color:#6E5C4B}.t1-cell b{font-size:14px;overflow-wrap:anywhere}.t1-cell span{font-size:14px}.t1-cell em{font-style:normal;font-size:14px;color:#A8957F;margin:auto}.t1-cell.full{background:#FFF8EC}
+.t1-x{position:absolute;top:2px;right:4px;background:none;border:0;font-size:18px;cursor:pointer;color:#6E5C4B}
+.t1-menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}.t1-menu li{display:flex;gap:8px;align-items:center;font-size:15px}.t1-menu li span{flex:1;min-width:0}.t1-menu em{font-style:normal;font-size:14px;background:#EAF3E6;color:#2F6B2F;border-radius:4px;padding:0 5px}
+.t1-sum{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:15px}.t1-sum b{font-size:20px}.t1-short{color:#9B2A1B;font-weight:700}.t1-okk{color:#2F6B2F;font-weight:700}
+.t1-fav{margin:0;padding-left:18px;font-size:15px}.t1-mut{margin:0;font-size:14px;color:#6E5C4B}
+.t1-btns{display:flex;gap:6px;flex-wrap:wrap}.t1-b{background:#B23A2B;color:#fff;border:0;border-radius:8px;padding:8px 13px;font:700 15px 'HD Plus Jakarta Sans',var(--zh-sans,sans-serif);cursor:pointer;min-height:38px}.t1-b.o{background:#fff;color:#2D2219;border:1px solid #DCCBB6}.t1-b.sm{padding:4px 10px;min-height:32px;font-size:14px}
+@media (max-width:980px){.t1-g{grid-template-columns:1fr}}
+@media (max-width:640px){.t1-street{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.t1-shop{grid-column:auto!important;grid-row:auto!important}.t1-road{grid-row:auto;grid-column:1/-1;order:-1;height:40px}}

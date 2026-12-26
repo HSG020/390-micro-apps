@@ -1,0 +1,26 @@
+/* PlayBoard — tactics whiteboard: glossy white board in aluminium frame, marker-blue hand lettering, round coloured magnets, red/green marker ticks */
+body.px.pb{margin:0;min-height:100vh;background:#5B6770 linear-gradient(#66737C,#4B555C);color:#1B2A44;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.pb-w{max-width:1280px;margin:0 auto;padding:14px 14px 40px}
+.pb-w header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:#fff;margin-bottom:10px}.pb-w h1{margin:0;font:700 34px 'HD Patrick Hand';letter-spacing:.02em}.pb-w header span{font-size:15px;opacity:.85}
+.pb-mag{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pb-tok{display:flex;gap:8px;align-items:center;background:#F4F6F7;border:2px solid transparent;border-radius:30px;padding:4px 14px 4px 4px;cursor:pointer;font:inherit;color:inherit}.pb-tok.on{border-color:#FFD54F;box-shadow:0 0 0 3px rgba(255,213,79,.4)}
+.pb-tok i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 50%),var(--c);color:#fff;display:grid;place-items:center;font:700 17px 'HD Inter';font-style:normal;box-shadow:0 2px 3px #0005}
+.pb-tok b{display:block;font-size:15px;text-align:left}.pb-tok small{font-size:14px;color:#4A5966}
+.pb-np{display:flex;gap:4px}.pb-np input{width:110px;border-radius:20px;border:0;padding:8px 12px;font:15px 'HD Inter'}
+.pb-board{background:#FDFEFE linear-gradient(115deg,#fff 0 40%,#EEF3F6 60%,#fff);border:12px solid #B9C2C8;border-radius:6px;box-shadow:inset 0 0 0 2px #8D979E,0 12px 28px #0006;padding:12px}
+.pb-tray{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font:18px 'HD Patrick Hand';color:#1F4FB5}.pb-tray b{flex:1 1 100%;font-weight:400}
+.pb-chip{font:600 14px 'HD Inter';background:#FFF59D;border:0;border-radius:4px;padding:7px 10px;box-shadow:0 2px 0 #C9B94E;cursor:grab;min-height:36px}.pb-chip.on{background:#1F4FB5;color:#fff;box-shadow:0 2px 0 #0D2A66}
+.pb-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.pb-day{border-left:2px solid #1F4FB5;padding:4px 6px 10px;min-height:220px}.pb-day:first-child{border-left:0}.pb-day.tgt{background:repeating-linear-gradient(45deg,#E8F0FF 0 6px,transparent 6px 12px);cursor:copy}
+.pb-day h3{margin:0 0 6px;font:400 22px 'HD Patrick Hand';color:#1F4FB5;text-align:center;border-bottom:2px solid #1F4FB5}
+.pb-place{display:block;width:100%;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;text-align:center;padding:4px 2px;cursor:pointer;border-radius:4px}.pb-place small{display:block;font:12px/1.3 'HD Inter',sans-serif;overflow-wrap:anywhere}.pb-place:disabled{cursor:default;color:#64748B}.pb-place:not(:disabled){background:#E8F0FF}.pb-place:focus-visible,.pb-chip:focus-visible{outline:3px solid #1F4FB5;outline-offset:2px}
+.pb-it{background:#fff;border:2px solid #1F4FB5;border-radius:6px;padding:5px 6px;margin-bottom:6px;font-size:14px}.pb-it b{display:block;font-size:14px}.pb-it small{display:block;font:16px 'HD Patrick Hand'}
+.pb-it.done{border-color:#2E7D32}.pb-it.done small{color:#2E7D32}.pb-it.miss{border-color:#C62828}.pb-it.miss small{color:#C62828}
+.pb-it span{display:flex;gap:3px;margin-top:3px}.pb-it span button{flex:1;border:1px solid #9FB0C8;background:#F4F7FB;border-radius:4px;font-size:14px;cursor:pointer;min-height:30px;padding:0}
+.pb-tally{margin-top:8px;font:20px 'HD Patrick Hand';color:#C62828}
+.pb-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pb-b{padding:9px 14px;border:0;border-radius:6px;background:#FFD54F;color:#1B2A44;font:700 15px 'HD Inter',sans-serif;cursor:pointer;min-height:40px}.pb-b.o{background:#F4F6F7}
+.pb-lb{display:flex;gap:8px;align-items:center;font-size:15px}.pb-lb input{width:70px;padding:6px;font-size:15px}
+.pb-empty{background:#fff;padding:20px;border-radius:6px;font-size:15px}
+@media (max-width:900px){.pb-days{grid-template-columns:1fr}.pb-day{border-left:0;border-top:2px solid #1F4FB5;min-height:0;display:grid;grid-template-columns:60px 1fr;gap:6px;align-items:start}.pb-day h3{grid-row:span 9;border:0;text-align:left}.pb-day h3~*{grid-column:2}.pb-board{border-width:8px}}
+body .hx .hx-eye{color:#FFD54F}

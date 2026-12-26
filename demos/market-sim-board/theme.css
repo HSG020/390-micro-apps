@@ -1,0 +1,19 @@
+/* Bull Run — board-game skeleton: a square loop of 16 event tiles around a centre "table" holding the portfolio, trade ticket and a lesson card; a token walks the board after each dice roll. Felt-free paper board look: cream tiles, bold colour bands, Fredoka */
+body.px.ms{margin:0;min-height:100vh;background:#C7E3D4;color:#1E293B;font-family:'HD Fredoka','HD Inter',var(--zh-sans,sans-serif)}
+.ms h1,.ms h2,.ms h3{color:#1E293B}
+.ms-w{max-width:980px;margin:0 auto;padding:16px 12px 110px}
+.ms-bd{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,minmax(96px,auto));gap:4px;background:#1E293B;padding:4px;border-radius:14px;box-shadow:0 14px 30px rgba(30,41,59,.25)}
+.ms-t{background:#FFFBEB;border-radius:6px;position:relative;font-size:14px;padding:22px 6px 6px;text-align:center;line-height:1.25;min-width:0;overflow:hidden}
+.ms-t .bn{position:absolute;top:0;left:0;right:0;height:16px}.ms-t b{display:block;font-size:15px;margin-bottom:2px}.ms-t.go{background:#FDE68A}.ms-t.here{outline:4px solid #DC2626;outline-offset:-4px}
+.ms-tk{position:absolute;bottom:4px;right:4px;font-size:24px;animation:hop .5s}@keyframes hop{0%{transform:translateY(-14px)}100%{transform:none}}
+.ms-c{grid-column:2/5;grid-row:2/5;background:#F0FDF4;border-radius:10px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.ms-c h2{font:600 20px 'HD Fredoka';margin:0 0 6px}
+.ms-s{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 8px;align-items:center;font-size:14px}.ms-s .tk{font-weight:700}.ms-s .up{color:#15803D}.ms-s .dn{color:#B91C1C}
+.ms-sp{height:24px}
+.ms-b{all:unset;cursor:pointer;padding:7px 12px;border-radius:10px;background:#1E293B;color:#fff;font-weight:600;font-size:14px;text-align:center}.ms-b.g{background:#fff;color:#1E293B;border:2px solid #1E293B}.ms-b.y{background:#F59E0B;color:#1E293B}
+.ms-die{all:unset;cursor:pointer;width:64px;height:64px;border-radius:14px;background:#fff;border:3px solid #1E293B;font-size:40px;display:grid;place-items:center;box-shadow:0 5px 0 #1E293B}.ms-die:active{transform:translateY(4px);box-shadow:0 1px 0 #1E293B}
+.ms-ls{background:#FEF3C7;border:2px dashed #B45309;border-radius:10px;padding:10px;font-size:15px}
+.ms-tr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.ms-tr select,.ms-tr input{font:15px 'HD Fredoka';padding:5px;border:2px solid #1E293B;border-radius:8px;width:80px}
+small{font-size:14px}
+@media(max-width:760px){.ms-bd{display:block;background:none;box-shadow:none;padding:0}.ms-t{display:none}.ms-t.here,.ms-t.nx{display:block;margin-bottom:6px;border:2px solid #1E293B}.ms-c{grid-template-columns:1fr}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}

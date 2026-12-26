@@ -1,0 +1,38 @@
+/* BreathMill — a pinwheel paced breathing timer. Rate how tense you are, pick 1, 3 or 5 minutes, then breathe in for
+   5 seconds and out for 5 (six breaths a minute); the pinwheel spins only while you breathe out. Rate again afterwards
+   and the log shows how much each session helped. Fictional sample; not medical advice; stop if you feel dizzy. */
+(function(){
+'use strict';
+var L=PX.L,LL=PX.LL,T=PX.T,esc=PX.esc,$=PX.$;
+var TAG={work:LL('工作后','After work'),sleep:LL('睡前','Before bed'),meet:LL('开会前','Before a meeting'),other:LL('其他','Other')};
+function seed(){ return {err:null,draft:null,run:null,pend:null,
+ log:[{d:LL('周一','Mon'),m:3,b:7,a:4,g:'work'},{d:LL('周二','Tue'),m:5,b:6,a:3,g:'sleep'},{d:LL('周三','Wed'),m:1,b:8,a:7,g:'meet'},{d:LL('周四','Thu'),m:3,b:5,a:3,g:'work'}]}; }
+var st=PX.store('breathmill',seed,1),S=st.s; S.run=null; function save(){ var r=S.run; S.run=null; st.save(); S.run=r; }
+var timer=null,el=0;
+function wheel(){ var c=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF'];
+ return '<svg viewBox="0 0 400 360" class="fe-svg" role="img" aria-label="'+L('风车','Pinwheel')+'"><rect x="196" y="180" width="8" height="170" rx="4" fill="#8D6E63"/><g class="fe-wheel" id="fe-w">'+c.map(function(col,i){ return '<path d="M200 180 L200 80 Q262 110 200 180 Z" fill="'+col+'" transform="rotate('+(i*90)+' 200 180)"/>'; }).join('')+'<circle cx="200" cy="180" r="12" fill="#fff" stroke="#8D6E63" stroke-width="4"/></g></svg>'; }
+function avg(){ if(!S.log.length) return 0; return S.log.reduce(function(a,x){ return a+(x.b-x.a); },0)/S.log.length; }
+function paint(){ var dr=S.draft||{},run=S.run;
+ $('#app').innerHTML=PX.ribbon(L('示例为虚构；不是医疗建议，头晕请停下','The sample is fictional; not medical advice — stop if you feel dizzy'))+'<div class="fe-wrap"><header class="fe-h"><h1>BreathMill</h1><p>'+L('先给现在的紧绷程度打个分，选 1、3 或 5 分钟。吸气 5 秒、呼气 5 秒，一分钟 6 次；只有呼气的时候风车才转，像在吹它。结束后再打一次分，看这一轮帮了多少。','Rate how tense you are, then pick 1, 3 or 5 minutes. Breathe in for 5 seconds and out for 5, six breaths a minute; the pinwheel only turns while you breathe out, as if you were blowing it. Rate again at the end to see how much it helped.')+'</p></header>'
+ +'<div class="fe-main"><section class="fe-card fe-stage">'+wheel()+'<p class="fe-ph" id="fe-ph" aria-live="polite">'+(run?'':L('准备好了就开始','Start when you\'re ready'))+'</p><p class="fe-left" id="fe-left">'+(run?'':'&nbsp;')+'</p>'+(run?'<button class="fe-b o" data-act="stop">'+L('提前结束','Stop early')+'</button>':'')+'</section>'
+ +'<section class="fe-card">'+(S.pend?'<h2>'+L('现在呢？','How about now?')+'</h2><p class="fe-note">'+L('做了 '+S.pend.m+' 分钟，开始前 '+S.pend.b+' 分。',S.pend.m+(S.pend.m>1?' minutes':' minute')+' done; you started at '+S.pend.b+'.')+'</p><form id="af" class="fe-form" novalidate><label>'+L('现在的紧绷程度（0–10）','Tension now (0–10)')+'<input id="a-v" type="range" min="0" max="10" value="'+esc(dr.a!=null?dr.a:S.pend.b)+'"><output id="a-o">'+(dr.a!=null?dr.a:S.pend.b)+'</output></label><button class="fe-b">'+L('记下来','Log it')+'</button></form>'
+ :run?'<h2>'+L('跟着风车呼吸','Breathe with the pinwheel')+'</h2><p class="fe-note">'+L('吸气时风车停下，呼气时它转起来。不用憋气，舒服就好。','The pinwheel rests as you breathe in and turns as you breathe out. No need to hold your breath — keep it comfortable.')+'</p>'
+ :'<h2>'+L('开始一轮','Start a session')+'</h2><form id="sf" class="fe-form" novalidate><label>'+L('现在有多紧绷（0–10）','How tense are you (0–10)')+'<input id="s-b" type="range" min="0" max="10" value="'+esc(dr.b!=null?dr.b:6)+'"><output id="s-o">'+(dr.b!=null?dr.b:6)+'</output></label><fieldset class="fe-m"><legend>'+L('时长','Length')+'</legend>'+[1,3,5].map(function(m){ return '<label><input type="radio" name="m" value="'+m+'"'+((+dr.m||3)===m?' checked':'')+'><span>'+L(m+' 分钟',m+' min')+'</span></label>'; }).join('')+'</fieldset><label>'+L('什么时候','When')+'<select id="s-g">'+Object.keys(TAG).map(function(k){ return '<option value="'+k+'"'+(dr.g===k?' selected':'')+'>'+T(TAG[k])+'</option>'; }).join('')+'</select></label><button class="fe-b">'+L('开始','Start')+'</button></form>')
+ +(S.err?'<p class="fe-err" role="alert">'+T(S.err)+'</p>':'')+'</section></div>'
+ +'<section class="fe-card"><h2>'+L('这周','This week')+'</h2>'+(S.log.length?'<p class="fe-note">'+L('共 '+S.log.length+' 轮，平均每轮降 '+avg().toFixed(1)+' 分。',S.log.length+' sessions, tension down '+avg().toFixed(1)+' points on average.')+'</p><ul class="fe-log">'+S.log.slice().reverse().map(function(x){ var dlt=x.b-x.a; return '<li><b>'+esc(typeof x.d==='string'?x.d:T(x.d))+'</b><span>'+T(TAG[x.g])+' · '+L(x.m+' 分钟',x.m+' min')+'</span><i><s style="width:'+(x.b*10)+'%"></s><u style="width:'+(x.a*10)+'%"></u></i><em class="'+(dlt>0?'down':'')+'">'+x.b+' → '+x.a+'</em></li>'; }).join('')+'</ul>':'<p class="fe-note">'+L('还没有记录。','No sessions yet.')+'</p>')+'</section>'
+ +'<div class="fe-foot"><button class="fe-b o" data-act="csv">'+L('导出 CSV','Export CSV')+'</button><button class="fe-lk" data-act="reset">'+L('恢复演示','Restore demo')+'</button></div></div>';
+ if(run) tickUI(); }
+function tickUI(){ var r=S.run; if(!r) return; var t=el%10,inh=t<5,w=$('#fe-w'),ph=$('#fe-ph'),lf=$('#fe-left'),rem=r.m*60-el; if(ph) ph.textContent=(inh?L('吸气 ','Breathe in ')+(5-t):L('呼气 ','Breathe out ')+(10-t)); if(lf) lf.textContent=L('还剩 '+Math.floor(rem/60)+':'+('0'+rem%60).slice(-2),Math.floor(rem/60)+':'+('0'+rem%60).slice(-2)+' left'); if(w) w.classList.toggle('spin',!inh); }
+function finish(){ clearInterval(timer); timer=null; var r=S.run; S.run=null; if(!r) return; var m=Math.max(1,Math.round(el/60)); S.pend={m:Math.min(m,r.m),b:r.b,g:r.g}; S.draft=null; save(); paint(); }
+document.addEventListener('input',function(e){ if(e.target.id==='s-b'){ $('#s-o').textContent=e.target.value; } if(e.target.id==='a-v'){ $('#a-o').textContent=e.target.value; } });
+document.addEventListener('submit',function(e){ var id=e.target.id; if(id!=='sf'&&id!=='af') return; e.preventDefault();
+ if(id==='sf'){ var b=+$('#s-b').value,c=document.querySelector('input[name=m]:checked'),g=$('#s-g').value; S.draft={b:b,m:c?c.value:'',g:g};
+  if(!c){ S.err=LL('选一个时长','Pick a length'); paint(); return; }
+  S.err=null; S.draft=null; S.run={m:+c.value,b:b,g:g}; el=0; paint(); var fast=/[?&]fast=1/.test(location.search); timer=setInterval(function(){ el+=fast?30:1; if(el>=S.run.m*60) finish(); else tickUI(); },fast?50:1000); return; }
+ var a=+$('#a-v').value,p=S.pend; var now=new Date(),day=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2); S.log.push({d:day,m:p.m,b:p.b,a:a,g:p.g}); if(S.log.length>14) S.log.shift(); S.pend=null; S.draft=null; save(); paint(); PX.toast(a<p.b?L('降了 '+(p.b-a)+' 分','Down '+(p.b-a)+' points'):L('记下了，换个时间再试试','Logged — try again another time')); });
+document.addEventListener('click',function(ev){ if(ev.target.closest('.hd-bar,.hd-panel,.px-modal')) return; var b=ev.target.closest('[data-act]'); if(!b) return; var d=b.dataset;
+ if(d.act==='stop'){ if(el<60){ clearInterval(timer); timer=null; S.run=null; paint(); PX.toast(L('不到 1 分钟，不记录','Under a minute — not logged')); } else finish(); return; }
+ if(d.act==='csv'){ var rows=[[L('日期','Day'),L('时机','When'),L('分钟','Minutes'),L('之前','Before'),L('之后','After')]]; S.log.forEach(function(x){ rows.push([typeof x.d==='string'?x.d:T(x.d),T(TAG[x.g]),x.m,x.b,x.a]); }); PX.csv('breathmill.csv',rows); return; }
+ if(d.act==='reset'){ PX.confirm(L('恢复演示？','Restore demo?'),L('记录回到示例。','The log returns to the sample.'),L('恢复','Restore'),function(){ clearInterval(timer); timer=null; S=st.reset(); S.run=null; paint(); },true); } });
+HD.onLang(function(){ S=st.s; S.err=null; paint(); }); paint();
+})();

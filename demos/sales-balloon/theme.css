@@ -1,0 +1,22 @@
+/* LiftOff — morning sky, patchwork balloons, wicker baskets and sandbags */
+html body.px.rq{--ui-ink:#1E2230;--ui-bg:#F4F7FB;margin:0;min-height:100vh;background:#F4F7FB;color:#1E2230;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.rq-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.rq-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.rq-h h1{margin:0;font:800 44px/1 'HD Fraunces',serif;color:#E4572E}.rq-h p{margin:6px 0 0;font-size:15px;color:#566078;max-width:640px}
+.rq-clk{display:flex;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:8px 12px;border:1px solid #DCE3EE}.rq-clk b{font:700 22px 'HD Space Mono',monospace}
+.rq-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rq-kpi div{background:#fff;border-radius:10px;padding:12px;border:1px solid #DCE3EE;display:flex;flex-direction:column;min-width:0}.rq-kpi b{font:800 24px 'HD Fraunces',serif;color:#29335C}.rq-kpi span{font-size:14px;color:#566078}
+.rq-sky{position:relative;height:440px;border-radius:16px;overflow:hidden;background:linear-gradient(#9CC9F0,#D9ECFA 70%,#FDF1DC)}
+.rq-svg{position:absolute;inset:0;width:100%;height:100%}.rq-goal{stroke:#E4572E;stroke-width:2;stroke-dasharray:2 0}.rq-pace{stroke:#29335C;stroke-width:2;stroke-dasharray:8 6}.rq-tl{font:700 14px 'HD Inter',sans-serif;fill:#1E2230}
+.rq-fly{position:absolute;inset:0}.rq-one{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:min(22%,140px);transition:bottom .8s ease}
+.rq-bsvg{width:100%;max-width:90px;height:auto;overflow:visible}.rq-lab{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}.rq-one b{font-size:14px;background:rgba(255,255,255,.85);border-radius:6px;padding:0 6px;margin-top:2px;white-space:nowrap}.rq-one span{font-size:14px;background:rgba(255,255,255,.85);border-radius:6px;padding:0 6px;white-space:nowrap}
+.rq-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rq-card{background:#fff;border-radius:12px;padding:16px;border:1px solid #DCE3EE;display:flex;flex-direction:column;gap:10px;min-width:0}.rq-card h2{margin:0;font:700 18px 'HD Fraunces',serif}
+.rq-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.rq-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}.rq-form .w,.rq-form .rq-b{grid-column:1/-1}
+.rq-form input,.rq-form select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #CBD4E1;border-radius:8px;min-width:0;width:100%;box-sizing:border-box;background:#fff;color:#1E2230}
+.rq-b{all:unset;cursor:pointer;box-sizing:border-box;background:#E4572E;color:#fff;font-size:14px;font-weight:700;padding:9px 14px;border-radius:9px;text-align:center}.rq-b.o{background:#fff;color:#E4572E;box-shadow:inset 0 0 0 2px #E4572E}
+.rq-lk{all:unset;cursor:pointer;font-size:14px;color:#E4572E;text-decoration:underline}
+.rq-log,.rq-team{list-style:none;margin:0;padding:0}.rq-log li,.rq-team li{display:flex;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid #EEF2F7}.rq-log span,.rq-team b{flex:1;min-width:0;overflow-wrap:anywhere}.rq-log em{font-style:normal;font-weight:700;color:#29335C}.rq-team i{width:14px;height:14px;border-radius:50%;flex:none}
+.rq-x{all:unset;cursor:pointer;font-size:18px;color:#B3261E;padding:0 6px}
+.rq-note{margin:0;font-size:14px;color:#566078}.rq-err{margin:0;font-size:14px;color:#B3261E}.rq-empty{margin:0;font-size:14px;color:#566078;background:rgba(255,255,255,.8);border-radius:8px;padding:12px}.rq-sky>.rq-empty{position:absolute;top:40%;left:50%;transform:translateX(-50%);width:min(90%,420px)}
+.rq-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.rq-main{grid-template-columns:1fr}.rq-kpi{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.rq-h h1{font-size:34px}.rq-sky{height:360px}.rq-one b,.rq-one span{white-space:normal;text-align:center}}

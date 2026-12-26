@@ -1,0 +1,29 @@
+/* PayoutMatch — paper-document skeleton: a desk with payout slips (left) and a printed bank statement (right); matching staples them with a red pen tick; worksheet totals below. Special Elite typewriter + Lora */
+body.px.pmx{margin:0;min-height:100vh;background:#5B4636 repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 3px,transparent 3px 40px);color:#2B2118;font-family:'HD Lora',var(--zh-serif,serif)}
+.pm-desk{max-width:1240px;margin:0 auto;padding:22px 18px 90px}
+.pm-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;color:#F6EBD9;margin-bottom:14px}
+.pm-head h1{font:400 30px 'HD Special Elite',monospace;margin:0;letter-spacing:.02em}.pm-head p{margin:2px 0 0;font-size:14px;color:#E3CFB4}
+.pm-tabs{display:flex;gap:4px}.pm-tabs button{all:unset;cursor:pointer;background:#D9C7A7;padding:8px 16px 10px;border-radius:8px 8px 0 0;font:15px 'HD Special Elite',monospace;color:#3A2C20;transform:translateY(4px)}.pm-tabs button.on{background:#FFFDF6;transform:none}
+.pm-tools{display:flex;gap:8px;flex-wrap:wrap}
+.pm-btn{all:unset;cursor:pointer;background:#FFFDF6;color:#2B2118;padding:8px 14px;border-radius:3px;font:14px 'HD Special Elite',monospace;box-shadow:0 2px 0 #2B2118}.pm-btn:active{transform:translateY(2px);box-shadow:none}.pm-btn.r{background:#B91C1C;color:#fff}
+.pm-tbl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+.pm-slips{display:flex;flex-direction:column;gap:14px}
+.pm-slip{background:#FFFDF6;padding:14px 16px 12px;box-shadow:0 6px 14px rgba(0,0,0,.35);position:relative;cursor:pointer;transition:transform .2s;font-size:14px;border-top:6px solid var(--c)}
+.pm-slip:nth-child(odd){transform:rotate(-.6deg)}.pm-slip:nth-child(even){transform:rotate(.5deg)}@media (hover:hover) and (pointer:fine){.pm-slip:hover{transform:rotate(0) translateY(-2px)}}
+.pm-slip.sel{outline:3px dashed #B91C1C;outline-offset:3px}.pm-slip.ok::after{content:'';position:absolute;top:-10px;right:26px;width:34px;height:12px;background:#9CA3AF;border-radius:2px;box-shadow:inset 0 -2px 0 #6B7280}
+.pm-slip h3{margin:0 0 6px;font:400 18px 'HD Special Elite',monospace;display:flex;justify-content:space-between;gap:8px}
+.pm-ln{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #CDBFA6;padding:3px 0}.pm-ln.t{font-weight:700;border-bottom:3px double #2B2118}
+.pm-st{background:#FFFDF6;box-shadow:0 8px 18px rgba(0,0,0,.4);padding:22px 22px 26px;background-image:repeating-linear-gradient(#FFFDF6 0 33px,#E8F0F6 33px 34px);font-size:14px;min-width:0}
+.pm-st h2{font:400 20px 'HD Special Elite',monospace;margin:0 0 4px}.pm-st .sub{color:#6B5B4A;margin-bottom:12px}
+.pm-row{display:grid;grid-template-columns:86px 1fr 104px 34px;gap:8px;align-items:center;height:34px;cursor:pointer;font-family:'HD Special Elite',monospace;font-size:14px}
+@media (hover:hover) and (pointer:fine){.pm-row:hover{background:rgba(185,28,28,.06)}}.pm-row.sel{background:rgba(185,28,28,.12)}.pm-row .a{text-align:right}.pm-row .m{color:#B91C1C;font:700 22px 'HD Caveat',cursive;text-align:center}
+.pm-row .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-note{font:22px/1.2 'HD Caveat',cursive;color:#B91C1C}
+.pm-ws{background:#FFFDF6;margin-top:26px;padding:20px 22px;box-shadow:0 8px 18px rgba(0,0,0,.4);font-size:14px;overflow-x:auto}
+.pm-ws table{border-collapse:collapse;width:100%;min-width:620px;font-family:'HD Special Elite',monospace}.pm-ws td,.pm-ws th{border:1px solid #CDBFA6;padding:6px 8px;text-align:right}.pm-ws th:first-child,.pm-ws td:first-child{text-align:left}
+.pm-dlg textarea{width:100%;box-sizing:border-box;font:14px monospace;padding:8px}
+.pm-err{color:#B91C1C;font-size:14px}
+small{font-size:14px}
+@media(max-width:860px){.pm-tbl{grid-template-columns:1fr}.pm-row{grid-template-columns:70px 1fr 88px 26px}.pm-head h1{font-size:24px}}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+.pm-slip[role="button"]:focus-visible,.pm-row[role="button"]:focus-visible{outline:3px solid #B91C1C;outline-offset:4px}

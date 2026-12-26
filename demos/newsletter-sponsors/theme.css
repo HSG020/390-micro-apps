@@ -1,0 +1,39 @@
+/* SignRow — a high street at dusk: painted shopfronts, enamel fascia boards, a hanging blade sign, window stickers */
+html body.px.nz{--ui-ink:#26222E;--ui-bg:#F1ECE4;margin:0;min-height:100vh;background:#F1ECE4;color:#26222E;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.nz-wrap{max-width:1200px;margin:0 auto;padding:20px 18px 70px;display:flex;flex-direction:column;gap:16px}
+.nz-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}.nz-h h1{margin:0;font:800 44px/1 'HD Oswald','HD Inter',sans-serif;color:#1F4E5F;letter-spacing:1px}.nz-h p{margin:6px 0 0;font-size:15px;color:#5F5868}
+.nz-kpi{display:flex;gap:10px;flex-wrap:wrap}.nz-kpi div{background:#fff;border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;box-shadow:0 2px 0 #DCD3C6}.nz-kpi b{font:700 22px 'HD Oswald',sans-serif;color:#1F4E5F}.nz-kpi span{font-size:14px;color:#5F5868}
+.nz-street{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:10px;padding:14px 14px 0;background:linear-gradient(#2E3A4F,#4B5B73 70%,#8A8F99 70% 100%);border-radius:16px}
+.nz-shop{display:flex;flex-direction:column;background:var(--w);border-radius:8px 8px 0 0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);min-width:0}
+.nz-roof{display:flex;justify-content:space-between;align-items:baseline;padding:6px 10px;background:#3A3346;color:#F3E9D8;border-radius:8px 8px 0 0}.nz-roof b{font:700 18px 'HD Oswald',sans-serif}.nz-roof span{font-size:14px}
+.nz-main,.nz-sec,.nz-cls{all:unset;cursor:pointer;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.nz-main{margin:8px;height:52px;border-radius:6px;background:repeating-linear-gradient(90deg,#fff 0 10px,#F0EBE2 10px 20px);color:#8A8090;font:700 16px 'HD Oswald',sans-serif;box-shadow:inset 0 0 0 2px #B9AFA0}
+.nz-main.on{background:#1F4E5F;color:#FFE7A8;box-shadow:inset 0 0 0 3px #C9A24A,0 0 14px rgba(255,214,120,.45)}
+.nz-face{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 8px;min-height:120px}
+.nz-sec{grid-column:2;grid-row:1;height:58px;border-radius:50%;background:#fff;color:#8A8090;font-size:14px;font-weight:700;box-shadow:inset 0 0 0 2px #B9AFA0;margin-top:4px}.nz-sec.on{background:#C2563A;color:#fff;box-shadow:inset 0 0 0 3px #8A3420}
+.nz-window{grid-column:1;grid-row:1/3;background:linear-gradient(160deg,#BFD8E4,#93B5C6);border-radius:4px;border:4px solid #6A5A48;display:flex;align-items:flex-end;justify-content:center;padding:6px;min-height:100px}
+.nz-cls{width:100%;min-height:34px;border-radius:4px;background:rgba(255,255,255,.7);color:#5F5868;font-size:14px;padding:2px 4px}.nz-cls.on{background:#FFE07A;color:#3A3346;font-weight:700}
+.nz-door{grid-column:2;grid-row:2;background:#6A5A48;border-radius:4px 4px 0 0;min-height:50px}
+.nz-main span,.nz-sec span,.nz-cls span{overflow-wrap:anywhere;line-height:1.2;padding:0 4px}
+.clash{box-shadow:inset 0 0 0 3px #E53935!important}.nz-lamp{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#FF5252;box-shadow:0 0 8px #FF5252}
+.sel{outline:3px solid #FFD54F;outline-offset:2px}
+.nz-step{background:#8A8F99;color:#fff;font-size:14px;text-align:center;padding:4px}
+.nz-main:hover,.nz-sec:hover,.nz-cls:hover{filter:brightness(1.06)}
+.nz-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.nz-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.nz-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 0 #DCD3C6;min-width:0;display:flex;flex-direction:column;gap:10px}.nz-card h2{margin:0;font:700 20px 'HD Oswald',sans-serif}.nz-card h2 small{font:400 15px 'HD Inter';color:#5F5868}
+.nz-form{display:flex;flex-direction:column;gap:10px}.nz-form label,.nz-rate label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}.nz-form label small{font-size:14px;color:#5F5868}.nz-form label small.over,#e-len.over{color:#C62828;font-weight:700}
+.nz-card input,.nz-card select,.nz-card textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #CFC6B8;border-radius:8px;background:#fff;color:#26222E;min-width:0;box-sizing:border-box}
+.nz-utm{margin:0;font-size:14px;color:#5F5868;overflow-wrap:anywhere;background:#F6F2EC;border-radius:6px;padding:6px 8px}
+.nz-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nz-row input{flex:1 1 140px}
+.nz-b{all:unset;cursor:pointer;box-sizing:border-box;background:#1F4E5F;color:#fff;font-size:14px;font-weight:700;padding:9px 14px;border-radius:9px;text-align:center}.nz-b.o{background:#fff;color:#1F4E5F;box-shadow:inset 0 0 0 2px #1F4E5F}
+.nz-lk{all:unset;cursor:pointer;font-size:14px;color:#1F4E5F;text-decoration:underline}
+.nz-sp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.nz-sp li{display:flex;gap:8px;align-items:center;border:1px solid #E7E0D5;border-radius:10px;padding:8px;flex-wrap:wrap}.nz-sp div{display:flex;flex-direction:column;flex:1 1 140px;min-width:0}.nz-sp b{font-size:15px}.nz-sp span{font-size:14px;color:#5F5868}
+.nz-x{all:unset;cursor:pointer;font-size:18px;color:#8A8090;padding:0 4px}
+.nz-rate{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px;align-items:end}
+.nz-t{width:100%;border-collapse:collapse;font-size:14px}.nz-t td{padding:6px 4px;border-bottom:1px solid #EEE7DC}.nz-t td:last-child{text-align:right;font-weight:700}
+.nz-warn{margin:0;font-size:14px;background:#FDECEA;color:#A12622;border-radius:8px;padding:8px 10px}.nz-note{margin:0;font-size:14px;color:#5F5868}
+.nz-err{color:#B3261E;font-size:14px;margin:0}.nz-empty{font-size:14px;color:#5F5868;background:#F6F2EC;border-radius:8px;padding:10px;margin:0}
+.nz-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.nz-body{grid-template-columns:1fr}.nz-h h1{font-size:36px}}
+.nz-sec .nz-lamp{right:auto;left:50%;top:2px;margin-left:-5px}

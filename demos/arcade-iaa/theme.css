@@ -1,0 +1,32 @@
+/* TapTower — arcade cabinet skeleton: a full upright cabinet (marquee with bulbs, bezel around a CRT screen with scanlines, control deck with a big red button and coin slot), and the operator panel shown as the open service door beside it with DIP-switch style toggles. Neon magenta/cyan on near-black, pixel font feel via JetBrains Mono */
+body.px.aia{margin:0;min-height:100vh;background:#0D0A1A radial-gradient(circle at 30% 0,#2A1450,transparent 60%);color:#EDE7FF;font-family:'HD Inter',var(--zh-sans,sans-serif)}
+.ai-w{max-width:1120px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:22px}
+.ai-cab{background:linear-gradient(90deg,#1E1340,#2E1D60 50%,#1E1340);border-radius:22px 22px 8px 8px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 0 4px #4C2FA0}
+.ai-mq{background:#120A2A;border-radius:12px;padding:10px;text-align:center;font:800 26px 'HD JetBrains Mono';color:#FF4FD8;text-shadow:0 0 12px #FF4FD8;position:relative;letter-spacing:.1em}
+.ai-mq:before,.ai-mq:after{content:"• • • • • • • •";position:absolute;left:0;right:0;font-size:14px;color:#FFE27A;letter-spacing:.6em}.ai-mq:before{top:0}.ai-mq:after{bottom:0}
+.ai-bz{background:#000;border-radius:14px;padding:14px;margin:12px 0}
+.ai-scr{position:relative;height:380px;background:#05121A;border-radius:10px;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.ai-scr:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.25) 2px 3px);pointer-events:none}
+.ai-blk{position:absolute;height:22px;background:#3BE8FF;box-shadow:0 0 10px #3BE8FF;border-radius:2px}.ai-blk.mv{background:#FF4FD8;box-shadow:0 0 12px #FF4FD8}
+.ai-hud{position:absolute;left:10px;top:8px;right:10px;display:flex;justify-content:space-between;font:700 15px 'HD JetBrains Mono';color:#FFE27A;z-index:2}
+.ai-ov{position:absolute;inset:0;background:rgba(5,5,20,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;z-index:3}
+.ai-ov h3{margin:0;font:800 22px 'HD JetBrains Mono';color:#FF4FD8}.ai-ad{border:2px dashed #FFE27A;padding:14px;border-radius:8px;color:#FFE27A;font:14px 'HD JetBrains Mono'}
+.ai-deck{display:flex;align-items:center;justify-content:space-around;background:#2A1A55;border-radius:10px;padding:14px}
+.ai-big{all:unset;cursor:pointer;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A8A,#D41A3A 60%,#8A0A20);box-shadow:0 6px 0 #5A0614,0 10px 20px rgba(0,0,0,.5);display:grid;place-items:center;font:800 15px 'HD Inter';color:#fff}
+.ai-big:active{transform:translateY(4px);box-shadow:0 2px 0 #5A0614}
+.ai-coin{width:18px;height:46px;background:#111;border:3px solid #C9A227;border-radius:4px}
+.ai-door{background:#1A1336;border:2px solid #4C2FA0;border-radius:12px;padding:14px 16px}
+.ai-door h2{margin:0 0 6px;font:800 18px 'HD Inter';color:#3BE8FF}
+.ai-sw{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2E2160;font-size:14px;flex-wrap:wrap}.ai-sw label{flex:1;min-width:160px}
+.ai-sw input[type=number]{width:80px;background:#0D0A1A;color:#EDE7FF;border:1px solid #4C2FA0;border-radius:5px;padding:6px;font:14px 'HD JetBrains Mono'}
+.ai-b{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;background:#3BE8FF;color:#0D0A1A;font:700 14px 'HD Inter';margin:4px 4px 0 0;display:inline-block}.ai-b.o{background:transparent;color:#3BE8FF;border:1px solid #3BE8FF}.ai-b.p{background:#FF4FD8}
+.ai-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.ai-kp div{min-width:0;overflow-wrap:anywhere;background:#0D0A1A;border-radius:8px;padding:8px;font-size:14px}.ai-kp b{display:block;font:800 20px 'HD JetBrains Mono';color:#FFE27A}
+.ai-wn{font-size:14px;color:#FFB4B4;margin:4px 0}.ai-okk{font-size:14px;color:#9BF2B6}
+.ai-log{font-size:14px;width:100%;border-collapse:collapse}.ai-log td{padding:4px;border-bottom:1px solid #2E2160}
+@media(max-width:860px){.ai-w{grid-template-columns:minmax(0,1fr)}.ai-scr{height:320px}}
+small{font-size:14px}
+.px-split>*{min-width:0}.px-card-b{overflow-x:auto}
+.ai-w>*{min-width:0}
+
+/* Keyboard focus for existing interactive cards. */
+#scr[role=button]:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}
